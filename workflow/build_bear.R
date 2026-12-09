@@ -412,15 +412,19 @@ dtlist[["Cochrane"]] <- readRDS("data/Cochrane.rds") %>%
 # EUCTR -----
 
 dtlist[["euctr"]] <- readRDS("data/euctr.rds") %>%
-  filter(collection == "EUCTR") %>%
+  filter(study_type == "INTERVENTIONAL", randomisation == "randomised",
+         n_effect_rows_per_study < 20) %>%
   transmute(
     metaid  = NA,
-    studyid = id,
+    studyid = trial_id,
     year,
     subset = tolower(phase),
+    topic = if ("intervention_type_primary" %in% names(.)) {
+      intervention_type_primary
+    } else NA_character_,
     measure = measure_class,
     effect_scale = scale,
-    method  = NA_character_,
+    method  = "RCT",
     z, z_operator,
     b, se,
     ss      = n
@@ -452,9 +456,11 @@ dtlist[["clinicaltrials"]] <- readRDS("data/clinicaltrialsgov.rds") %>%
   filter(include_in_bear) %>%
   filter(study_type == "INTERVENTIONAL" & allocation == "RANDOMIZED") %>%
   filter(n_effect_rows_per_study < 20) %>%
+  mutate(comparison_n = raw_n_t + raw_n_c) %>%
   transmute(studyid = nct_id,
             year = year,
             subset = tolower(phase),
+            topic = na_if(intervention_type_primary, "unknown"),
             method = "RCT",
             measure = if_else(
               measure_class == "Standardized Mean Difference", "SMD", measure_class
@@ -464,7 +470,12 @@ dtlist[["clinicaltrials"]] <- readRDS("data/clinicaltrialsgov.rds") %>%
             z_operator = z_operator,
             b = b,
             se = se,
-            ss = enrollment)
+            ss = if_else(
+              effect_source == "raw_derived" & intervention_model == "PARALLEL" &
+                is.finite(comparison_n) & raw_n_t > 0 & raw_n_c > 0 &
+                comparison_n <= enrollment,
+              comparison_n, enrollment, missing = enrollment
+            ))
 
 
 

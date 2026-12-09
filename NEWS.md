@@ -1,7 +1,7 @@
 # BEAR v3 — currently in development
 
 BEAR now has a website and much more comprehensive documentation of both individual
-datasets and `BEAR.rds`
+datasets and `BEAR.rds`. 
 
 Additions:
 
@@ -10,26 +10,33 @@ Additions:
 - Added DOI identifiers to many datasets, differentiating between DOIs of papers
   and DOIs of meta-analyses; also `doi_replication` for replication efforts.
 
-Some DOI assignments and `topic` classifications may be guesses; please refer to
-dataset documentation.
+Not that some DOI assignments and `topic` classifications may be guesses; 
+please refer to dataset documentation.
 
 Dataset-specific updates:
 
+There are hundreds of small updates, I only list the major changes. Virtually all 
+datasets had documentation improved. Some more complicated datasets now have 
+data dictionaries.
+
 - **ClinicalTrials.gov**
-    - updated to the 20 November 2026 AACT snapshot (165,567 rows from 30,084 trials)
+    - updated to 20 Nov 2026; 
     - data is now much larger by combining author-reported results with effects derived from outcome data
-    - estimates explicitly reported as percentages are converted to proportions
-    - added `non_inferiority_type` and `non_inferiority_description`; non-inferiority and equivalence p-values test a margin, not zero
-    - added `non_inferior_type_constructed`, classified from the description where there is one, and `non_inferior_margin`, the stated margin
+    - many fixes to derivation and additional processing of various columns; note in particular non-inferiority and equivalence testing
+- **EU CTR**
+    - previously a lot of data was accidentally omitted, this is now fixed
+    - a lot of new processing was done (and also harmonised against the process we use for Ct.gov)
 - **Cochrane**
     - removed binary rows with zero or 100% event rates in both arms; these rows remain in the fuller processed dataset
     - withdrawn reviews are no longer used; other small changes to choice of data
-- **Sladekova**: attempted to make some fixes around measured correlations;
-  BEAR.rds now includes only the 17% of rows that were clearly Fisher-transformed 
-  correlations; the individual file has all estimates with extra detail about scale.
-- **WWC**: excluded subgroup results from the main dataset; fixed study IDs, now findings from the same source citation share an identifier.
+- **Sladekova et al**
+    - attempted to make some fixes around measured correlations;
+    - BEAR.rds now includes only the 17% of rows that were clearly Fisher-transformed correlations; the individual file has all estimates with extra detail about scale.
+- **WWC**: 
+    - excluded subgroup results from the main dataset; 
+    - fixed study IDs, now findings from the same source citation share an identifier.
 
-There are a lot of small corrections to many datasets, I will only start listing
+Once again, there are a lot of small corrections to many datasets, I will only start listing
 these once we have a more stable workflow for processing datasets in v4.
 
 

@@ -154,10 +154,12 @@ checks <- tibble::tibble(
     all(c("raw_group_t_id", "raw_group_c_id", "raw_group_t_title",
           "raw_group_c_title", "direction_unknown", "raw_multi_arm_trial") %in%
         names(public)),
-    !any(c("import_decision", "author_group_pair_key",
+    !any(c("effect", "author_effect_id", "raw_effect_id", "non_inferior_desc_exists",
+           "import_decision", "author_group_pair_key",
            "n_raw_overlap_matches", "raw_measure", "raw_effect_family") %in%
            names(public)),
-    identical(public$effect_id, merged$effect_id) &&
+    !anyDuplicated(public$effect_id) &&
+      identical(public$effect_id, merged$effect_id) &&
       all(vapply(c("b", "se", "z", "z_operator", "measure_class", "scale"),
                  function(x) identical(public[[x]], merged[[x]]), logical(1))),
     all(c("measure_class", "scale") %in% names(public)) &&
@@ -165,15 +167,15 @@ checks <- tibble::tibble(
     public %>%
       filter(effect_source == "author_reported") %>%
       summarise(
-        ok = all(!is.na(author_effect_id)) &&
+        ok = all(effect_id %in% author$effect_id) &&
           all(!is.na(estimate) | !is.na(p_value) |
                 (!is.na(lower) & !is.na(upper)))
       ) %>%
       pull(ok),
     public %>%
-      filter(effect_source != "author_reported") %>%
+      filter(effect_source == "raw_derived") %>%
       summarise(
-        ok = all(!is.na(raw_effect_id)) &&
+        ok = all(effect_id %in% selected_raw$effect_id) &&
           all(!is.na(raw_n_t) & !is.na(raw_n_c)) &&
           all(!is.na(raw_event_t) | !is.na(raw_mean_t))
       ) %>%

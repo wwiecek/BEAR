@@ -6,29 +6,55 @@ Trials that reported results in the EU Clinical Trials Register, <https://www.cl
 18 January 2026
 
 **Data collection:**
-We used the R package `ctrdata` [@herold2025ctrdata] to create a snapshot of EU CTR (`collection = "euctr"`); we downloaded only trial records with results. We stored the downloaded records in a local SQLite database and extracted a fixed set of protocol and results fields plus several fields computed by `ctrdata` (trial phase, sample size, and a "first primary endpoint" p-value/size derived by the package). We use only the EU CTR portion of this extraction in BEAR.
+We used the R package `ctrdata` [@herold2025ctrdata] to download registry records 
+with results. The registry covers interventional trials of medicinal products.
+We downloaded only trial records with results. We included several fields computed 
+by `ctrdata` (trial phase, sample size, and a "first primary endpoint" p-value/size 
+derived by the package). The snapshot contains 25,843 trial records, each with 
+a distinct EudraCT number. 
+
 
 **Data availability:**
-EUCTR is publicly accessible. The EUCTR legal notice notes that publication on EUCTR does not constitute an endorsement of the information reported.
+EUCTR is publicly accessible. The EUCTR legal notice notes that publication on 
+EUCTR does not constitute an endorsement of the information reported.
 
 **Data processing:**
-Processing was extensive. We use only primary endpoints.
+Processing was extensive. 
+
+We work only with primary endpoints.
+
+The standalone dataset (`euctr.rds`) contains 24,163 usable analyses of primary 
+endpoints from 8,775 trials. Of 36,792 primary endpoints, 23,311 have no reported 
+analysis and 520 have reported analyses from which we could derive no z-value.
+
+The main BEAR dataset keeps studies that (1) are randomised, (2) are interventional,
+and (3) have fewer than 20 candidate effect rows (see the description in this section).
+This gives 7,844 trials. 
+
 We default missing CI levels to 95% and where truncation of p-values was not 
 stated we assume equality (the latter is the case for about 15% of data). 
 Where the data do not report whether a test is one- or two-sided, we assume two-sided.
 The rest of the derivation of z-values follows the
 _Standard procedure for dealing with p-values and confidence intervals_. 
-We set `year` to the year of entry since completion dates were unavailable.
 We dropped rows only when `z` was missing; infinite z-values are included.
+16,653 z-values (68.9%) come from confidence intervals and 7,510 (31.1%) from 
+p-values. The corresponding counts in combined BEAR are 12,059 (69.3%) and 5,334 
+(30.7%). When we use a bounded p-value, we also use reported 
+inequality (e.g. p < 0.05) in BEAR.rds. Similarly to clinicaltrials.gov, note 
+that some of the comparisons are non-inferiority and equivalence analyses and a 
+p-value may refer to a margin.
+Also note that each row represents one reported statistical analysis, so a test 
+comparing several groups is still one row of data. 
+
 We harmonise phase labels to follow the same naming convention as ClinicalTrials.gov.
+
+
 
 **Study characteristics:**
 
-- **Sample size:** `ss` is the extracted endpoint sample size (`n`).
-
-- **Study ID:** we use the EudraCT trial identifier (`id`).
-- `subset` records trial phase.
-
-- The registry extract does not provide a row-level randomisation indicator, so BEAR does not classify the trial design.
-- Effect measures are derived from reported estimand labels; about half of these are mean differences, hazard ratios, odds ratios, risk differences, or risk ratios. Another one third have other category (in `BEAR.rds` this is coded as "other"), and 23% have no measure.
-- `subset` records registry phase.
+- **Study ID** is the EudraCT number.
+- **Sample size.** We derive the sample size of a comparison by adding the participant counts for the arms used in the comparison, when the those arms are mutually exclusiv. There is more data on sample sizes in other columns of `euctr.rds`.
+- **Analysis population**: note that in about 5% of cases the population analysed is a subgroup. 
+- **Topic** records the primary intervention type, using the same labels as ClinicalTrials.gov. We classify explicit drug–device combinations as `combination_product` and explicit gene therapies as `genetic`. A large majority is just `drug` or `biological`. If a trial has several inferred types, we assign the first present in this order: drug, biological, genetic, combination product. 
+- **Study characteristics** include trial title, sponsor, therapeutic area, medical condition, MedDRA entries, and design and comparator fields. There is much more rich information,; see data dictionary for more info.
+- **Subset** records the reported trial phase. 

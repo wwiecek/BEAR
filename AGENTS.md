@@ -51,11 +51,10 @@ Read both files before making changes in `BEAR/`.
 ## todo.md and issue tracking
 
 I often work on issues by storing them in todo.md and fetching them into Codex.
-When starting to work on an issue, check against .md files in todo/ to see if
-you are working on a "live" issue. If yes, propose to remove the relevant description
-from the .md file when done OR propose additions/modifications to issues that 
-haven't been fully resolved or require a follow up work. 
-Make sure I approve them before removing/adding/editing.
+When starting work, check the Markdown files in `todo/` for an existing item.
+You may update existing items to reflect work completed. Keep updates brief
+and focused on what remains. Ask before removing an existing item.
+Add completely new items to `todo/todo_agents.md`.
 
 
 ## Current Assumptions

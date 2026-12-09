@@ -33,16 +33,13 @@ Work from the BEAR root when step 10 reports descriptions to review.
 
 ## Output fields
 
-- `non_inferior_desc_exists`: whether the analysis has a
-  `non_inferiority_description`.
 - `non_inferior_type_constructed`: the type of hypothesis the analysis
   tests: `SUPERIORITY`, `NON_INFERIORITY`, `EQUIVALENCE`,
   `NON_INFERIORITY_OR_EQUIVALENCE` or `UNKNOWN`.
 - `non_inferior_margin`: the margin or threshold stated in the description, as
   text.
 
-The columns apply to author-reported rows. Raw-derived rows have `NA` in all
-three.
+The columns apply to author-reported rows. Raw-derived rows have missing values.
 
 Files:
 

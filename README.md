@@ -37,7 +37,7 @@ Here is a short summary of what’s included in BEAR:
 | Dataset | Domain | Values | Meta-analyses | Studies | Values/study | Significant |
 |:---|:---|---:|---:|---:|---:|---:|
 | Cochrane\* | medicine & health | 33,507 | 5,529 | 26,095 | 1.3 | 33.2% |
-| EUDRA | clinical trials | 8,616 | \- | 8,616 | 1.0 | 41.4% |
+| EUDRA | clinical trials | 17,393 | \- | 7,844 | 2.2 | 42.0% |
 | Metapsy | psychotherapy | 4,395 | 20 | 1,494 | 2.9 | 48.4% |
 | Nuijten et al | intelligence | 2,439 | \- | 1,913 | 1.3 | 52.9% |
 | What Works Clearing. | education | 7,080 | \- | 1,402 | 5.0 | 34.2% |
@@ -91,7 +91,7 @@ additional columns that store values from original studies.
 
 | Category     | Datasets | Studies | Meta-analyses |  Values | Significant |
 |:-------------|---------:|--------:|--------------:|--------:|------------:|
-| curated      |        8 |  37,269 |               | 123,277 |       43.4% |
+| curated      |        8 |  36,497 |               | 132,054 |       43.3% |
 | meta         |        9 |  53,704 |         7,090 | 189,251 |       42.2% |
 | replications |        3 |     388 |            28 |   1,956 |       44.2% |
 | scrape       |        4 | 155,322 |               | 165,653 |       69.4% |
@@ -179,9 +179,9 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 | Yang et al                  |  0.73 | 0.37 |   0.22 |        0.35 | 0.78 |
 | Szucs and Ioannidis         |  0.35 | 0.35 |   0.14 |        0.33 | 0.84 |
 | What Works Clearing.        |  0.92 | 0.34 |   0.18 |        0.32 | 0.77 |
-| clinicaltrials.gov + EU CTR |  0.56 | 0.33 |   0.20 |        0.32 | 0.74 |
 | psymetadata                 |  0.66 | 0.32 |   0.20 |        0.30 | 0.72 |
 | Brodeur et al               |  0.67 | 0.32 |   0.14 |        0.30 | 0.82 |
+| clinicaltrials.gov + EU CTR |  0.51 | 0.30 |   0.18 |        0.28 | 0.78 |
 | Cochrane                    |  0.82 | 0.28 |   0.12 |        0.26 | 0.77 |
 | Bartos et al                |  0.81 | 0.23 |   0.08 |        0.20 | 0.74 |
 | SCORE replications          |  0.70 | 0.51 |   0.33 |        0.49 | 0.88 |

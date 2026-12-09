@@ -258,7 +258,7 @@ trial_characteristic_cols <- c(
 )
 
 public_cols <- c(
-  "effect_id", "author_effect_id", "raw_effect_id", "effect_source",
+  "effect_id", "effect_source",
   "include_in_bear", "result_id", "nct_id",
   "outcome_id", "outcome_analysis_id",
   "brief_title", "official_title", "study_type", "phase", "overall_status",
@@ -278,12 +278,12 @@ public_cols <- c(
   "has_industry_sponsor",
   "outcome_type", "outcome_title", "outcome_time_frame",
   "measurement_stratum_id", "measurement_title", "measurement_units",
-  "measure_class", "measure_detailed", "scale", "effect", "b", "se", "z", "z_operator",
+  "measure_class", "measure_detailed", "scale", "b", "se", "z", "z_operator",
   "linked_result_group_ids", "linked_group_codes",
   "n_linked_groups", "method", "param_type",
   "estimate", "lower", "upper", "p_value", "p_value_modifier",
   "ci_percent", "ci_n_sides", "non_inferiority_type",
-  "non_inferiority_description", "non_inferior_desc_exists",
+  "non_inferiority_description",
   "non_inferior_type_constructed", "non_inferior_margin",
   "raw_event_t", "raw_event_c", "raw_n_t", "raw_n_c",
   "raw_mean_t", "raw_mean_c", "raw_sd_t", "raw_sd_c",
@@ -339,6 +339,11 @@ stopifnot(
         "raw_n_c", "raw_mean_t", "raw_mean_c", "raw_sd_t", "raw_sd_c") %in%
         names(public)),
   !anyDuplicated(names(public)),
+  identical(merged$effect, merged$b),
+  all(with(merged, effect_id[effect_source == "author_reported"] ==
+             author_effect_id[effect_source == "author_reported"])),
+  all(with(merged, effect_id[effect_source == "raw_derived"] ==
+             raw_effect_id[effect_source == "raw_derived"])),
   all(public$measure_detailed[which(
     public$measure_class == "Standardized Mean Difference" &
       public$effect_source == "raw_derived"

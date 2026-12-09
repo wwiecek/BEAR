@@ -45,6 +45,8 @@ public <- public %>%
             by = "non_inferiority_description", na_matches = "never") %>%
   mutate(
     author_row = effect_source == "author_reported",
+    non_inferior_desc_exists = author_row & !is.na(non_inferiority_description) &
+      str_trim(non_inferiority_description) != "",
     non_inferior_type_constructed = if_else(
       author_row,
       ctgov_ni_resolve_type(final_type, non_inferiority_type, non_inferior_desc_exists),
@@ -78,6 +80,9 @@ validation_checks <- tibble::tibble(
 print(validation_checks, n = nrow(validation_checks), width = Inf)
 stopifnot(all(validation_checks$passed))
 
+public <- public %>%
+  select(-non_inferior_desc_exists,
+         -any_of(c("effect", "author_effect_id", "raw_effect_id")))
 save_rds_summary(public, out_path)
 write_csv(ni_queue, ni_queue_path, na = "")
 

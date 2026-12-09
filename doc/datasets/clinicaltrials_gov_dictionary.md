@@ -6,9 +6,7 @@ The summary column is computed from `clinicaltrialsgov.rds` when this dictionary
 
 | Variable | Definition | Summary |
 |:--|:--|:--|
-| `effect_id` | Unique row identifier for the merged ClinicalTrials.gov effect row. |  |
-| `author_effect_id` | Identifier for the author-reported outcome-analysis effect row. |  |
-| `raw_effect_id` | Identifier for the selected raw endpoint calculation row. |  |
+| `effect_id` | Unique identifier for the author-reported analysis or raw-derived effect, as indicated by effect_source. |  |
 | `effect_source` | Source of the effect estimate used for b, se, z, and z_operator. | raw_derived 88,633 (53.5%); author_reported 76,934 (46.5%) |
 | `include_in_bear` | Selected by the author-versus-raw rule for possible inclusion in BEAR.rds. When both values are available for the same comparison, BEAR.rds uses the author-reported value; the raw-derived value remains available in this ClinicalTrials.gov dataset with this flag set to FALSE. | TRUE 144,432 (87.2%) |
 | `result_id` | BEAR-defined identifier linking calculations for the same trial, outcome and unordered pair of result groups. |  |
@@ -89,7 +87,6 @@ The summary column is computed from `clinicaltrialsgov.rds` when this dictionary
 | `measure_class` | Effect-size family used by BEAR summaries. | Standardized Mean Difference 55,371 (33.4%); Probit Difference 33,262 (20.1%); missing 26,616 (16.1%); Mean Difference 19,099 (11.5%); Geometric Ratio 7,637 (4.6%); remaining 23,582 (14.2%) |
 | `measure_detailed` | Detailed effect-size label distinguishing Hedges g for raw-derived standardized mean differences from author-reported SMD. |  |
 | `scale` | Scale of the stored effect size. | raw 58,408 (35.3%); smd 55,371 (33.4%); probit 33,262 (20.1%); log 18,526 (11.2%) |
-| `effect` | Effect estimate used for BEAR-facing analysis. |  |
 | `b` | Effect estimate used for z-value calculations where available. |  |
 | `se` | Standard error of the effect estimate where available. |  |
 | `z` | Signed z-value used in BEAR analyses. |  |
@@ -113,7 +110,6 @@ The summary column is computed from `clinicaltrialsgov.rds` when this dictionary
 | `ci_n_sides` | Number of sides for the source-reported confidence interval. |  |
 | `non_inferiority_type` | Type of hypothesis tested by the source-reported analysis. |  |
 | `non_inferiority_description` | Source-reported free-text description of the non-inferiority or equivalence analysis. |  |
-| `non_inferior_desc_exists` | Whether the source-reported analysis has a non_inferiority_description. |  |
 | `non_inferior_type_constructed` | Type of hypothesis tested, classified from non_inferiority_description when present and from non_inferiority_type otherwise. |  |
 | `non_inferior_margin` | Margin or threshold stated in non_inferiority_description. |  |
 

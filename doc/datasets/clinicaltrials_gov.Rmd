@@ -34,21 +34,18 @@ alongside source data
 Where both (1) and (2) are available, we prefer (1), but also make (2)
 available in the full data table. For (2), we use standardised mean differences for
 continuous outcomes and probit differences for count outcomes.
-
-For the full dataset, we treat an author-reported and raw-derived row as
-overlapping when they have the same trial, outcome and pair of result
-groups. This match need not identify the same measurement or timepoint.
 Use `result_id` and `include_in_bear` to identify calculations accompanying
-the same group-pair comparison. `include_in_bear` is TRUE for all
-author-reported rows and for raw-derived rows without such a match. It is
-FALSE for matched raw-derived rows. The main BEAR dataset also applies
-the study-level restrictions described next. `measure_class` records the
-effect family, while `scale` records the units of the stored estimate.
-For raw-derived effects, result-group IDs and titles identify the two
-arms used to calculate the estimate.
+the same group-pair comparison. (For the full dataset, we treat an author-reported and raw-derived row as
+overlapping when they have the same trial, outcome and pair of result
+groups.)
 
 The main BEAR dataset keeps studies that (1) are randomised, (2) are interventional,
 and (3) have fewer than 20 candidate effect rows (see the description in this section).
+
+In `BEAR.rds`, `topic` records `intervention_type_primary`, and `subset` records
+trial phase. When a trial has several intervention types, a fixed priority
+rule selects one, with drug first. Unknown types are recorded as missing.
+The full file retains all recorded types in `intervention_types_all`.
 
 The full ClinicalTrials.gov table uses only completed studies but does not apply
 these three restrictions. It contains 165,567 rows from 30,084 studies. Of these rows,
@@ -63,10 +60,12 @@ The median study contributes one outcome ID
 and two rows to the full data table. Studies with 20 or more candidate effect
 rows remain in the full data table but are excluded from the main BEAR build.
 
-In the full data table, some rows derived from raw data have `direction_unknown == TRUE`, meaning that the control/reference arm could not be reliably inferred, so the sign should be treated
-as random.
-Users interested in controlled trials or signed z-values should filter the results
-accordingly.
+Even though the estimates are primary outcomes, a small proportion of rows 
+can reliably be identified as subgroup analyses. 
+
+In the full data table, control/reference arm could not be reliably inferred, so 
+the sign should be treated as random. Users interested in controlled trials or 
+signed z-values should filter the results accordingly, see `direction_unknown` column.
 
 See _Standard procedure for dealing with p-values and confidence intervals_ for
 how we created and chose the z-values based on p-values and confidence intervals.
@@ -96,7 +95,7 @@ example, many rows typed as equivalence or non-inferiority tests describe
 ordinary difference tests. `non_inferior_type_constructed` therefore
 classifies the test as superiority, non-inferiority, equivalence,
 non-inferiority or equivalence, or unknown from the description where one
-exists (`non_inferior_desc_exists`), and from `non_inferiority_type` otherwise,
+exists, and from `non_inferiority_type` otherwise,
 treating superiority and other types without a description as superiority
 tests. `non_inferior_margin` records the margin or threshold stated in the
 description.
@@ -106,6 +105,9 @@ description.
 
 - **Study ID:** we use the ClinicalTrials.gov trial identifier (`nct_id`).
 - `subset` records trial phase.
+- **Sample size.** In rows where we derive effect sizes ourselves, we calculate
+  sample size `ss` of the comparison (see columns `raw_n_t` and `raw_n_c`), unless
+  it exceeds stated enrollment. Otherwise we use stated trial `enrollment` as sample size. 
 - We include only randomised interventional studies, including parallel, crossover and factorial designs.
 - About half of all effects (by which we mean both reported and our derived
   estimates) are standardised mean differences, mean differences, or probit

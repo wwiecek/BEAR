@@ -6,6 +6,10 @@ editor_options:
 
 # To-do items for BEAR
 
+## First step towards building consistent schema and data dictionaries --- separate BEAR from individual datasets
+
+Instead of study characteristics have two fields, included in the individual dataset and
+included in BEAR.rds
 
 ## What are the effect size measures in WWC
 
@@ -182,7 +186,8 @@ Short spec:
 
 1.  Prioritise datasets with many columns or substantial metadata beyond
     `BEAR.rds`: Brodeur, Askarov, OSC, SCORE, WWC, Cochrane, Lang,
-    EUCTR, and Bartos.
+    and Bartos. The [EUCTR dictionary](../doc/datasets/EUCTR_dictionary.md)
+    is complete.
 2.  For each dataset, inspect the saved public `.rds` and make a
     best-guess definition for every column: row unit, source, meaning,
     allowed values or units, missingness, and notes needed for
@@ -203,24 +208,7 @@ Short spec:
     `doc/adding_new_datasets.md` so future datasets follow the same
     pattern.
 
-For the ClinicalTrials.gov dataset, run and interpret the existing
-predictor analysis of how effect sizes differ according to crucial
-predictors:
 
--   author-reported vs raw-outcome-derived
--   phase
--   domain
--   type of trial (drug, biological, device, procedure etc)
--   measure
-
-Inspect the proportion significant and median \|z\|, including among
-significant results, and decide which results matter. Then run mixture
-fits for informative subgroups and compare mixtures, replication
-probability and fitted summaries.
-
-Run the existing paired comparison of author-reported and
-raw-outcome-derived effect sizes, and interpret its plots and summary
-tables.
 
 ## PubMed downloads
 
@@ -277,117 +265,6 @@ is at least 6ft!
 ## Refitting of meta-analyses in all possible datasets
 
 Would be fun to measure heterogeneity
-
-## add `topics` to clinical trial registries
-
-The ClinicalTrials.gov and EUCTR `topic` columns are currently missing.
-Preserve current rows, trial identifiers, effects, statistics and phase
-`subset` values when adding topics. Save local copies of the relevant
-processed dataset and `BEAR.rds` immediately before each change.
-
-### ClinicalTrials.gov
-
-In September 2026, the retained sample had 60,470 estimates from
-23,060 trials. `domain_primary` was unknown for 7,742 estimates
-(12.80%) and 2,442 trials (10.59%). These historical counts must be
-recalculated for the current extract. The manual-review files under
-`data_raw/clinicaltrials.gov/validation/manual_review/` provide
-sampled unknown and multi-domain trials for inspection.
-
-This audit reproduces the coverage breakdown without depending on a
-saved CSV. Its filter follows `workflow/build_bear.R`; check that the
-filter still agrees with the build before interpreting the result.
-
-```r
-library(dplyr)
-
-clinical <- readRDS("data/clinicaltrialsgov.rds") %>%
-  filter(include_in_bear, study_type == "INTERVENTIONAL",
-         allocation == "RANDOMIZED", n_effect_rows_per_study < 20,
-         !is.na(z))
-bear <- readRDS("BEAR.rds")
-stopifnot(nrow(clinical) == sum(bear$dataset == "clinicaltrials"))
-
-coverage <- clinical %>%
-  count(domain_primary, name = "estimates") %>%
-  left_join(
-    clinical %>% distinct(nct_id, domain_primary) %>%
-      count(domain_primary, name = "trials"),
-    by = "domain_primary"
-  ) %>%
-  arrange(desc(estimates))
-print(coverage)
-
-clinical %>%
-  summarise(estimates = n(), trials = n_distinct(nct_id),
-            unknown_estimates = sum(is.na(domain_primary) |
-                                    domain_primary == "unknown"),
-            unknown_trials = n_distinct(nct_id[is.na(domain_primary) |
-                                                   domain_primary == "unknown"])) %>%
-  mutate(unknown_estimate_pct = 100 * unknown_estimates / estimates,
-         unknown_trial_pct = 100 * unknown_trials / trials)
-```
-
-The classifier in
-`process/clinicaltrials.gov/process/05_build_trial_characteristics.R`
-uses MeSH browse conditions and condition/keyword fallback, then selects
-one domain by priority. Its richer output has `domain_primary`,
-`domain_all`, `domain_n` and `domain_source`. Review three questionable
-primary assignments: NCT02781727 (growth hormone deficiency) is
-neurology; NCT04359771 (diabetic macular oedema) and NCT01056198
-(diabetic foot wounds) are cardiovascular. Unknowns include healthy
-volunteers and recognisable clinical subjects. A priority can select
-a co-occurring condition instead of the principal clinical subject.
-
-1.  Trace those examples and sampled unknown/multi-domain trials to
-    matched terms and priorities in
-    `process/clinicaltrials.gov/lib/domain_mesh_map.csv` and the
-    manual-review files. Decide with the maintainer whether to publish
-    the current priority-selected result or improve primary-domain
-    selection. Reuse the existing classifier.
-2.  Refresh trial metadata and join it to existing effects. Verify one
-    characteristics row per `nct_id`, unchanged row count and order,
-    and identical identifiers, effects and statistics against the
-    saved processed dataset. Report estimates and distinct trials
-    by domain, unknown rates and the three examples above.
-3.  Once the domain rule is accepted, set `topic = domain_primary`
-    in `workflow/build_bear.R`. Keep phase as `subset` and the richer
-    domain fields in `data/clinicaltrialsgov.rds`. Document the source
-    terms, fallback and priority rule. Validate topic categories and
-    coverage. Compare the new `BEAR.rds` with its saved copy: same row
-    order and all existing values except the intended `topic` change.
-
-### EUCTR
-
-The local database is `data_raw/eutrials/data/euctr_trials.sqlite`,
-collection `euctr`. The processed file has no therapeutic-area field.
-E.1.1.2 Therapeutic area is a candidate source; its database path and
-representation are unverified. An earlier `ctrdata`/`nodbi`
-installation failed because `jqr` needed `libjq-dev`. Resolve that
-dependency before field discovery.
-
-1.  Use `ctrShowOneTrial()` and `dbFindFields()` on the database to
-    locate E.1.1.2 and inspect actual records. Record the observed
-    field path and examples rather than inferring the JSON path.
-2.  Extract metadata without redownloading trials or recomputing
-    effects. Join by trial ID to `data/euctr.rds`; check for duplicate
-    country records, unchanged row count/order, and identical
-    identifiers, effects and statistics against the saved copy.
-3.  Assess coverage in the exact retained `BEAR.rds` sample (8,650
-    estimates in September 2026), by estimate and distinct trial.
-    Tabulate categories, value types, country-record consistency,
-    and multiple or hierarchical values.
-4.  Keep the raw field in `data/euctr.rds`. Derive readable labels
-    after inspecting codes, prefixes and multiple values. For example,
-    prefer `Nervous System Diseases` to
-    `Diseases [C] - Nervous System Diseases [C10]`.
-5.  If coverage is poor, inspect E.1.1 medical condition and E.1.2
-    MedDRA, and report their coverage before designing a fallback.
-6.  Add the reviewed topic in `workflow/build_bear.R`, retain phase
-    as `subset`, and document the exact source and derivation.
-    Compare the new `BEAR.rds` with its saved copy: same row order and
-    all existing values except the intended `topic` change. Report
-    coverage and categories by estimate and trial.
 
 ### Making BEAR more data rich
 

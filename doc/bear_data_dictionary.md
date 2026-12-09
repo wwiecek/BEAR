@@ -11,7 +11,7 @@ filtering and dataset-specific conventions.
 | `doi_meta` | DOI of the meta-analysis or systematic review containing the result. | Present only where that publication is identified. |
 | `doi_study` | DOI of the individual paper containing the study result. | Missing where no matching paper DOI is established. |
 | `doi_replication` | DOI of the publication reporting a replication. | May be shared by several replicated studies. |
-| `topic` | What the research is about. | Source-specific subject classification; not harmonised across datasets. |
+| `topic` | Subject or intervention category. | Source-specific classification; not harmonised across datasets. |
 | `subset` | How observations are divided. | Sampling, provenance, reporting or analysis grouping. |
 | `method` | Study design or identification strategy. | Standardised categories listed in Method. |
 | `measure` | Type of effect or estimand. | Standardised categories listed in Measure. |
@@ -21,7 +21,7 @@ filtering and dataset-specific conventions.
 | `p` | p-value | Interpretation and sidedness depend on the source. |
 | `b` | Effect estimate. | On the scale given by `effect_scale`, where known. |
 | `se` | Standard error corresponding to `b`. | Reported or derived. |
-| `ss` | Sample size. | Number of subjects or units used to obtain the estimate. |
+| `ss` | Sample size. | Generally the number of subjects or units used to obtain the estimate. ClinicalTrials.gov can use trial enrolment. |
 | `year` | Study, publication or registry year. | Convention depends on the dataset. |
 | `orig.z` | Original-study z-value attached to a replication. | Direction follows the original study. |
 | `orig.z_operator` | Bound on the original-study z magnitude. | Same convention as `z_operator`. |
@@ -35,7 +35,10 @@ filtering and dataset-specific conventions.
 `ss` records the number of subjects or other observational units contributing
 to an estimate, where known. It does not count estimates in a meta-analysis.
 Check the source units and reported values before mapping this field; leave
-it missing when a defensible sample size is unavailable.
+it missing when a defensible sample size is unavailable. For
+[ClinicalTrials.gov](datasets/clinicaltrials_gov.Rmd), `ss` uses trial
+enrolment when the comparison sample size is unavailable or exceeds
+enrolment.
 
 ## Identifiers
 
@@ -45,6 +48,10 @@ reliable study identifier: BEAR then uses a documented approximate identifier
 or, as a last resort, a row-unique ID. Such IDs do not establish that distinct
 rows come from distinct primary studies. Every dataset page describes its
 construction and limitations.
+
+For EUCTR, `studyid` is the EudraCT number. The standalone dataset
+retains the country record ID and an effect ID that encodes the source endpoint
+and analysis identifiers or their positions.
 
 DOI fields distinguish the publication level. In individual dataset files,
 `doi_collection` identifies a publication containing several meta-analyses,
@@ -64,13 +71,16 @@ dataset-specific; consult the individual dataset documentation before grouping.
 
 ## Topic and subset
 
-`topic` describes what the research is about: for example, a discipline,
-medical specialty, clinical condition, outcome domain or cognitive domain.
+`topic` groups studies or findings by subject or intervention. Subject
+categories include disciplines, medical specialties, clinical conditions
+and outcome domains. ClinicalTrials.gov and EUCTR use the same intervention
+categories for `topic`. Their dataset descriptions explain how each registry
+is mapped.
 Taxonomies and granularity differ across sources. It is primarily intended for
 within-dataset grouping; cross-dataset comparisons require further harmonisation.
 Classifications may be supplied by the source dataset or assigned by BEAR;
 the dataset page identifies their provenance.
-Missing values mean no subject classification has been assigned.
+Missing values mean no category has been assigned.
 
 `subset` describes a sampling, provenance, reporting or analysis grouping,
 such as trial phase, preregistration status, extraction location or source

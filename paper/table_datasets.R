@@ -6,7 +6,7 @@ library(scales)
 source("R/settings.R")
 source("R/paper_selection.R")
 
-bear <- readRDS("BEAR.rds")
+bear <- read_paper_data()
 
 paper_corpus_labels <- c(
   "Nuijten" = "\\textcite{nuijten2020intelligence}",
@@ -18,8 +18,10 @@ paper_corpus_labels <- c(
   "WWC" = "What Works Clearinghouse \\parencite{wwc2025studyfindings}",
   "Cochrane" = "Cochrane Database of Systematic Reviews",
   "Chavalarias" = "\\textcite{chavalarias2016evolution}",
+  "SCORE_replications" = "SCORE replications (Tyner et al 2026)",
   "SCORE_claims" = "SCORE claims (Tyner et al 2026)",
   "Lang" = "\\textcite{lang2025credible}",
+  "OSC" = "\\textcite{opensciencecollaborationEstimatingReproducibilityPsychological2015a}",
   "Szucs" = "\\textcite{szucs2017empirical}",
   "ctgov_euctr" = "clinicaltrials.gov + EU CTR",
   "BarnettWren" = "\\textcite{barnett2019examination}"
@@ -35,8 +37,10 @@ paper_corpus_purpose <- c(
   "WWC" = "Education intervention effect sizes",
   "Cochrane" = "Systematic reviews in health and medicine",
   "Chavalarias" = "Text-mined $p$-values from Medline and PubMed",
+  "SCORE_replications" = "Matched replications of published claims",
   "SCORE_claims" = "Claims from papers selected for SCORE",
   "Lang" = "Principal and abstract results from economics papers",
+  "OSC" = "Replications of psychology experiments",
   "Szucs" = "Text-mined $t$-tests in cognitive neuroscience",
   "ctgov_euctr" = "Clinical trial registries in the United States and Europe",
   "BarnettWren" = "Text-mined confidence intervals in health and medicine"
@@ -83,22 +87,28 @@ body_lines <- c(
   paste0("\\multicolumn{5}{l}{\\emph{",
          paper_collection_group_labels["domain_sample"], "}}\\\\"),
   "\\midrule",
-  vapply(paper_groups$domain_sample, format_row, character(1))
+  vapply(paper_groups$domain_sample, format_row, character(1)),
+  "\\addlinespace",
+  "\\midrule",
+  paste0("\\multicolumn{5}{l}{\\emph{",
+         paper_collection_group_labels["replication_effort"], "}}\\\\"),
+  "\\midrule",
+  vapply(paper_groups$replication_effort, format_row, character(1))
 )
 
 table_lines <- c(
   "\\begin{table}",
   "\\centering",
   "\\small",
-  "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{4.3cm}@{\\hspace{0.6cm}}p{5.8cm}rrc}",
+  "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{4.3cm}@{\\hspace{0.6cm}}p{6.8cm}rrc}",
   "\\textbf{Corpus} & \\textbf{Purpose of dataset} & \\textbf{study units} & \\textbf{$\\bar{k}$} & \\textbf{\\% signif.} \\\\",
   "\\toprule",
   body_lines,
   "\\bottomrule",
   "\\end{tabular}",
   paste0(
-    "\\caption{Datasets included in the paper, grouped into curated sets and ",
-    "representative domain samples. ",
+    "\\caption{Datasets included in the paper, grouped into curated sets, ",
+    "representative domain samples, and replication projects. ",
     "Study units are source-specific studies, trials, papers, or claims. ",
     "$\\bar{k}$ is the mean number of observations per study unit, and ",
     "``\\% signif.'' is the percentage of absolute $z$-values exceeding ",

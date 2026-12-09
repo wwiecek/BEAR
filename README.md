@@ -54,7 +54,7 @@ Here is a short summary of what’s included in BEAR:
 | Brodeur et al | economics | 15,917 | \- | 328 | 48.5 | 35.7% |
 | Costello and Fox | ecology & evolution | 88,218 | 466 | 12,927 | 6.8 | 41.9% |
 | Lang | economics | 3,885 | \- | 730 | 5.3 | 57.6% |
-| SCORE, all claims | social & behavioural sciences | 1,942 | \- | 159 | 12.2 | 74.9% |
+| SCORE | social & behavioural sciences | 1,942 | \- | 159 | 12.2 | 74.9% |
 | Sladekova et al | psychology | 2,758 | 70 | 1,075 | 2.6 | 53.0% |
 | Szucs and Ioannidis | cognitive neuroscience | 16,887 | \- | 2,261 | 7.5 | 62.0% |
 | Yang et al | ecology & evolution | 17,638 | 87 | 3,796 | 4.6 | 41.7% |
@@ -164,7 +164,7 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 | Sladekova et al             |  0.82 | 0.54 |   0.40 |        0.52 | 0.86 |
 | Nuijten et al               |  0.85 | 0.48 |   0.29 |        0.47 | 0.88 |
 | Askarov et al               |  0.70 | 0.48 |   0.29 |        0.46 | 0.88 |
-| SCORE, all claims           |  0.12 | 0.47 |   0.27 |        0.45 | 0.88 |
+| SCORE                       |  0.12 | 0.47 |   0.27 |        0.45 | 0.88 |
 | Metapsy                     |  0.73 | 0.43 |   0.22 |        0.41 | 0.87 |
 | Lang                        |  0.24 | 0.42 |   0.23 |        0.41 | 0.86 |
 | Arel-Bundock et al          |  0.64 | 0.40 |   0.20 |        0.38 | 0.85 |

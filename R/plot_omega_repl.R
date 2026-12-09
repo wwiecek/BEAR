@@ -2,8 +2,9 @@
 # probability among significant original results.
 
 build_omega_repl_data <- function(mixtures = load_all_mixtures(),
-                                  repl_path = "paper/power_sign_rep.csv",
-                                  seed = 20260518) {
+                                  repl_path = "results/power_sign_rep.csv",
+                                  seed = 20260518,
+                                  psr = read_csv(repl_path, show_col_types = FALSE)) {
   had_seed <- exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
   if(had_seed)
     old_seed <- get(".Random.seed", envir = .GlobalEnv)
@@ -15,7 +16,7 @@ build_omega_repl_data <- function(mixtures = load_all_mixtures(),
   }, add = TRUE)
   set.seed(seed)
 
-  paper_repl <- read_csv(repl_path, show_col_types = FALSE) %>%
+  paper_repl <- psr %>%
     select(dataset, repl_signif)
 
   omega_repl <- tibble(dataset = names(mixtures)) %>%

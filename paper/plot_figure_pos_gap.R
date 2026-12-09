@@ -11,7 +11,7 @@ source("R/paper_selection.R")
 
 set.seed(42)
 
-mfl <- load_all_mixtures(exclude = paper_analysis_exclude)
+mfl <- load_paper_mixtures(exclude = paper_analysis_exclude)
 paper_datasets <- intersect(paper_selected_datasets, names(mfl))
 mfl <- mfl[paper_datasets]
 

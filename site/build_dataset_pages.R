@@ -5,7 +5,7 @@ dataset_dir <- "../doc/datasets"
 output_dir <- "datasets"
 index_file <- "_dataset_index.md"
 downloads_file <- "dataset_downloads.csv"
-model_summary_file <- "../paper/power_sign_rep.csv"
+model_summary_file <- "../results/power_sign_rep.csv"
 download_base_url <- "https://github.com/wwiecek/BEAR_data/blob/main"
 dataset_classification_file <- "../doc/dataset_classification.csv"
 source("../R/settings.R", local = TRUE)

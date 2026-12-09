@@ -30,7 +30,7 @@ library(readr)
 source("R/settings.R")
 bear <- readRDS("BEAR.rds")
 tab_psr <- suppressMessages(
-  readr::read_csv("paper/power_sign_rep.csv", show_col_types = FALSE))
+  readr::read_csv("results/power_sign_rep.csv", show_col_types = FALSE))
 
 fmt_int <- function(x) format(x, big.mark = ",", scientific = FALSE)
 fmt_num <- function(x, digits = 2) format(round(x, digits), nsmall = digits)

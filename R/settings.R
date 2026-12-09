@@ -30,7 +30,7 @@ bear_names <- c(
   "CostelloFox" = "Costello and Fox",
   "Head" = "Head et al",
   "JagerLeek" = "Jager and Leek",
-  "SCORE_claims" = "SCORE, all claims",
+  "SCORE_claims" = "SCORE",
   "Metapsy" = "Metapsy",
   "Sladekova" = "Sladekova et al",
   "WWC" = "What Works Clearing.",

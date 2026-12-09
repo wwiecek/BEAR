@@ -4,7 +4,7 @@
 load_bear_mixture_inputs <- function(exclude = NULL,
                                      mixture_dir = "mixtures",
                                      bear_lists_path = "paper/bear_lists.Rdata",
-                                     psr_path = "paper/power_sign_rep.csv",
+                                     psr_path = "results/power_sign_rep.csv",
                                      envir = parent.frame()) {
   mixture_files <- list.files(mixture_dir, pattern = "\\.rds$", full.names = TRUE)
   mixture_names <- sub("\\.rds$", "", basename(mixture_files))

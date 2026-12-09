@@ -2,8 +2,9 @@
 
 `BEAR_replications.rds` combines replication estimates from Many Labs 2,
 Open Science Collaboration and SCORE, with original-study statistics where
-available. The fuller processed tables are in [data](data). SCORE all claims
-is documented with the [main BEAR datasets](../doc/datasets/SCORE.Rmd).
+available. The fuller processed tables are in [data](data). The main BEAR
+release documents [SCORE](../doc/datasets/SCORE.Rmd), which contains
+claim-text statistics.
 
 | Project | Processed rows | Combined rows | Source notes |
 | --- | ---: | ---: | --- |
@@ -28,7 +29,6 @@ Run these commands from the BEAR project root using the saved processed files.
 ```sh
 Rscript --vanilla replications/build_replications.R
 Rscript --vanilla replications/fit_mixtures.R
-Rscript --vanilla replications/plot_mixture_comparison.R
 ```
 
 To reproduce the processed inputs first, obtain the raw packages from the
@@ -43,8 +43,9 @@ links in the source notes and run the corresponding processors from the root.
 `data/psymetadata_manylabs2018.rds` is the historical Many Labs 2 subset used
 to check the processor. It is a validation input. The six fitted distributions
 and their performance summaries are saved in this folder.
-The `figures/` folder preserves the previous standalone mixture plots. The comparison script
-writes the four-panel figure used by the optimism paper.
+The `figures/` folder preserves the previous standalone mixture plots. To reproduce the optimism
+paper figures after fitting the main and archive mixtures, run
+`Rscript --vanilla paper/plot_figure_mixtures_collection_groups.R`.
 
 ## Related databases
 

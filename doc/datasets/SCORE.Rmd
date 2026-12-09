@@ -1,4 +1,4 @@
-## SCORE all claims (social science)
+## SCORE
 
 **Reference:**
 @tyner2026investigating.
@@ -11,9 +11,11 @@ behavioural sciences.
 The SCORE replication package is available at <https://osf.io/g5sny/>. The package includes replication data as well as reviews of claims made in the included papers.
 
 **Data description and source:**
-The all-claims source dataset has 3,066 rows. These are claims from papers
-selected for the SCORE project. We select one statistic per claim, and 1,942
-claim rows are included after BEAR processing and filtering.
+The SCORE project supplies several datasets. The BEAR release uses the
+all-claims dataset, with 3,066 claims from the papers selected for the project.
+We select one statistic per claim and retain 1,942 rows after filtering.
+The matched original and replication results are available in the replication
+archive.
 
 **Data processing:**
 Reported effects are heterogeneous across the source papers.

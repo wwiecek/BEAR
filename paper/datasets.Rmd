@@ -17,7 +17,7 @@ repo_root <- normalizePath(file.path(dirname(knitr::current_input()), ".."))
 knitr::opts_knit$set(root.dir = repo_root)
 ```
 
-This appendix describes the 14 corpora used in the paper. Note that the full BEAR
+This appendix describes the 16 corpora used in the paper. Note that the full BEAR
 database contains additional datasets. More complete documentation is available online.
 
 ```{r stitch, echo=FALSE, results="asis", message=FALSE, warning=FALSE}
@@ -26,8 +26,7 @@ suppressPackageStartupMessages(library(tidyverse))
 source("R/settings.R")
 source("R/paper_selection.R")
 
-psr_table <- readr::read_csv("paper/power_sign_rep.csv",
-                             show_col_types = FALSE) |>
+psr_table <- read_paper_psr() |>
   dplyr::transmute(dataset, PoS = assurance)
 
 paper_groups <- lapply(paper_dataset_groups, order_paper_datasets,
@@ -44,8 +43,10 @@ dataset_files <- c(
   "Lang" = "doc/datasets/Lang.Rmd",
   "Metapsy" = "doc/datasets/Metapsy.Rmd",
   "Nuijten" = "doc/datasets/psymetadata_Nuijten.Rmd",
+  "OSC" = "replications/paper_docs/OSC.Rmd",
   "psymetadata" = "doc/datasets/psymetadata_Nuijten.Rmd",
-  "SCORE_claims" = "doc/datasets/SCORE.Rmd",
+  "SCORE_claims" = "replications/paper_docs/SCORE.Rmd",
+  "SCORE_replications" = "replications/paper_docs/SCORE.Rmd",
   "Szucs" = "doc/datasets/Szucs.Rmd",
   "WWC" = "doc/datasets/WWC.Rmd",
   "ctgov_euctr" = "doc/datasets/clinicaltrials_gov.Rmd",
@@ -61,9 +62,9 @@ if ("ctgov_euctr" %in% paper_datasets) {
   )
 }
 
-for (i in seq_along(child_files)) {
-  cat(if (i == 1L) "\n\n" else "\n\n\\newpage\n\n")
-  cat(knitr::knit_child(child_files[i], quiet = TRUE), sep = "\n")
+for (child in child_files) {
+  cat("\n\n\\newpage\n\n")
+  cat(knitr::knit_child(child, quiet = TRUE), sep = "\n")
 }
 
 cat("\n\n\\newpage\n\n")

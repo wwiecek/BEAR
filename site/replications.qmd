@@ -15,7 +15,7 @@ The combined file pairs replication estimates with original-study statistics whe
 The archive also contains the fuller project files, source notes and instructions
 for rebuilding the data and fitting the models.
 
-[SCORE all claims](datasets/score.qmd) is part of the main BEAR release.
+[SCORE](datasets/score.qmd) in the main BEAR release contains claims extracted from the source papers.
 
 ## Related databases
 

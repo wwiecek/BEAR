@@ -14,4 +14,4 @@ bear_summary_psr <- bear %>%
   summarise(prop_signif = sum((abs(z) > 1.959) & (z_operator != "<"))/n())
 
 write_csv(summarise_mixture_psr(load_all_mixtures(), bear_summary_psr),
-          "paper/power_sign_rep.csv")
+          "results/power_sign_rep.csv")

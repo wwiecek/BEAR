@@ -39,7 +39,9 @@ reference_metadata <- function(reference) {
 
 lookup_reference_dois <- function(papers, cache_path) {
   queries <- papers %>% filter(is.na(source_doi), !is.na(reference)) %>%
-    distinct(query = reference, input_year = source_year) %>%
+    mutate(input_year = if ("source_year" %in% names(papers))
+      source_year else NA_integer_) %>%
+    distinct(query = reference, input_year) %>%
     bind_cols(reference_metadata(.$query), .) %>%
     mutate(source_year = coalesce(source_year, input_year)) %>%
     select(-input_year)

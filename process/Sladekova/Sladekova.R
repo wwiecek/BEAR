@@ -3,6 +3,7 @@
 # Study IDs are approximate within-meta-analysis groupings.
 
 library(tidyverse)
+source("R/settings.R")
 source("R/write_summary.R")
 source("R/doi_lookup.R")
 source("R/z_derivation_helpers.R")
@@ -129,6 +130,93 @@ onedf <- imap(dfs, function(df, metaid) {
 }) %>% 
   dplyr::bind_rows(.id = "metaid") %>%
   relocate(studyid, study_label)
+
+# Validate source values and classifications before saving -----
+
+stopifnot(!any(startsWith(onedf$studyid, "label_")))
+stopifnot(identical(names(onedf), c(
+  "studyid", "study_label", "metaid", "doi_meta", "topic", "measure", "effect_scale",
+  "b", "se", "z", "ss", "year")))
+if(file.exists("doi/Sladekova/final/meta_doi_mapping.rds")) {
+  lookup <- readRDS("doi/Sladekova/final/meta_doi_mapping.rds")
+  meta_dois <- set_names(lookup$doi_meta, lookup$key)
+  meta_topics <- set_names(lookup$topic, lookup$key)
+  stopifnot(!anyDuplicated(lookup$key),
+            identical(onedf$topic,
+              unname(meta_topics[str_extract(onedf$metaid, "^[AB][0-9]+")])),
+            all(is.na(onedf$topic[startsWith(onedf$metaid, "B281_")])),
+            identical(onedf$doi_meta,
+              unname(meta_dois[str_extract(onedf$metaid, "^[AB][0-9]+")])),
+            all(is.na(onedf$doi_meta[startsWith(onedf$metaid,
+                                                   "A191_")])))
+}
+
+stopifnot(!anyDuplicated(metadata$metaid),
+          setequal(unique(onedf$metaid), metadata$metaid),
+          all(na.omit(onedf$measure) %in% bear_measure_levels),
+          all(onedf$effect_scale %in% c("raw", "fisher_z",
+            "raw correlation and Fisher variance", "possible mismatch", "unclear")))
+stopifnot(identical(as.integer(table(factor(onedf$effect_scale,
+  levels = c("raw", "fisher_z", "raw correlation and Fisher variance",
+             "possible mismatch", "unclear")))), c(5013L, 2758L, 3380L, 230L, 253L)))
+
+# Every supplied non-missing pair survives, on its original scale and in order.
+expected <- map_dfr(dfs, ~ mutate(.x, source_row = row_number()) %>%
+                     filter(!is.na(yi), !is.na(vi)) %>%
+                     select(yi, vi, source_row), .id = "metaid")
+stopifnot(identical(onedf$metaid, expected$metaid),
+          isTRUE(all.equal(onedf$b, expected$yi)),
+          isTRUE(all.equal(onedf$se^2, expected$vi)),
+          isTRUE(all.equal(onedf$z, expected$yi / sqrt(expected$vi))),
+          all(is.na(onedf$ss) | onedf$ss > 0))
+
+# Fallback identifiers are anchored to source positions before filtering.
+fallback <- str_detect(onedf$studyid, "^row_[0-9]+$")
+stopifnot(identical(onedf$studyid[fallback],
+                    paste0("row_", str_pad(expected$source_row[fallback],
+                                          5, pad = "0"))))
+
+# Named source columns substantiate the mappings; they are not runtime guesses.
+walk(seq_len(nrow(metadata)), function(i) {
+  info <- metadata[i, ]
+  df <- dfs[[info$metaid]]
+  stopifnot(isTRUE(all.equal(df$yi, df[[info$effect_column]])),
+            isTRUE(all.equal(df$vi, df[[info$variance_column]])))
+  for (column in na.omit(c(info$n_total, info$n_arm1, info$n_arm2)))
+    stopifnot(column %in% names(df))
+})
+
+rows <- function(metaid) filter(onedf, .data$metaid == .env$metaid)
+
+# Fisher effects must not be transformed twice or removed for exceeding one.
+for (metaid in c("A35_3.csv", "B109_1.csv")) {
+  df <- rows(metaid)
+  stopifnot(all(df$effect_scale == "fisher_z"),
+            isTRUE(all.equal(df$b, dfs[[metaid]]$z)))
+}
+stopifnot(sum(abs(rows("B109_1.csv")$b) > 1) == 20)
+
+# Preserve source variances and distinguish the unresolved scale pairings.
+stopifnot(all(rows("A235_2.csv")$effect_scale == "raw"),
+          isTRUE(all.equal(rows("A235_2.csv")$se^2, dfs[["A235_2.csv"]]$vr)),
+          all(rows("A23_1.csv")$effect_scale == "possible mismatch"),
+          all(rows("B680_1.csv")$effect_scale == "possible mismatch"),
+          all(rows("B364_1.csv")$effect_scale == "unclear"),
+          all(rows("A114_1.csv")$effect_scale ==
+                "raw correlation and Fisher variance"))
+
+# Counts come from analytical totals or distinct arms, never duplicated arms.
+stopifnot(isTRUE(all.equal(rows("A35_3.csv")$ss,
+                          dfs[["A35_3.csv"]]$n1 + dfs[["A35_3.csv"]]$n2)),
+          isTRUE(all.equal(rows("B92_1.csv")$ss,
+                          as.numeric(dfs[["B92_1.csv"]]$Total_N))),
+          isTRUE(all.equal(rows("B319_1.csv")$ss,
+                          as.numeric(dfs[["B319_1.csv"]]$N))),
+          isTRUE(all.equal(rows("A220_1.csv")$ss,
+                          dfs[["A220_1.csv"]]$n_young +
+                            dfs[["A220_1.csv"]]$n_old)),
+          all(is.na(rows("B744_1.csv")$ss)),
+          all(is.na(rows("B680_1.csv")$ss)))
 
 save_rds_summary(onedf, "data/Sladekova.rds")
 rm(onedf)

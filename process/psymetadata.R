@@ -1,6 +1,7 @@
 # Prepare package datasets, retaining their documented effect-size scales.
 library(psymetadata)
 library(tidyverse)
+source("R/settings.R")
 source("R/write_summary.R")
 
 ps_items <- data(package = "psymetadata")$results %>%
@@ -106,6 +107,31 @@ df_psymetadata <-
                                   subset %in% raw_subsets ~ "raw",
                                   TRUE ~ "smd")) %>%
   relocate(measure, effect_scale, .before = z)
+
+# Validate source values and scale labels before saving -----
+
+stopifnot(nrow(df_psymetadata) == 12367,
+          all(df_psymetadata$measure %in% bear_measure_levels),
+          all(df_psymetadata$effect_scale %in% bear_effect_scale_levels))
+for (item in unique(df_psymetadata$subset)) {
+  raw <- load_psy(item)
+  yi <- if ("yi" %in% names(raw)) raw$yi else raw$yi_r
+  vi <- if ("vi" %in% names(raw)) raw$vi else raw$vi_r
+  keep <- !is.na(yi) & !is.na(vi) & is.finite(yi) & is.finite(vi) & vi > 0
+  x <- filter(df_psymetadata, subset == item)
+  stopifnot(isTRUE(all.equal(x$b, yi[keep], tolerance = 1e-12)),
+            isTRUE(all.equal(x$se^2, vi[keep], tolerance = 1e-12)),
+            isTRUE(all.equal(x$z, yi[keep]/sqrt(vi[keep]), tolerance = 1e-12)))
+}
+
+# Examples cover raw r, Fisher correlations, Cohen's d and Hedges' g.
+for (item in c("gamble2019", "maccann2020", "stasielowicz2019a",
+               "stasielowicz2019b", "stasielowicz2020", "manylabs2018"))
+  stopifnot(all(filter(df_psymetadata, subset == item)$effect_scale == "raw"))
+for (item in c("agadullina2018", "barroso2021", "steffens2020", "nuijten2020"))
+  stopifnot(all(filter(df_psymetadata, subset == item)$effect_scale == "fisher_z"))
+for (item in c("coles2019", "aksayli2019"))
+  stopifnot(all(filter(df_psymetadata, subset == item)$measure == "smd"))
 
 save_rds_summary(df_psymetadata, "data/psymetadata.rds")
 rm(df_psymetadata)

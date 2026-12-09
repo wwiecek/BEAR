@@ -6,6 +6,7 @@ library(lubridate)
 library(stringr)
 source("R/write_summary.R")
 source("R/z_derivation_helpers.R")
+source("process/euctr/validate_euctr.R")
 
 snapshot <- Sys.getenv("EUCTR_SNAPSHOT",
                        "data_raw/eutrials/data/euctr_trials.sqlite")
@@ -203,6 +204,8 @@ stopifnot(
 cat(nrow(metadata), "trials,", nrow(endpoint_audit), "primary endpoints,",
     sum(endpoint_audit$n_usable_analyses == 0), "without usable analyses,",
     nrow(d_clean), "usable analyses\n")
+validate_euctr(d_clean, endpoint_audit, derived)
+
 if (out_path == "data/euctr.rds") {
   save_rds_summary(d_clean, out_path)
 } else {

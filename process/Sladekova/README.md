@@ -272,9 +272,17 @@ Local source material is kept under `data_raw/Sladekova/` and is not tracked:
   counts and descriptive comparisons. They are supporting audit material,
   not inputs to ordinary processing.
 
-Run `Rscript --vanilla tests/test_sladekova.R` to check the exported source
-columns, preserved numerical values, classifications and Fisher-only BEAR
-inclusion. Run `Rscript --vanilla tests/test_correlation_derivation.R` to check
-the shared helper's transformation, supplied Fisher SEs and boundary handling.
-These checks substantiate the implementation; unresolved source meanings
-still require review.
+Run `Rscript --vanilla process/Sladekova/Sladekova.R` from the BEAR root
+when updating the source files, metadata or processing. The processor checks
+the source columns, numerical values and scale classifications before saving
+`data/Sladekova.rds`. Review the expected scale counts against the source
+when changing classifications.
+
+After rebuilding `BEAR.rds`, run the Fisher-only inclusion check.
+
+```sh
+Rscript --vanilla process/Sladekova/check_bear.R
+```
+
+Run `Rscript --vanilla tests/test_correlation_derivation.R` after changes to
+the shared correlation helper. Unresolved source meanings still require review.

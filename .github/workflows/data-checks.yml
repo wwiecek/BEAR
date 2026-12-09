@@ -1,4 +1,3 @@
-# Draft for .github/workflows/data-checks.yml.
 name: BEAR regression checks
 
 on:

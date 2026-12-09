@@ -39,12 +39,10 @@ in `data/`. Complete any dataset reprocessing and its checks before starting.
    notes. Check the public download against the recorded checksum and verify
    the website links after deployment.
 
-## Proposed GitHub Actions check
+## GitHub Actions checks
 
-The [draft YAML](data-checks.yml) runs the six offline tests on pull requests
-that change the `data` submodule pointer, the tested helpers or the tests
-themselves. The path `data` matches the pointer recorded by BEAR. A commit to
-`BEAR_data` alone does not change that pointer. Keep manual dispatch for
-release candidates. The job needs neither local source data nor publication
-credentials. To enable it after review, place it under `.github/workflows/`.
-[GitHub Actions path filters](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore)
+The [BEAR regression checks](../.github/workflows/data-checks.yml) run on
+pull requests that change the `data` submodule pointer, the tested helpers,
+the tests or the check configuration. For a release candidate, select
+**BEAR regression checks** in the Actions tab and choose **Run workflow**.
+This runs the six offline tests. Publication follows the steps in this checklist.

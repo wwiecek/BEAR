@@ -41,7 +41,7 @@ rsconnect/
 *desktop.ini
 README.html
 BEAR.rds
-data_raw/
+data_raw
 pdf/
 explore/stan_mixtures/*.rds
 explore/reports/*.pdf

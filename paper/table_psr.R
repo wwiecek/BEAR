@@ -38,12 +38,6 @@ grouped_rows <- function(cols, n_cols) {
     group_header("domain_sample"),
     rule,
     vapply(paper_groups$domain_sample, format_result_row, character(1),
-           cols = cols),
-    "\\addlinespace",
-    rule,
-    group_header("replication_effort"),
-    rule,
-    vapply(paper_groups$replication_effort, format_result_row, character(1),
            cols = cols)
   )
 }
@@ -58,6 +52,7 @@ table2_lines <- c(
   "\\begin{table}",
   "\\centering",
   "\\scriptsize",
+  "\\setlength{\\tabcolsep}{5.4pt}",
   "\\begin{tabular}{lccccccccc}",
   "\\multicolumn{2}{c}{}",
   "& \\multicolumn{2}{c}{Significance}",
@@ -81,8 +76,8 @@ table2_lines <- c(
   "\\end{tabular}",
   paste0(
     "\\caption{Summary of signal-to-noise ratio modeling results for ",
-    "the 16 corpora used in the paper. Rows are grouped into curated sets, ",
-    "representative domain samples, and replication projects. ",
+    "the 14 corpora used in the paper. Rows are grouped into curated sets and ",
+    "representative domain samples. ",
     "Calculations of power, replication, and direction of effects use the ",
     "distributions of $z$-values and signal-to-noise ratios by fitted ",
     "mixture models without selection.}"
@@ -124,8 +119,8 @@ table3_lines <- c(
   "\\end{tabular}",
   paste0(
     "\\caption{Summary of probability-of-significance results for the ",
-    "16 corpora used in the paper. Rows are grouped into curated sets, ",
-    "representative domain samples, and replication projects.}"
+    "14 corpora used in the paper. Rows are grouped into curated sets and ",
+    "representative domain samples.}"
   ),
   "\\label{tab:results_summary_table3}",
   "\\end{table}"

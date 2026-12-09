@@ -347,6 +347,11 @@ invisible(lapply(seq_len(nrow(dataset_index)), function(i) {
   writeLines(page_lines, page)
 }))
 
+# Remove wrappers left by an earlier build when dataset sources are moved.
+stale_pages <- setdiff(list.files(output_dir, pattern = "\\.qmd$", full.names = TRUE),
+                       file.path(output_dir, basename(dataset_index$page)))
+unlink(stale_pages)
+
 dataset_index$domain[is.na(dataset_index$domain)] <- ""
 dataset_index$category[is.na(dataset_index$category)] <- ""
 dataset_index$summary_group[is.na(dataset_index$summary_group)] <- ""

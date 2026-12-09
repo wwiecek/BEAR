@@ -28,9 +28,7 @@ Before writing processing code, record the basic shape of the source:
   converted scales
 
 If the source mixes row units, decide which row unit each BEAR output will
-represent before coding. For SCORE, the all-claims output is claim-level,
-while the replication output has one row for each original claim and one row
-for its matched replication.
+represent before coding. The SCORE all-claims output has one row per claim.
 
 ## 2. Choose The Durable Outputs
 
@@ -104,13 +102,10 @@ be confused.
 Name DOI columns by publication level: `doi_collection` for a publication
 containing several meta-analyses, `doi_meta` for a meta-analysis or systematic
 review, and `doi_study` for an individual paper. Include only levels established
-for that dataset. Retain `doi_meta`, `doi_study` and `doi_replication` where
+for that dataset. Retain `doi_meta` and `doi_study` where
 available in `BEAR.rds`; do not substitute a collection or review DOI for a
 study-paper DOI.
 Keep PMID, NCT ID and other identifiers in their own fields.
-For matched replications, retain the original paper as `doi_study` on both
-rows and use `doi_replication` for the replication publication, if known.
-Several original studies may share one `doi_replication`.
 
 The reusable functions are in `R/doi_lookup.R`. Load `tidyverse` and `httr2`,
 then source that file. `lookup_identifiers(papers, cache_path, provider)` takes
@@ -274,7 +269,7 @@ dataset dictionary. Follow the ClinicalTrials.gov pattern:
 
 Good dictionary candidates are datasets with many provenance, source, subgroup,
 or audit fields. In the current repo, likely candidates include
-ClinicalTrials.gov, Brodeur, Askarov, OSC, SCORE, WWC, Cochrane, Lang, EUCTR,
+ClinicalTrials.gov, Brodeur, Askarov, SCORE all claims, WWC, Cochrane, Lang, EUCTR,
 and Bartos. Small narrow datasets usually do not need a separate dictionary.
 
 Keep `doc/datasets.Rmd` reader-facing. Raw source file names may be named when

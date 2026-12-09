@@ -30,19 +30,13 @@ bear_names <- c(
   "CostelloFox" = "Costello and Fox",
   "Head" = "Head et al",
   "JagerLeek" = "Jager and Leek",
-  "OSC" = "OpenSciCollab replications",
   "SCORE_claims" = "SCORE, all claims",
-  "SCORE_replications" = "SCORE replications",
   "Metapsy" = "Metapsy",
   "Sladekova" = "Sladekova et al",
   "WWC" = "What Works Clearing.",
   "Yang" = "Yang et al",   
   "psymetadata" = "psymetadata",
   "Nuijten" = "Nuijten et al",
-  "ManyLabs2" = "Many Labs 2",
-  "SCORE original" = "SCORE original",
-  "Many Labs original" = "Many Labs original",
-  "OSC original" = "OSC original",
   "Szucs" = "Szucs and Ioannidis"
   # "Adda" = "Adda et al",
   # "ctgov" = "clinicaltrials (v2 cut)",
@@ -64,19 +58,13 @@ bear_labels <- c(
   "CostelloFox" = "Costello and Fox\necology & evolution",
   "Head" = "Head et al\nbiomedicine",
   "JagerLeek" = "Jager and Leek\nbiomedicine",
-  "OSC" = "OpenSciCollab replications\npsychology",
   "SCORE_claims" = "SCORE claims\nsocial & behav. sci.",
-  "SCORE_replications" = "SCORE replications\nsocial & behav. sci.",
   "Metapsy" = "Metapsy\npsychotherapy",
   "Sladekova" = "Sladekova et al\npsychology",
   "WWC" = "What Works Clearing.\neducation",
   "Yang" = "Yang et al\necology & evolution",
   "psymetadata" = "psymetadata\npsychology",
   "Nuijten" = "Nuijten et al\nintelligence",
-  "ManyLabs2" = "Many Labs 2\npsychology",
-  "SCORE original" = "SCORE original\nsocial & behav. sci.",
-  "Many Labs original" = "Many Labs original\npsychology",
-  "OSC original" = "OpenSciCollab original\npsychology",
   "Szucs" = "Szucs & Ioannidis\ncognitive neuroscience"
   # "Adda" = "Adda et al",
   # "ctgov" = "clinicaltrials (v2 cut)",
@@ -98,15 +86,9 @@ bear_domain <- c(
   "CostelloFox"   = "ecology & evolution",
   "Head"          = "biomedicine",
   "JagerLeek"     = "biomedicine",
-  "ManyLabs2"     = "psychology",
-  "SCORE original" = "social & behavioural sciences",
-  "Many Labs original" = "psychology",
-  "OSC original" = "psychology",
   "Metapsy"       = "psychotherapy",
   "Nuijten"       = "intelligence",
-  "OSC"           = "psychology",
   "SCORE_claims"  = "social & behavioural sciences",
-  "SCORE_replications" = "social & behavioural sciences",
   "psymetadata"   = "psychology",
   "Sladekova"     = "psychology",
   "WWC"           = "education",
@@ -135,7 +117,7 @@ bear_dataset_classes <- lapply(bear_df_classes[bear_class_cols], setNames,
                                nm = bear_df_classes$dataset)
 
 bear_data_summary_group_levels <- c(
-  "Databases", "Metascience datasets", "Replication efforts", "PubMed/Medline scraped data")
+  "Databases", "Metascience datasets", "PubMed/Medline scraped data")
 
 missing_dataset_classification <- setdiff(names(bear_domain),
                                           bear_df_classes$dataset)
@@ -150,7 +132,6 @@ paper_do_not_include <- c(
   # "ctgov", "Cochrane2019", 
   # "euctr", "clinicaltrials",
   "Sladekova", 
-  "ManyLabs2", "Many Labs original",
   "Head", "JagerLeek",
   "Yang")
 
@@ -158,6 +139,5 @@ bear_colors <- c(
   # "curated"      = "#E41A1C",
   "curated"      = "#377EB8",
   "meta"         = "#377EB8",
-  "scrape"       = "#4DAF4A",
-  "replications" = "#B8860B"
+  "scrape"       = "#4DAF4A"
 )

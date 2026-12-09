@@ -1,29 +1,17 @@
 # Shared paper dataset selection and grouping.
 # Source after R/settings.R.
 
-paper_collection_plot_exclude <- c(
-  "Bartos", "Brodeur",
-  names(bear_dataset_classes$replication[
-    bear_dataset_classes$replication &
-      grepl(" original$", names(bear_dataset_classes$replication))
-  ])
-)
-
-paper_analysis_exclude <- unique(c(paper_do_not_include,
-                                   paper_collection_plot_exclude))
+paper_collection_plot_exclude <- c("Bartos", "Brodeur")
+paper_analysis_exclude <- c(paper_do_not_include, paper_collection_plot_exclude)
 
 paper_collection_group_labels <- c(
   curated_evidence = "Curated sets",
-  domain_sample = "Representative domain samples",
-  replication_effort = "Replication efforts"
+  domain_sample = "Representative domain samples"
 )
 
 paper_collection_group_colors <- c(
   curated_evidence = "#377EB8",
-  domain_sample = "#E41A1C",
-  replication_effort = "#B8860B",
-  original_result = "#4D4D4D",
-  replication_result = "#B8860B"
+  domain_sample = "#E41A1C"
 )
 
 paper_dataset_groups <- list(
@@ -34,9 +22,6 @@ paper_dataset_groups <- list(
   domain_sample = c(
     "BarnettWren", "Lang", "Chavalarias", "ctgov_euctr",
     "SCORE_claims", "Szucs"
-  ),
-  replication_effort = c(
-    "OSC", "SCORE_replications"
   )
 )
 

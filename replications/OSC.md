@@ -1,15 +1,15 @@
 ## Open Science Collaboration 2015 (psychology)
 
 **Reference:**
-@opensciencecollaborationEstimatingReproducibilityPsychological2015a.
+[Open Science Collaboration (2015)](https://doi.org/10.1126/science.aac4716).
 
 **Research question:**
 replications of a quasi-random sample of 100 experiments in psychology.
 
 **Data collection:**
 The authors make a comprehensive dataset of results available with their paper.
-BEAR includes only the replications because all original studies in that set
-have $p < 0.05$.
+The combined archive has replication rows, with the original results attached.
+Of the 97 retained rows, 90 have an original p-value below 0.05.
 
 **Data availability:**
 The data file `rpp_data.csv` is available in the paper's repository, <https://osf.io/ytpuq/overview>, under a CC0 1.0 Universal licence.
@@ -26,7 +26,7 @@ sample size as `ss`.
 `doi_replication` identifies the Open Science Collaboration paper reporting
 these replication results; it is shared across studies.
 
-In `BEAR.rds`, the measure is recorded as "correlation", based on the fact that 
+In `BEAR_replications.rds`, the measure is recorded as "correlation", based on the fact that
 is the column from original dataset that we use.
 
 **Study characteristics:**

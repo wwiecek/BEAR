@@ -1,0 +1,23 @@
+---
+title: "Replications"
+---
+
+Three replication projects are available in the [BEAR replication archive](https://github.com/wwiecek/BEAR/tree/main/replications).
+The combined file pairs replication estimates with original-study statistics where available.
+
+| Project | Rows in the combined archive |
+| --- | ---: |
+| Many Labs 2 | 1,592 |
+| Open Science Collaboration | 97 |
+| SCORE matched replications | 267 |
+
+[Download BEAR_replications.rds](https://github.com/wwiecek/BEAR/blob/main/replications/BEAR_replications.rds).
+The archive also contains the fuller project files, source notes and instructions
+for rebuilding the data and fitting the models.
+
+[SCORE all claims](datasets/score.qmd) is part of the main BEAR release.
+
+## Related databases
+
+- [FORRT Replication Database](https://forrt.org/fred-apps/)
+- [Metascience Observatory Replications Database](https://metascienceobservatory.org/replications-database)

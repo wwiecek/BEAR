@@ -190,9 +190,11 @@ label_costello_source <- function(source) {
 
 dtlist[["CostelloFox"]] <-
   readRDS("data/CostelloFox.rds") %>%
+  mutate(doi_meta = if ("doi_meta" %in% names(.)) doi_meta else NA_character_) %>%
   transmute(
     metaid = as.character(meta.analysis.id), #meta.analysis.paper has only 232 unique values, this has 466
     studyid = study2,
+    doi_meta,
     measure = case_when(
       grouped_es != "uncommon" ~ grouped_es,
       eff.size.measure == "reg.slope" ~ "regression_coefficient",

@@ -29,6 +29,7 @@ data dictionaries.
 - **Cochrane**
     - removed binary rows with zero or 100% event rates in both arms; these rows remain in the fuller processed dataset
     - withdrawn reviews are no longer used; other small changes to choice of data
+- **Costello–Fox**: Added DOIs for all 232 meta-analysis papers.
 - **Sladekova et al**
     - attempted to make some fixes around measured correlations;
     - BEAR.rds now includes only the 17% of rows that were clearly Fisher-transformed correlations; the individual file has all estimates with extra detail about scale.

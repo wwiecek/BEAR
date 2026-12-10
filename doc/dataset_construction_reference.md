@@ -50,8 +50,7 @@ used for sampling, provenance, reporting or analysis groupings.
 
 ## DOI enrichment
 
-The current DOI inventory and remaining work are recorded in
-`todo/doi_action_plan.md`. Optional network stages
+See [remaining DOI work](../doi/doi_status.md). Optional network stages
 `doi/Bartos/lookup.R`, `doi/Metapsy/lookup.R` and
 `doi/JagerLeek/lookup.R` save caches and audits in `derived/`, and mappings in
 `final/`, below their corresponding dataset directory. Those local artefacts

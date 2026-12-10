@@ -166,7 +166,7 @@ dataset_download_cards <- function(summary, source_file) {
     '',
     '## Included in combined BEAR data {#combined-bear-data .unlisted .unnumbered}',
     '',
-    '[BEAR.rds is a standardised table for comparing metascience datasets.]{.dataset-download-note}',
+    '[BEAR.rds is a standardised dataset of many metascience datasets.]{.dataset-download-note}',
     '',
     summary$combined,
     '',

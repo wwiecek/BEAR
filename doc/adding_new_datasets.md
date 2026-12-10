@@ -276,9 +276,14 @@ If the public `.rds` file has many columns, or preserves substantial
 source-specific information beyond the fields selected into `BEAR.rds`, add a
 dataset dictionary. Follow the ClinicalTrials.gov pattern:
 
-- inspect the saved public `.rds` and make a best-guess definition for every
-  column, including row unit, source, meaning, allowed values or units,
-  missingness, and interpretation notes
+- Inspect the saved `.rds` and write a short definition of what each column
+  means. Reuse the common definitions in `doc/bear_data_dictionary.md` where
+  they fit. Avoid repeating the source, provenance dot or section heading
+  in the definition. For example, use “PubMed ID” for an article identifier
+  and “Study design or identification strategy” for `method`.
+- Use the other CSV columns for source, allowed values, missingness and
+  notes. Explain processing decisions and limitations in the dataset page
+  when readers need them.
 - check source documentation, package docs, replication files, papers, online
   appendices, and existing data dictionaries; replace guesses with sourced
   definitions and record unresolved ambiguity

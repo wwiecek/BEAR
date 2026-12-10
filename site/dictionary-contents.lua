@@ -16,6 +16,8 @@ function Div(dictionary)
       for _, body in ipairs(block.bodies) do
         group.columns = group.columns + #body.body
       end
+      dictionary.content[index] = pandoc.Div({ block },
+        pandoc.Attr("", { "dataset-dictionary-table", "column-body-outset-right" }))
     end
   end
 

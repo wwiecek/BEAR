@@ -6,14 +6,18 @@ to use a different file.
 
 ```sh
 Rscript --vanilla process/euctr/euctr_process_data.R
-Rscript --vanilla tests/test_euctr.R
 Rscript --vanilla doc/datasets/build_EUCTR_dictionary.R
 ```
 
-The processor writes `data/euctr.rds` and its summary. Set `EUCTR_OUTPUT` for
-the processor and tests to check a candidate before replacing the public
-file. The processor writes extraction audits to
-`data_raw/eutrials/derived/primary_analyses/` in either case.
+Run both steps after changing the snapshot or processing. The processor
+checks selected source analyses, the derived fields and the BEAR inclusion
+cutoff before saving `data/euctr.rds` and its summary. Set `EUCTR_OUTPUT` to
+save a checked candidate at a different path. The processor writes extraction
+audits to `data_raw/eutrials/derived/primary_analyses/` in either case.
+The dictionary script reads the canonical `data/euctr.rds`. Run it once
+the candidate has been accepted and saved there.
+If a new snapshot changes an audited trial, review the source record before
+updating the expected values in `validate_euctr.R`.
 
 The Python extractor uses the standard library and SQLite 3.45 or later
 to read JSONB. It keeps each primary-endpoint analysis and its linked groups

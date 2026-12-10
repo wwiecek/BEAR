@@ -1,5 +1,16 @@
 ## Szucs and Ioannidis 2017 (cognitive neuroscience)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Szucs.rds`  
+Original paper dataset of 26,841 t-tests extracted from the texts of 3,801 papers in cognitive neuroscience, psychology and medicine.
+
+**Included in combined BEAR data**  
+Subset of cognitive neuroscience results, 16,887 tests from 2,261 papers.
+
+:::
+
 **Reference:**
 @szucs2017empirical.
 

@@ -1,5 +1,16 @@
 ## Jager and Leek 2014 (PubMed/Medline)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`JagerLeek.rds`  
+15,653 p-values from the abstracts of 5,322 articles in five medical journals. We kept the authors’ p-values, removed the abstract text and added article DOIs.
+
+**Included in combined BEAR data**  
+Virtually the same as the standalone dataset.
+
+:::
+
 **Reference:**
 @jager2014estimate.
 

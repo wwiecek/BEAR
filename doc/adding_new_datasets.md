@@ -176,6 +176,14 @@ under `doi/validation/` and verify that all pre-existing columns,
 their types, order and missingness are unchanged after reprocessing, apart from
 explicitly adjudicated corrections.
 
+Add columns to the combined `BEAR.rds` only when the user explicitly
+requests a schema expansion. This rule applies to dataset additions and
+updates, including metadata enrichment. Map source fields to existing
+BEAR columns where their meanings match and keep additional dataset-specific
+fields in the standalone dataset. Treat `bear_schema_columns` in
+`R/validate_bear_schema.R` as the approved column list. Review changes to
+that list and the combined dictionary against the user's request.
+
 Before saving, use `transmute()` or a narrow `select()` so the output schema
 is explicit. Include standard BEAR fields where they apply, such as dataset,
 estimate ID, paper or study ID, year, z, z operator, effect, standard error,
@@ -223,11 +231,28 @@ audit trail.
 
 ## 7. Document The Dataset
 
-Update `doc/datasets.Rmd`, not generated TeX output. Add the citation to
-`doc/references.bib` and cite it from the dataset section. The dataset section
-should explain the source, row unit, z-value construction, any filtering, and
-any variables needed for interpretation. Write it as paper supplementary
-material rather than repository documentation.
+Write the dataset section in `doc/datasets/<dataset>.Rmd` and include it in
+`doc/datasets.Rmd`. Add its citation to `doc/references.bib`. Explain the
+source, row unit, z-value construction and filtering as you would in a paper
+appendix.
+
+Start the section with a `::: {.dataset-download-summary}` block. Use the
+bold labels **Standalone dataset** and **Included in combined BEAR data**,
+and close the block with `:::`. The PDF prints this text and the site renders
+it as download cards.
+
+- **Standalone dataset** starts with what the file contains, how many
+  results and studies there are, and where they come from. Mention distinctive
+  detail or substantial processing by us. Use the filename in backticks on
+  its own line, or one bullet per file if the page has several downloads.
+  The site supplies links and sizes from `site/dataset_downloads.csv`.
+- **Included in combined BEAR data** gives the retained count and the main
+  inclusion rules or changes. If all results carry over, say so. Mention
+  important changes to the estimates or study detail. Leave technical
+  qualifications to the description and dictionary.
+
+Check counts and sizes against the files readers can download. Keep both
+summaries short and use terms a first-time reader can understand.
 
 For each dataset section, make clear whether row counts refer to the source
 data or to the transformed BEAR dataset. It is fine to cite both, but label

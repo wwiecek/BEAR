@@ -1,5 +1,16 @@
 ## Chavalarias et al. 2016 (PubMed/Medline)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Chavalarias.rds`  
+8,010,342 p-values from 1,896,954 biomedical articles, extracted from MEDLINE abstracts and PubMed Central full texts.
+
+**Included in combined BEAR data**  
+One p-value per article from a random sample of 50,000 articles.
+
+:::
+
 **Reference:**
 @chavalarias2016evolution.
 

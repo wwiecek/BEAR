@@ -94,10 +94,23 @@ dtlist[["Askarov"]] <- readRDS("data/Askarov.rds") %>%
 
 # Arel-Bundock -----
 
-dtlist[["ArelBundock"]] <-
-  # read_csv("data/ArelBundock/estimates.csv",
-  #          show_col_types = FALSE) %>%
-  readRDS("data/ArelBundock.rds") %>%
+arel_bundock <- readRDS("data/ArelBundock.rds")
+arel_articles <- read_csv("doi/ArelBundock/article_metadata.csv",
+                          show_col_types = FALSE) %>%
+  mutate(
+    author = str_remove(authors_year, " \\(.*\\)$"),
+    author = if_else(str_detect(author, ",| et al\\."),
+                     str_c(source_author, " et al."), author),
+    subject = str_replace(topic_detail, "^\\p{Ll}", str_to_upper),
+    subset_label = str_c(subject, " (", author, " ", source_year, ")")
+  ) %>%
+  select(meta_id, subset_label)
+stopifnot(!anyDuplicated(arel_articles$meta_id),
+          !anyNA(arel_articles$subset_label),
+          setequal(arel_bundock$meta_id, arel_articles$meta_id))
+
+dtlist[["ArelBundock"]] <- arel_bundock %>%
+  left_join(arel_articles, by = "meta_id", relationship = "many-to-one") %>%
   # There may be problems printing and encoding some characters down the line
   # e.g. "unable to translate 'Garc<cd>a Bedolla and Michelson' to a wide string"
   # so best to normalise them
@@ -112,7 +125,7 @@ dtlist[["ArelBundock"]] <-
     topic = topic,
     method = NA,
     measure = NA,
-    subset = meta_id,
+    subset = subset_label,
     z = z,
     b = as.numeric(estimate),
     se = as.numeric(std.error),

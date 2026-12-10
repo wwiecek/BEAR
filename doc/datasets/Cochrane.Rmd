@@ -1,5 +1,16 @@
 ## Cochrane Database of Systematic Reviews (CDSR)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Cochrane.rds`  
+760,486 results from 90,042 study entries across 6,619 Cochrane reviews.
+
+**Included in combined BEAR data**  
+33,507 results from 5,529 reviews. We use the comparison and outcome numbered first in each review, keep results on how well interventions work, and exclude withdrawn reviews.
+
+:::
+
 Trials with results available in CDSR, <https://www.cochranelibrary.com/> [@cochrane2025cdsr].
 
 **Snapshot date:**

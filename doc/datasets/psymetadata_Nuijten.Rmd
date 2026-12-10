@@ -1,5 +1,18 @@
 ## psymetadata and Nuijten et al (psychology datasets)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`psymetadata.rds`  
+10,953 estimates from 21 published psychology datasets, including Nuijten et al.
+
+**Included in combined BEAR data**
+
+8,514 estimates from 20 datasets under psymetadata. We list the 2,439
+Fisher-transformed correlations on intelligence from Nuijten et al. separately.
+
+:::
+
 **Reference:**
 A set of psychology datasets compiled by @rodriguez2022psymetadata. We also disaggregate a large meta-meta-analysis of intelligence research [@nuijten2020intelligence].
 

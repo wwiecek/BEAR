@@ -1,5 +1,20 @@
 ## SCORE
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**
+
+`SCORE_all_claims.rds`  
+3,066 claims from 200 social and behavioural science papers, with the
+reported statistics used to assess each claim.
+
+**Included in combined BEAR data**
+
+1,942 claims from 159 papers with enough reported information to calculate
+a z-value.
+
+:::
+
 **Reference:**
 @tyner2026investigating.
 

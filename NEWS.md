@@ -8,7 +8,9 @@ Additions:
 - Standardised `measure` and `method` columns; added `effect_scale` (for example, raw and log).
 - Added `topic` for dataset-specific subject classifications and removed the incomplete common `field` column.
 - Added DOI identifiers to many datasets, differentiating between DOIs of papers
-  and DOIs of meta-analyses.
+  and DOIs of meta-analyses. The replication archive also records
+  `doi_replication`.
+- Arel-Bundock subset labels show the article subject and citation.
 
 Not that some DOI assignments and `topic` classifications may be guesses; 
 please refer to dataset documentation.

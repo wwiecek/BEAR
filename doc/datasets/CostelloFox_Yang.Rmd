@@ -1,5 +1,20 @@
 ## Costello and Fox 2022; Yang et al 2023, 2024 (ecology and evolution)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**
+
+Both files come from Yang and colleagues’ replication package, which includes their processed version of the Costello and Fox data.
+
+- `CostelloFox.rds` — 88,218 estimates from 12,927 studies in 466 ecology meta-analyses.
+- `Yang.rds` — 17,638 estimates from 3,796 studies in 87 ecology and evolution meta-analyses.
+
+**Included in combined BEAR data**
+
+All estimates from both standalone files, with standardised columns.
+
+:::
+
 **Reference:**
 These two datasets come from the same replication package and were processed using the shared pipeline in Yang et al. 2024 [@yang2024large]. The original references for the datasets are Yang et al. 2023 and Costello and Fox 2022 [@yang2023publication; @costello2022decline].
 

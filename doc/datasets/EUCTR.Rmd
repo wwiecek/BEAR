@@ -1,5 +1,16 @@
 ## EU Clinical Trials Register (EU CTR)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`euctr.rds`  
+24,163 analyses of primary outcomes from 8,775 trials of medicines in the EU Clinical Trials Register, with rich contextual information: 66 columns covering study characteristics, populations and protocols.
+
+**Included in combined BEAR data**  
+17,393 analyses from 7,844 randomised interventional trials with fewer than 20 eligible analyses each. Study details include trial phase, intervention type and sample size.
+
+:::
+
 Trials that reported results in the EU Clinical Trials Register, <https://www.clinicaltrialsregister.eu/> [@euctr2025].
 
 **Snapshot date:**

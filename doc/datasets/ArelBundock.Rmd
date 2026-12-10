@@ -1,5 +1,16 @@
 ## Arel-Bundock et al 2022 (political science)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`ArelBundock.rds`  
+16,649 estimates from 351 political science meta-analyses in 46 articles (with very little extra additions from us).
+
+**Included in combined BEAR data**  
+All 16,649 estimates are included in BEAR.rds, although the standalone file has more detailed topics and DOIs for the meta-analysis articles.
+
+:::
+
 **Reference:**
 @arel2022quantitative.
 
@@ -19,9 +30,8 @@ meta-analytic articles.
 **Notes:**
 This dataset collects meta-analysis inputs, rather than repeating data extraction
 from individual studies. It combines an earlier dataset from Doucouliagos et al with
-another search. Therefore, some of this dataset will overlap with Askarov et al.
-However, the two articles aim to cover different fields and BEAR keeps the two
-datasets separate.
+another search. At least 425 of the estimates in this dataset are also in Askarov et al.
+dataset which also used Doucouliagos et al data.
 
 **Data processing:**
 We used the same code as the original authors (a replication package that uses
@@ -34,8 +44,13 @@ errors. We verified that their distribution matched the published histogram in
 **Study characteristics:**
 
 - **Study ID:** we use author's study ID; for **meta-analysis ID** we use `question_id`.
-- `subset` is the source article's `meta_id`; each article may contain several
-  groupings into meta-analyses 
+- `subset` gives the source article's subject, author and publication year,
+  for example `Oil and democracy (Ahmadov 2014)`. The original article key
+  is stored as `meta_id` in the standalone dataset, for example
+  `Ahm2014`. Each source article can contribute several meta-analyses.
+  The [source article lookup](https://github.com/wwiecek/BEAR/blob/main/doi/ArelBundock/article_metadata.csv)
+  lists the original IDs, titles and detailed subjects for all 46 articles.
+  Years embedded in the source IDs can differ from publication years.
 - `topic` is classification from the original dataset into American Politics,
   Comparative Politics, International Relations, Public Administration and
   Political Economy (`subfield` in original data)

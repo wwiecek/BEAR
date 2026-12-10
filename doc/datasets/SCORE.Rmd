@@ -21,10 +21,12 @@
 investigating the replicability of published claims in the social and
 behavioural sciences.
 
-**Data availability:**
+### Data availability
+
 The SCORE replication package is available at <https://osf.io/g5sny/>. The package includes replication data as well as reviews of claims made in the included papers.
 
-**Data description and source:**
+### Data description and source
+
 BEAR includes two SCORE outputs. The source dataset of replications has 548 rows:
 274 original claims and 274 matched replications. After BEAR processing and
 filtering, 267 matched replication rows are included. The source dataset for
@@ -32,7 +34,8 @@ filtering, 267 matched replication rows are included. The source dataset for
 replications of these claims), where we select one statistic per claim; after
 BEAR processing and filtering, 1,942 claim rows are included.
 
-**Data processing:**
+### Data processing
+
 For the matched replication output, we used the package's converted correlation
 scale where available for original and replication statistics.
 For the set of all claims, effects are heterogeneous across the source
@@ -50,7 +53,7 @@ We created a rule to pick one statistic per claim using agreement with the SCORE
 classification as significant or non-significant, the statistic's provenance,
 exactness, the available effect and standard error, and text order.
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we use the DOI/source-paper identifier in both outputs.
 - `doi_study` identifies the original paper on both matched rows;

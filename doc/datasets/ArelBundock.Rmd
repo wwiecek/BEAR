@@ -17,11 +17,13 @@ All 16,649 estimates are included in BEAR.rds, although the standalone file has 
 **Research question:**
 assess statistical power in political science research
 
-**Data availability:**
+### Data availability
+
 The replication package (a zip file dated `20241010`) is available at
 <https://osf.io/fgdet>. All data are in the public domain.
 
-**Data description and source:**
+### Data description and source
+
 The authors searched for meta-analytic articles across 141 journals in
 political science and contacted their authors. The resulting source dataset contains 16,649
 hypothesis tests, grouped in 351 meta-analyses and reported in 46 peer-reviewed
@@ -33,7 +35,8 @@ from individual studies. It combines an earlier dataset from Doucouliagos et al 
 another search. At least 425 of the estimates in this dataset are also in Askarov et al.
 dataset which also used Doucouliagos et al data.
 
-**Data processing:**
+### Data processing
+
 We used the same code as the original authors (a replication package that uses
 makefiles), but skipped some additional processing they performed for their paper.
 BEAR uses `question_id` as `metaid` (351 groups defined by meta-analysis or research question).
@@ -41,7 +44,7 @@ Signed z-values are calculated as reported estimates divided by their standard
 errors. We verified that their distribution matched the published histogram in
 @arel2022quantitative
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we use author's study ID; for **meta-analysis ID** we use `question_id`.
 - `subset` gives the source article's subject, author and publication year,

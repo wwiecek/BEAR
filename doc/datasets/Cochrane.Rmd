@@ -16,12 +16,16 @@ Trials with results available in CDSR, <https://www.cochranelibrary.com/> [@coch
 **Snapshot date:**
 20 November 2025
 
-**Data collection:**
+### Data collection
+
 Using the R package `cochrane` [@schwab2024cochrane], we combined data from 
 8,726 CDSR review records into a single file, `cdsr_interventions_19nov2025.csv` (63 MB).
 
-**Data processing:**
+### Data processing
+
 We applied several processing steps and extensive filtering.
+
+#### Classifying studies and outcomes
 
 During processing, we cleaned up study years and categorised measures (risk ratio, 
 odds ratio, mean difference, etc.) and experimental designs. In particular, we 
@@ -31,10 +35,14 @@ studies, so we could not classify many studies. We also classify outcome rows
 into `efficacy`, `safety`, `dropouts`, and `bias` based on the comparison, 
 outcome, and subgroup labels.
 
+#### Deriving effect sizes and z-values
+
 To calculate effect sizes and z-values for BEAR, we used _metafor_ to calculate
 standardised mean differences for continuous outcomes and probit-transformed
 differences for dichotomous outcomes. This puts continuous and binary outcomes on
 a comparable scale.
+
+#### Which results enter BEAR
 
 Unlike in most of the other datasets in BEAR, we filter CDSR data heavily. 
 There are six important decisions:
@@ -66,6 +74,8 @@ available for users who want to make different selection decisions. It contains
 760,486 result rows, representing 90,042 review-study pairs across 6,619
 Cochrane reviews.
 
+#### Studies with zero or all events
+
 A large proportion of CDSR rows have binary outcomes with no events in either 
 arm or events in all participants in both arms. In the BEAR analysis subset 
 before this exclusion, 2,327 of 24,959 binary rows (9.3%) met one of these 
@@ -81,7 +91,7 @@ the estimated degree of selection: the fitted distribution has a steeper drop-of
 between zero and the conventional significance threshold at 1.96. 
 
 
-**Study characteristics:**
+### Study characteristics
 
 - **Sample size and year:** `ss` is the sum of the two arm totals; `year` is `study.year`.
 

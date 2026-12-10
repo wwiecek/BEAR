@@ -21,13 +21,16 @@ These two datasets come from the same replication package and were processed usi
 **Research question:**
 decline effects in ecology (Costello and Fox) and publication bias and performance of empirical research (Yang et al)
 
-**Data collection:**
+### Data collection
+
 Costello and Fox examined 466 meta-analyses identified by searching Web of Science. The reproducibility dataset includes 88,000 rows across 466 analyses in 232 papers. Subsequently, Yang et al. removed duplicated studies and zeroes, discarding about 20% of rows. Yang et al. collected 102 meta-analyses published in relevant journals between 2010 and 2019, after removing records duplicated in the Costello and Fox dataset.
 
-**Data availability:**
+### Data availability
+
 The two datasets may be downloaded from <https://github.com/Yefeng0920/replication_EcoEvo_git/>. They are available under a CC BY 4.0 licence.
 
-**Data processing:**
+### Data processing
+
 The only additional processing was to clean up study years. Signed
 z-values were computed as effect sizes divided by their standard errors. For
 Yang et al, BEAR uses the source file names as meta-analysis identifiers.
@@ -44,7 +47,7 @@ recorded as `doi_meta`. Distinct meta-analyses from the same paper share a DOI.
 In `BEAR.rds`, we code Fisher's z as "correlation" and lnRR as "response_ratio" 
   for consistency with other datasets.
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** for Costello and Fox, we use `study2`; for Yang, we use `study_ID`.
 - **Meta-analysis ID:** for Costello and Fox, we use `meta.analysis.id`; for Yang, we use `meta_id`.

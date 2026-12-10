@@ -17,15 +17,18 @@
 **Research question:**
 replications of a quasi-random sample of 100 experiments in psychology.
 
-**Data collection:**
+### Data collection
+
 The authors make a comprehensive dataset of results available with their paper.
 BEAR includes only the replications because all original studies in that set
 have $p < 0.05$.
 
-**Data availability:**
+### Data availability
+
 The data file `rpp_data.csv` is available in the paper's repository, <https://osf.io/ytpuq/overview>, under a CC0 1.0 Universal licence.
 
-**Data processing:**
+### Data processing
+
 We derived z-values from the replication p-values assuming two-sided p-values
 (we use the p-value column for the replication, not the p-value for the original study). We
 applied the sign of the replication correlation, so z-values are signed where
@@ -40,7 +43,7 @@ these replication results; it is shared across studies.
 In `BEAR.rds`, the measure is recorded as "correlation", based on the fact that 
 is the column from original dataset that we use.
 
-**Study characteristics:**
+### Study characteristics
 
 - BEAR treats the replication studies as RCTs.
 - The retained effect measure is the replication correlation.

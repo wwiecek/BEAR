@@ -16,24 +16,29 @@ Trials that reported results at ClinicalTrials.gov [@clinicaltrials2025].
 **Snapshot date:**
 20 November 2026
 
-**Data source:**
+### Data source
+
 This is a set of flat files of studies obtained from the AACT downloads page
 (<https://aact.ctti-clinicaltrials.org/snapshots>; over 2 GB of data for
 relevant tables), with relevant columns extracted and joined by us before BEAR
 processing.
 
-**Data availability:**
+### Data availability
+
 The terms and conditions for ClinicalTrials.gov are at
 <https://clinicaltrials.gov/about-site/terms-conditions>.
 We make distributions of derived effect sizes available in accordance with the terms and conditions.
 We only use publicly available data and do not imply any endorsement of this work
 by the National Library of Medicine, ClinicalTrials.gov or AACT.
 
-**Data processing:**
+### Data processing
+
 Processing was extensive. The full data table (`BEAR_data/clinicaltrialsgov.rds`)
 differs in some respects from the main BEAR dataset. We briefly discuss these
 differences here. Because of its rich structure, please refer to the data
 dictionary for the full data table.
+
+#### Reported and derived estimates
 
 Briefly, BEAR targets primary outcome results for completed studies using two
 data sources:
@@ -50,6 +55,8 @@ the same group-pair comparison. (For the full dataset, we treat an author-report
 overlapping when they have the same trial, outcome and pair of result
 groups.)
 
+#### Which results enter BEAR
+
 The main BEAR dataset keeps studies that (1) are randomised, (2) are interventional,
 and (3) have fewer than 20 candidate effect rows (see the description in this section).
 
@@ -62,6 +69,8 @@ The full ClinicalTrials.gov table uses only completed studies but does not apply
 these three restrictions. It contains 165,567 rows from 30,084 studies. Of these rows,
 46.5% are author-reported and 53.5% are derived from raw data. The randomised interventional
 subset selected by the BEAR build rules contains 66,639 rows from 25,206 studies.
+
+#### Multiple outcomes, subgroups and effect direction
 
 Note that a single ClinicalTrials.gov
 study can contribute several primary outcome IDs, and each primary outcome can
@@ -77,6 +86,8 @@ can reliably be identified as subgroup analyses.
 In the full data table, control/reference arm could not be reliably inferred, so 
 the sign should be treated as random. Users interested in controlled trials or 
 signed z-values should filter the results accordingly, see `direction_unknown` column.
+
+#### Deriving z-values and rescaling estimates
 
 See _Standard procedure for dealing with p-values and confidence intervals_ for
 how we created and chose the z-values based on p-values and confidence intervals.
@@ -96,6 +107,8 @@ additive effects, we divide the estimate and standard error by 100 after
 deriving the z-value. We retain the units of already logged estimates and
 of estimates whose percentage units are unstated.
 
+#### Non-inferiority and equivalence
+
 The `non_inferiority_type` column records the type of statistical test.
 The registry labels 6.3% of all effect rows as non-inferiority or
 equivalence tests. These tests compare the estimate with a potentially
@@ -112,7 +125,7 @@ tests. `non_inferior_margin` records the margin or threshold stated in the
 description.
 
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we use the ClinicalTrials.gov trial identifier (`nct_id`).
 - `subset` records trial phase.

@@ -290,7 +290,9 @@ dataset_description_lines <- function(source_file) {
   lines <- readLines(file.path(dataset_dir, source_file), warn = FALSE)
   heading <- grep("^##[[:space:]]+", lines)[1]
   if (!is.na(heading)) lines <- lines[-heading]
-  lines
+  # Preserve the dictionary section's existing Study characteristics URL.
+  sub("^### Study characteristics$",
+      "### Study characteristics {#description-study-characteristics}", lines)
 }
 
 model_summary_table_html <- function(row, title = "") {

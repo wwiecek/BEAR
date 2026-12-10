@@ -17,14 +17,17 @@ One p-value per article from a random sample of 50,000 articles.
 **Research question:**
 reporting of p-values in the biomedical literature
 
-**Data collection:**
+### Data collection
+
 The authors used large-scale text mining of MEDLINE abstracts and PubMed full texts: 4.5 million p-values in 1.6 million MEDLINE abstracts, and 3.4 million p-values in 385,000 PubMed full-text articles.
 
-**Data availability:**
+### Data availability
+
 The extracted p-value dataset is publicly available at <https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/6FMTT3> (about 6 GB of data).
 According to the hosting platform, this dataset is released under the Creative Commons Attribution-NonCommercial 4.0 International Licence.
 
-**Data processing:**
+### Data processing
+
 Unsigned z-values were derived from p-values assuming two-sided tests. P-value
 truncation operators were processed by collapsing variants such as `<<`, `<<<`,
 `<=`, `less than`, and `=<` into `<`. We dropped 0.7% of rows where p-values did
@@ -33,7 +36,7 @@ unambiguously classified.
 For the distributed version of BEAR 50,000 studies are selected at random, with
 one row per study, in order to keep the file size manageable.
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we use the PubMed identifier (`PMID`).
 - `subset` distinguishes estimates obtained by authors from MEDLINE abstracts vs from PMC full text.

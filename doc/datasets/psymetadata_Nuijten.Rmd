@@ -21,10 +21,12 @@ January 2026
 **Research question:**
 _psymetadata_ is an R package that curates multiple open datasets from published meta-analyses in psychology for teaching and demonstrations. @nuijten2020intelligence is a large meta-meta-analysis of intelligence research, which focused on power and small study effects.
 
-**Data availability:**
+### Data availability
+
 22 datasets are distributed with the `psymetadata` R package (CRAN). We do not use its Many Labs 2 dataset, which we obtain from the original source and include separately. After excluding Many Labs 2 and separately representing the intelligence meta-meta-analysis, the remaining psychology datasets range from 65 rows to over 1,000. The package is GPL-3; individual datasets originate from the cited source papers.
 
-**Data processing:**
+### Data processing
+
 Processing was minimal. We used regular expressions to extract year labels from titles. We dropped some invalid rows (missing, non-finite, or non-positive standard errors).
 Signed z-values were computed as effect sizes divided by their standard errors.
 
@@ -32,7 +34,7 @@ Within BEAR's psymetadata dataset, 1,630 estimates are raw correlations,
 1,083 are Fisher-transformed correlations and 5,801 are standardised mean
 differences. Nuijten has 2,439 Fisher-transformed correlations.
 
-**Study characteristics:**
+### Study characteristics
 
 - **psymetadata:** the designs of the primary studies are not harmonised across the imported datasets.
 - `measure` distinguishes correlations from standardised mean

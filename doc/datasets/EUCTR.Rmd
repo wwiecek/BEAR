@@ -16,7 +16,8 @@ Trials that reported results in the EU Clinical Trials Register, <https://www.cl
 **Snapshot date:**
 18 January 2026
 
-**Data collection:**
+### Data collection
+
 We used the R package `ctrdata` [@herold2025ctrdata] to download registry records 
 with results. The registry covers interventional trials of medicinal products.
 We downloaded only trial records with results. We included several fields computed 
@@ -25,11 +26,13 @@ derived by the package). The snapshot contains 25,843 trial records, each with
 a distinct EudraCT number. 
 
 
-**Data availability:**
+### Data availability
+
 EUCTR is publicly accessible. The EUCTR legal notice notes that publication on 
 EUCTR does not constitute an endorsement of the information reported.
 
-**Data processing:**
+### Data processing
+
 Processing was extensive. 
 
 We work only with primary endpoints.
@@ -61,7 +64,7 @@ We harmonise phase labels to follow the same naming convention as ClinicalTrials
 
 
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID** is the EudraCT number.
 - **Sample size.** We derive the sample size of a comparison by adding the participant counts for the arms used in the comparison, when the those arms are mutually exclusiv. There is more data on sample sizes in other columns of `euctr.rds`.

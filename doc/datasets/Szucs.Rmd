@@ -18,11 +18,13 @@ Subset of cognitive neuroscience results, 16,887 tests from 2,261 papers.
 empirical assessment of published effect sizes, statistical significance, and
 power in the literature on cognitive neuroscience and psychology.
 
-**Data availability:**
+### Data availability
+
 The article and supporting data are available from PLOS Biology at 
 <https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.2000797>.
 
-**Data description and source:**
+### Data description and source
+
 The source contains 26,841 text-mined t-test records from 3,801 papers in 18
 journals (cognitive neuroscience, psychology, and medical). 
 The processed dataset preserves all
@@ -33,10 +35,11 @@ three fields; in the main BEAR dataset, we include only the cognitive neuroscien
 The extraction targeted t-test records reported in article texts and did not
 mine tables.
 
-**Data processing:**
+### Data processing
+
 We followed our default procedure for deriving z-values from t-values.
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** to make look-ups of articles easier, we use 
   `journal_<journal_code>_article_<article_id>`.

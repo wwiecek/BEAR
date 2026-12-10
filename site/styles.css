@@ -536,6 +536,23 @@ body.quarto-dark {
   vertical-align: top;
 }
 .dataset-dictionary code { white-space: normal; }
+.dictionary-contents {
+  background: var(--bear-surface);
+  border: 1px solid var(--bear-border);
+  border-radius: 8px;
+  margin: 1.2rem 0;
+  padding: 0.8rem 1rem;
+}
+.dictionary-contents ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+@media (max-width: 600px) {
+  .dictionary-contents ul { grid-template-columns: 1fr; }
+}
 .provenance-dot {
   border-radius: 50%;
   display: inline-block;

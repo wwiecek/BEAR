@@ -16,21 +16,24 @@ Large database of education effect sizes created by the Institute of Education S
 **Snapshot date:**
 17 May 2025
 
-**Data availability:**
+### Data availability
+
 Flat files are available at <https://ies.ed.gov/ncee/wwc/studyfindings>. The 
 Permissions and Disclaimers section of that website states: "Unless stated 
 otherwise, all information on the U.S. Department of Education's IES website ... 
 is in the public domain and may be reproduced, published, linked to, or otherwise 
 used without permission from IES."
 
-**Data collection:**
+### Data collection
+
 The WWC source data have 13,054 findings (data rows) across 1,908 reviews.
 Each row is one finding, so a single source paper can contribute multiple rows.
 The dataset includes effect sizes, but not standard errors, as well as p-values
 reported by the studies and p-values re-calculated by the WWC reviewers. After
 BEAR processing and filtering, the main BEAR dataset includes 7,080 findings.
 
-**Data processing:**
+### Data processing
+
 We include only RCTs and quasi-experimental studies (98% of data altogether).
 Majority of these (about 80%) are RCTs.
 
@@ -45,7 +48,7 @@ $p < 10^{-16}$). We calculated z-values from these p-values under the assumption
 two-sided tests. We then applied the sign of the reported effect size, so
 z-values are signed where the effect size is non-zero.
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we use citation-derived author and year; we use the original 
   `WWCStudy` as fall-back in some cases.

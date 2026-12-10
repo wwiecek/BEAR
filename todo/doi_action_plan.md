@@ -32,7 +32,7 @@ distinguished explicitly.
 | `Chavalarias.rds` | No column | — | No DOI column; validate source identifier namespaces before conversion. |
 | `clinicaltrialsgov.rds` | No column | — | Registry identifiers retained; no article DOI enrichment planned. |
 | `Cochrane.rds`, `doi_meta` | 760,486 / 760,486 | 6,619 | Existing: review DOIs, not included primary-paper DOIs. |
-| `CostelloFox.rds` | No column | — | No DOI column; primary-study bibliography needed. |
+| `CostelloFox.rds`, `doi_meta` | 88,218 / 88,218 | 232 | Reviewed DOI matches to the 232 source papers covering 466 meta-analyses. |
 | `euctr.rds` | No column | — | Registry identifiers retained; no article DOI enrichment planned. |
 | `Head.rds`, `doi_study` | 2,010,875 / 2,010,875 | 219,867 | Existing: source article DOIs; `doi_study` aliases `first.doi`; 2,005,687 PMIDs retained. |
 | `JagerLeek.rds`, `doi_study` | 15,633 / 15,653 | 5,317 | New: Europe PMC DOI mapping; original `pubmedID` retained. |

@@ -17,7 +17,8 @@ All 3,885 estimates, with more general labels for study designs than the origina
 **Research question:**
 How frequently are statistically significant rejections of null hypotheses in recent empirical economics false positives?
 
-**Data collection:**
+### Data collection
+
 Lang samples empirical articles from the top five economics journals in 2021 and
 also articles previously collected in Brodeur, Cook, and Heyes, who sampled articles 
 published in 2015 and 2018 in 25 leading economics journals. 
@@ -46,7 +47,8 @@ of the 736 articles, but this vector does not contain row or article identifiers
 that allow it to be linked directly to the 3,885-test table. We therefore do
 not use this in BEAR data.)
 
-**Data processing:**
+### Data processing
+
 We use the 3,885 results. We use Lang's supplied, derounded t-statistic,
 derounded coefficient (`coef_dr` in the source data) and standard error (`se_dr`); 
 the latter two are available in about 95% of cases. (Using either coefficients or
@@ -62,7 +64,7 @@ cases. For several edge cases we used LLM review to adjudicate.
 
 
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** `studyid` is `Lang_paper_` followed by Lang's `unique_paperid`,
   but with a few minor corrections from us (see GitHub repository for details). 

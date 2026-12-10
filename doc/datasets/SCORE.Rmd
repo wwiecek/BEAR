@@ -22,17 +22,20 @@ a z-value.
 investigating the replicability of published claims in the social and
 behavioural sciences.
 
-**Data availability:**
+### Data availability
+
 The SCORE replication package is available at <https://osf.io/g5sny/>. The package includes replication data as well as reviews of claims made in the included papers.
 
-**Data description and source:**
+### Data description and source
+
 The SCORE project supplies several datasets. The BEAR release uses the
 all-claims dataset, with 3,066 claims from the papers selected for the project.
 We select one statistic per claim and retain 1,942 rows after filtering.
 The matched original and replication results are available in the replication
 archive.
 
-**Data processing:**
+### Data processing
+
 Reported effects are heterogeneous across the source papers.
 
 When several inputs are available for constructing a z-value in the set of all
@@ -47,7 +50,7 @@ We created a rule to pick one statistic per claim using agreement with the SCORE
 classification as significant or non-significant, the statistic's provenance,
 exactness, the available effect and standard error, and text order.
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we use the DOI or source-paper identifier.
   `doi_study` identifies the source publication.

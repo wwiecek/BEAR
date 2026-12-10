@@ -46,6 +46,8 @@ format:
       dark: [cosmo, dark.scss]
     include-after-body: theme-toggle.html
     css: styles.css
+    filters:
+      - dictionary-contents.lua
     toc: true
     code-fold: true
     fig-align: center

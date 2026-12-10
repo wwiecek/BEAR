@@ -1,0 +1,71 @@
+## Schuemie et al. 2014 (PubMed abstracts)
+
+::: {.dataset-download-summary}
+
+**Standalone dataset**\
+`Schuemie.rds`\
+12,467 ratio estimates from the abstracts of 4,969 papers on observational
+healthcare studies.
+
+**Included in combined BEAR data**\
+Inclusion is pending review.
+
+:::
+
+**Reference:**\
+@schuemie2014interpreting.
+
+**Research question:**\
+How does allowing for systematic error change the interpretation of
+statistical significance in observational healthcare studies?
+
+### Data availability
+
+The estimates come from Appendix G of the paper. The copy used here was
+obtained from David Roodman's Model Filtration replication files. The licence
+for the supplementary workbook is unclear.
+
+### Data description and source
+
+The authors searched PubMed for cohort, case–control and self-controlled case
+series studies using observational healthcare data. They searched the
+abstracts for relative risks, odds ratios, hazard ratios and incidence rate
+ratios reported with a p-value or confidence interval. The workbook covers
+publications from 2002 to 2012 and contains 4,969 distinct PubMed IDs. The
+paper reports 4,970 articles.
+
+Each row is one estimate extracted from an abstract. The workbook also gives
+the authors' significance flags and their recalculated p-values under three
+assumptions about systematic error. The paper's separate analyses of negative
+controls use other data.
+
+### Data processing
+
+We take the logarithm of each ratio. For 10,288 estimates, we obtain a
+standard error from the width of a 95% confidence interval and divide the
+log ratio by this standard error. We use intervals whose limits are positive
+and whose shorter distance from the log estimate is more than 80% of the
+longer distance.
+
+For a further 1,139 estimates, we convert the extracted p-value to a
+two-sided z-statistic and use the ratio to assign its sign where possible.
+The workbook omits p-value inequalities. We provisionally treat positive
+p-values as point values and leave the standard error missing for these
+rows. We use neither input to derive a statistic when the confidence limits
+are reversed or identical.
+
+We keep all estimates in the standalone file, including 1,040 without a
+derived z-statistic. Of the 327 p-values recorded as zero, 171 have a usable
+confidence interval. The other 156 lack enough information to recover a
+test statistic under these rules. We retain the authors' derived standard
+errors and calibrated p-values as source fields.
+
+### Study characteristics
+
+- **Study ID:** the PubMed ID identifies the article. An article can
+  contribute several estimates.
+- **Design:** the source targeted observational studies. The workbook does
+  not distinguish the three eligible designs for individual estimates.
+- **Measure:** ratios on a log scale. The workbook does not identify the
+  type of ratio for individual estimates.
+- **Year:** publication year. Sample sizes are unavailable.

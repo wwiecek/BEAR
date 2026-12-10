@@ -54,18 +54,10 @@ Here is a short summary of what’s included in BEAR:
 | Brodeur et al | economics | 15,917 | \- | 328 | 48.5 | 35.7% |
 | Costello and Fox | ecology & evolution | 88,218 | 466 | 12,927 | 6.8 | 41.9% |
 | Lang | economics | 3,885 | \- | 730 | 5.3 | 57.6% |
-| SCORE, all claims | social & behavioural sciences | 1,942 | \- | 159 | 12.2 | 74.9% |
-| Sladekova et al | psychology | 2,758 | 70 | 1,075 | 2.6 | 53.0% |
+| SCORE | social & behavioural sciences | 1,942 | \- | 159 | 12.2 | 74.9% |
+| Sladekova et al | psychology | 2,758 | 70 | 1,072 | 2.6 | 53.0% |
 | Szucs and Ioannidis | cognitive neuroscience | 16,887 | \- | 2,261 | 7.5 | 62.0% |
 | Yang et al | ecology & evolution | 17,638 | 87 | 3,796 | 4.6 | 41.7% |
-
-### Replication efforts
-
-| Dataset | Domain | Values | Meta-analyses | Studies | Values/study | Significant |
-|:---|:---|---:|---:|---:|---:|---:|
-| Many Labs 2 | psychology | 1,592 | 28 | 128 | 12.4 | 41.4% |
-| OpenSciCollab replications | psychology | 97 | \- | 97 | 1.0 | 35.1% |
-| SCORE replications | social & behavioural sciences | 267 | \- | 163 | 1.6 | 64.4% |
 
 ### PubMed/Medline scraped data
 
@@ -84,17 +76,18 @@ Barnett and Wren, 1.9mln studies for Chavalarias et al, 90k studies in
 The table groups datasets by broad source family. A separate workflow
 classification used below distinguishes curated datasets of single
 studies, curated sets of meta-analyses (i.e. with additional `metaid`
-grouping column), large-scale scraped datasets from PubMed/Medline, and
-replication datasets. Additional groupings (e.g. clinical trial phases)
-are available within some datasets. Replication datasets also include
-additional columns that store values from original studies.
+grouping column), and large-scale scraped datasets from PubMed/Medline.
+Additional groupings such as trial phase are available within some
+datasets.
 
-| Category     | Datasets | Studies | Meta-analyses |  Values | Significant |
-|:-------------|---------:|--------:|--------------:|--------:|------------:|
-| curated      |        8 |  36,497 |               | 132,054 |       43.3% |
-| meta         |        9 |  53,704 |         7,090 | 189,251 |       42.2% |
-| replications |        3 |     388 |            28 |   1,956 |       44.2% |
-| scrape       |        4 | 155,322 |               | 165,653 |       69.4% |
+The [replication archive](replications/) contains the matched datasets,
+processing scripts and fitted mixtures for OSC, Many Labs 2 and SCORE.
+
+| Category | Datasets | Studies | Meta-analyses |  Values | Significant |
+|:---------|---------:|--------:|--------------:|--------:|------------:|
+| curated  |        8 |  36,497 |               | 132,054 |       43.3% |
+| meta     |        9 |  53,701 |         7,090 | 189,251 |       42.2% |
+| scrape   |        4 | 155,322 |               | 165,653 |       69.4% |
 
 # Downloading BEAR data
 
@@ -171,7 +164,7 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 | Sladekova et al             |  0.82 | 0.54 |   0.40 |        0.52 | 0.86 |
 | Nuijten et al               |  0.85 | 0.48 |   0.29 |        0.47 | 0.88 |
 | Askarov et al               |  0.70 | 0.48 |   0.29 |        0.46 | 0.88 |
-| SCORE, all claims           |  0.12 | 0.47 |   0.27 |        0.45 | 0.88 |
+| SCORE                       |  0.12 | 0.47 |   0.27 |        0.45 | 0.88 |
 | Metapsy                     |  0.73 | 0.43 |   0.22 |        0.41 | 0.87 |
 | Lang                        |  0.24 | 0.42 |   0.23 |        0.41 | 0.86 |
 | Arel-Bundock et al          |  0.64 | 0.40 |   0.20 |        0.38 | 0.85 |
@@ -184,12 +177,6 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 | clinicaltrials.gov + EU CTR |  0.51 | 0.30 |   0.18 |        0.28 | 0.78 |
 | Cochrane                    |  0.82 | 0.28 |   0.12 |        0.26 | 0.77 |
 | Bartos et al                |  0.81 | 0.23 |   0.08 |        0.20 | 0.74 |
-| SCORE replications          |  0.70 | 0.51 |   0.33 |        0.49 | 0.88 |
-| SCORE original              |  0.04 | 0.48 |   0.28 |        0.46 | 0.88 |
-| Many Labs 2                 |  0.83 | 0.37 |   0.29 |        0.35 | 0.71 |
-| OpenSciCollab replications  |  1.05 | 0.36 |   0.23 |        0.35 | 0.80 |
-| OSC original                |  0.03 | 0.30 |   0.09 |        0.27 | 0.82 |
-| Many Labs original          |  0.06 | 0.24 |   0.13 |        0.22 | 0.73 |
 | Chavalarias et al           |  0.15 | 0.52 |   0.32 |        0.50 | 0.89 |
 | Head et al                  |  0.24 | 0.46 |   0.26 |        0.44 | 0.87 |
 | Jager and Leek              |  0.18 | 0.45 |   0.25 |        0.44 | 0.87 |

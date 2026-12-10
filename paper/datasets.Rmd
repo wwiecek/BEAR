@@ -24,10 +24,9 @@ database contains additional datasets. More complete documentation is available 
 suppressPackageStartupMessages(library(tidyverse))
 
 source("R/settings.R")
-source("R/paper_selection.R")
+source("paper/paper_selection.R")
 
-psr_table <- readr::read_csv("paper/power_sign_rep.csv",
-                             show_col_types = FALSE) |>
+psr_table <- read_paper_psr() |>
   dplyr::transmute(dataset, PoS = assurance)
 
 paper_groups <- lapply(paper_dataset_groups, order_paper_datasets,
@@ -44,10 +43,10 @@ dataset_files <- c(
   "Lang" = "doc/datasets/Lang.Rmd",
   "Metapsy" = "doc/datasets/Metapsy.Rmd",
   "Nuijten" = "doc/datasets/psymetadata_Nuijten.Rmd",
-  "OSC" = "doc/datasets/OSC.Rmd",
+  "OSC" = "replications/paper_docs/OSC.Rmd",
   "psymetadata" = "doc/datasets/psymetadata_Nuijten.Rmd",
-  "SCORE_claims" = "doc/datasets/SCORE.Rmd",
-  "SCORE_replications" = "doc/datasets/SCORE.Rmd",
+  "SCORE_claims" = "replications/paper_docs/SCORE.Rmd",
+  "SCORE_replications" = "replications/paper_docs/SCORE.Rmd",
   "Szucs" = "doc/datasets/Szucs.Rmd",
   "WWC" = "doc/datasets/WWC.Rmd",
   "ctgov_euctr" = "doc/datasets/clinicaltrials_gov.Rmd",

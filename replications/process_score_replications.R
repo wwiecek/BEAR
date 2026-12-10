@@ -1,5 +1,5 @@
 # Process SCORE matched original/replication reports into a BEAR-ready dataset.
-# The canonical output is `data/SCORE_replications.rds`.
+# The canonical output is `replications/data/SCORE_replications.rds`.
 
 suppressPackageStartupMessages(library(tidyverse))
 source("R/write_summary.R")
@@ -309,7 +309,9 @@ print(validation_checks, n = nrow(validation_checks), width = Inf)
 stopifnot(all(validation_checks$passed))
 stopifnot(!anyDuplicated(score_replications$estimate_id))
 
-save_rds_summary(score_replications, "data/SCORE_replications.rds")
+saveRDS(score_replications, "replications/data/SCORE_replications.rds")
+write_summary(score_replications,
+              "replications/data_summary/SCORE_replications.md")
 
 cat("\nMain replication discipline counts:\n")
 print(count(score_replication_pairs_main, discipline), n = Inf)

@@ -1,55 +1,11 @@
-# SCORE Processing
+# SCORE all claims
 
-This note documents how the raw SCORE replication package under
-`data_raw/SCORE` is processed into the BEAR-ready datasets used by the build.
-
-Run the two canonical workflows from the BEAR project root:
-
-```r
-source("process/score_all_claims.R")
-source("process/score_replications.R")
-```
-
-Both scripts read:
-
-```text
-data_raw/SCORE/replication/analyst data.RData
-```
-
-The main raw objects are `claims_non_significant_bushels`, `orig_outcomes`,
-`repli_outcomes`, and `paper_metadata`. The replication package is already a
-curated analyst database: original and replication claims have been matched,
-converted effect sizes are supplied where possible, version-of-record
-replications are identified, and manuscript replication-success indicators are
-included.
-
-## Canonical Outputs
-
-The scripts write two durable BEAR-ready files:
-
-```text
-data/SCORE_all_claims.rds
-data/SCORE_replications.rds
-```
-
-`SCORE_all_claims.rds` contains 3,066 rows, one selected claim-text statistic
-per `claim4_id`.
-
-`SCORE_replications.rds` contains 548 rows: 274 original rows and 274 matched
-replication rows from the non-COVID version-of-record subset.
-
-Both outputs begin with the BEAR-facing fields:
-
-```text
-dataset, metaid, studyid, estimate_id, paper_id, claim_id, report_id,
-citation, journal, discipline, year, source, subset, measure, z, abs_z,
-z_operator, p, b, se, ss, weights, significant
-```
-
-For both SCORE datasets, `discipline` is copied from
-`paper_metadata$COS_pub_category`, `studyid` is the paper DOI, and `metaid` is
-left missing. The build reads these files in `workflow/build_bear.R` and keeps
-`source` and `subset` as SCORE-specific grouping fields.
+From the BEAR project root, run `source("process/score_all_claims.R")`.
+The script reads `data_raw/SCORE/replication/analyst data.RData` from the
+[SCORE source package](https://osf.io/g5sny/) and saves
+`data/SCORE_all_claims.rds`. There are 3,066 rows, one selected claim-text
+statistic per `claim4_id`. The source paper DOI is retained as `doi_study`.
+The matched replication workflow is described in [the archive](../replications/SCORE.md).
 
 ## All-Claims Dataset
 
@@ -114,55 +70,6 @@ no missing `discipline`, `z_operator` limited to `=`, `<`, `>`, or missing, and
 a selected-statistic significance rate within 2 percentage points of the SCORE
 `nonsig != "T"` rate.
 
-## Matched Replication Dataset
-
-`process/score_replications.R` reads `orig_outcomes`, `repli_outcomes`, and
-`paper_metadata`. It keeps only non-COVID version-of-record replication reports
-and their matched original claims.
-
-For both original and replication rows, `z` is derived with this hierarchy:
-
-1. If a coefficient and standard error are available, use `coef / se`.
-2. Else if a reported `z` statistic is available, use it directly; if a
-   reported `t` statistic and degrees of freedom are available, convert it to a
-   normal-equivalent z-value.
-3. Else if an `F` statistic is available with numerator df equal to 1, use
-   `sign_hint * sqrt(F)`.
-4. Else if a p-value and sign hint are available, derive `z` from a two-sided
-   p-value.
-
-The sign hint is taken from the best available direction information:
-coefficient sign, effect-size sign, converted-`r` sign, or reported-statistic
-sign. SCORE retains untruncated BEAR-level z-values, including infinite values
-when a source p-value is recorded as zero; mixture fitting may truncate extreme
-z-values later.
-
-The canonical replication output uses the replication package's converted
-correlation scale where available:
-
-- `b` is `orig_conv_r` or `repli_conv_r`.
-- `se` is implied from converted-`r` confidence bounds when possible, otherwise
-  from `abs(b / z)`.
-- `measure = "r"`.
-
-Expected validation checks include 825 raw original rows, 427 raw replication
-rows, 274 non-COVID version-of-record replication rows, 274 matched original
-rows, 548 canonical long rows, SCORE success rate equal to `151 / 274`,
-replication p-value significance rate matching the raw package, no missing
-`discipline`, and weights summing to the number of distinct papers represented.
-
-## Interpretation Notes
-
-The all-claims table is text-derived. Its reported effects can include
-coefficients, correlations, standardized effects, beta coefficients, and
-partial eta-squared values. Treat `b` and `se` as auditable provenance fields,
-not as a harmonized effect-size scale.
-
-The matched replication table is more comparable because it uses SCORE's
-converted correlation scale where available, but it still reflects the SCORE
-package's conversion rules rather than a fresh BEAR-side harmonization.
-
-The old `nosek_replicate_bear/output` files were generated audit and staging
-artifacts, not required inputs. The durable processing record is now this file,
-the two `process/score_*.R` scripts, `process/score_helpers.R`, the raw SCORE
-package, and the two canonical `.rds` outputs under `data/`.
+The reported effects include coefficients, correlations, standardised effects,
+beta coefficients and partial eta-squared values. The `b` and `se` columns
+preserve the reported information on its source scale.

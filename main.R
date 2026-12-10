@@ -1,5 +1,5 @@
 # Build BEAR from processed inputs in data/, then fit and summarise mixtures.
-# See process/ for dataset preparation.
+# See process/ for dataset preparation and replications/ for the archive.
 
 source("workflow/build_bear.R")
 source("workflow/fit_mixtures.R")

@@ -2,10 +2,9 @@
 
 bear_schema_columns <- c(
   "dataset", "metaid", "studyid", "doi_meta", "doi_study",
-  "doi_replication", "method", "measure", "subset", "z",
+  "method", "measure", "subset", "z",
   "b", "se", "year", "topic", "ss", "z_operator", "effect_scale", "p",
-  "outcome_group", "orig.z", "orig.z_operator", "orig.p",
-  "orig.b", "orig.se", "orig.ss", "source"
+  "outcome_group", "source"
 )
 
 check_bear_schema <- function(bear) {
@@ -17,12 +16,11 @@ check_bear_schema <- function(bear) {
 
   character_columns <- c(
     "dataset", "metaid", "studyid", "doi_meta", "doi_study",
-    "doi_replication", "method", "measure", "subset", "topic",
+    "method", "measure", "subset", "topic",
     "z_operator", "effect_scale", "outcome_group", "source"
   )
   numeric_columns <- c(
-    "z", "b", "se", "year", "ss", "p", "orig.z", "orig.p", "orig.b",
-    "orig.se", "orig.ss"
+    "z", "b", "se", "year", "ss", "p"
   )
 
   if (!all(vapply(bear[character_columns], is.character, logical(1))))
@@ -38,11 +36,8 @@ check_bear_schema <- function(bear) {
       stop("BEAR contains an unrecognised ", column, ".", call. = FALSE)
   }
 
-  for (column in c("z_operator", "orig.z_operator")) {
-    if (any(!is.na(bear[[column]]) &
-           !bear[[column]] %in% c("<", "=", ">")))
-      stop("BEAR contains an unrecognised ", column, ".", call. = FALSE)
-  }
+  if (any(!is.na(bear$z_operator) & !bear$z_operator %in% c("<", "=", ">")))
+    stop("BEAR contains an unrecognised z_operator.", call. = FALSE)
   if ("field" %in% names(bear))
     stop("BEAR must not contain the obsolete field column.", call. = FALSE)
   if (!"topic" %in% names(bear))

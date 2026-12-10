@@ -3,14 +3,14 @@ library(tidyverse)
 library(patchwork)
 
 source("R/settings.R")
-source("R/paper_selection.R")
+source("paper/paper_selection.R")
 source("R/psr.R")
 source("R/helpers.R")
 source("R/mix.R")
 
 set.seed(42)
 
-mfl <- load_all_mixtures(exclude = paper_analysis_exclude)
+mfl <- load_paper_mixtures(exclude = paper_analysis_exclude)
 plots_per_row <- 4
 panel_title_size <- 7.2
 a4_text_width_cm <- 16.5
@@ -66,7 +66,7 @@ small_gap_plot <- function(fit, single = FALSE){
 
 
 # Arranging all of the plots on a single page
-psr_table <- read_csv("paper/power_sign_rep.csv", show_col_types = FALSE) %>%
+psr_table <- read_paper_psr() %>%
   transmute(dataset, PoS = assurance)
 
 mk_small_gap <- function(ds)

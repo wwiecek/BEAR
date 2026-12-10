@@ -4,9 +4,12 @@ library(tidyverse)
 library(scales)
 
 source("R/settings.R")
-source("R/paper_selection.R")
+source("paper/paper_selection.R")
 
-bear <- readRDS("BEAR.rds")
+archive <- readRDS("replications/BEAR_replications.rds")
+bear <- readRDS("BEAR.rds") %>%
+  filter(!dataset %in% archive$dataset) %>%
+  bind_rows(archive)
 
 paper_corpus_labels <- c(
   "Nuijten" = "\\textcite{nuijten2020intelligence}",

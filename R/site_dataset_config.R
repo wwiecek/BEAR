@@ -33,8 +33,7 @@ site_documented_mixtures <- list(
   "clinicaltrials_gov.Rmd" = "ctgov_euctr",
   "CostelloFox_Yang.Rmd" = c("CostelloFox", "Yang"),
   "EUCTR.Rmd" = "ctgov_euctr",
-  "psymetadata_Nuijten.Rmd" = c("psymetadata", "Nuijten"),
-  "SCORE.Rmd" = c("SCORE_claims", "SCORE_replications")
+  "psymetadata_Nuijten.Rmd" = c("psymetadata", "Nuijten")
 )
 
 site_dataset_plot_keys <- function(path, key = site_dataset_key(path)) {
@@ -45,10 +44,6 @@ site_dataset_plot_keys <- function(path, key = site_dataset_key(path)) {
 
 site_metadata_override <- function(path, key) {
   file_key <- tools::file_path_sans_ext(basename(path))
-  if (file_key == "SCORE") {
-    return(c(domain = unname(bear_domain["SCORE_claims"]),
-             category = "curated / replications"))
-  }
   if (file_key == "psymetadata_Nuijten") {
     return(c(domain = "psychology / intelligence",
              category = unname(bear_dataset_classes$workflow_classification[key])))
@@ -61,7 +56,6 @@ site_summary_group_override <- function(path, key) {
   datasets <- site_dataset_plot_keys(path, key)
   groups <- unique(unname(bear_dataset_classes$summary_group[datasets]))
   groups <- groups[!is.na(groups)]
-  if ("Replication efforts" %in% groups) return("Replication efforts")
   if (length(groups) == 1) return(groups)
   groups[order(match(groups, bear_data_summary_group_levels))][1]
 }
@@ -82,9 +76,7 @@ site_data_label_override <- function(path, key) {
     "Head" = "219k studies from PubMed",
     "JagerLeek" = "5.3k articles from 5 medical journals",
     "Lang" = "736 papers from econ journals",
-    "ManyLabs2" = "128 replications of 28 effects",
     "Metapsy" = "1.5k studies in 20 meta-analyses",
-    "OSC" = "97 replications of experiments",
     "Sladekova" = "3.5k studies in 406 meta-analyses",
     "Szucs" = "2.3k cognitive neuroscience studies",
     "WWC" = "1.4k education studies"
@@ -92,7 +84,7 @@ site_data_label_override <- function(path, key) {
   switch(file_key,
          "CostelloFox_Yang" = "13k studies in 553 meta-analyses",
          "psymetadata_Nuijten" = "2.6k studies across psychology datasets",
-         "SCORE" = "replications of 163 claims + 1.9k claims from papers",
+         "SCORE" = "1.9k claims from papers",
          unname(labels[key]))
 }
 

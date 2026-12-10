@@ -8,13 +8,18 @@ Additions:
 - Standardised `measure` and `method` columns; added `effect_scale` (for example, raw and log).
 - Added `topic` for dataset-specific subject classifications and removed the incomplete common `field` column.
 - Added DOI identifiers to many datasets, differentiating between DOIs of papers
-  and DOIs of meta-analyses; also `doi_replication` for replication efforts.
+  and DOIs of meta-analyses. The replication archive also records
+  `doi_replication`.
 - Arel-Bundock subset labels show the article subject and citation.
 
 Not that some DOI assignments and `topic` classifications may be guesses; 
 please refer to dataset documentation.
 
 Dataset-specific updates:
+
+- Moved OSC, Many Labs 2 and SCORE matched replications to `replications/`.
+  The combined BEAR file drops the original-study fields and retains SCORE
+  all claims.
 
 There are hundreds of small updates, I only list the major changes. Virtually all 
 datasets had documentation improved. Some more complicated datasets now have 

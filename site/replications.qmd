@@ -1,0 +1,27 @@
+---
+title: "Replications"
+---
+
+
+Three datasets from replication efforts are available in a separate [BEAR replications dataset](https://github.com/wwiecek/BEAR/tree/main/replications).
+The table pairs replication estimates with effects from original studies.
+
+| Project | Rows in the combined dataset |
+| --- | ---: |
+| Many Labs 2 | 1,592 |
+| Open Science Collaboration | 97 |
+| SCORE matched replications | 267 |
+
+[Download BEAR_replications.rds](https://github.com/wwiecek/BEAR/blob/main/replications/BEAR_replications.rds).
+The `replications/` folder in BEAR also includes full documentation and instructions
+for rebuilding the data and fitting the models.
+
+[SCORE](datasets/score.qmd) in the main BEAR dataset contains data from the same paper, but these are not replications.
+
+## Related databases
+
+Replication data are included for historical reasons. For readers who want to do metascientific work on replications,
+we recommend working with these two databases:
+
+- [FORRT Replication Database](https://forrt.org/fred-apps/)
+- [Metascience Observatory Replications Database](https://metascienceobservatory.org/replications-database)

@@ -30,9 +30,8 @@ meta-analytic articles.
 **Notes:**
 This dataset collects meta-analysis inputs, rather than repeating data extraction
 from individual studies. It combines an earlier dataset from Doucouliagos et al with
-another search. Therefore, some of this dataset will overlap with Askarov et al.
-However, the two articles aim to cover different fields and BEAR keeps the two
-datasets separate.
+another search. At least 425 of the estimates in this dataset are also in Askarov et al.
+dataset which also used Doucouliagos et al data.
 
 **Data processing:**
 We used the same code as the original authors (a replication package that uses

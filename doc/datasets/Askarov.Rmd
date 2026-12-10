@@ -39,9 +39,9 @@ dataset has 32 journals (the authors removed some smaller ones) and 22,172 rows.
 
 **Notes:**
 The article by Askarov et al. starts from the Ioannidis-Stanley-Doucouliagos dataset,
-which is also used by Arel-Bundock et al. (another dataset in BEAR). Both datasets
-incorporate additional data and target different fields of research, but 
-there is likely substantial overlap between the two sets.
+which is also used by Arel-Bundock et al. 
+At least 424 of the estimates in this dataset are also in Arel-Bundock et al.
+dataset which also used Doucouliagos et al data.
 
 **Data processing:**
 We use the same source file `Mandatory data-sharing 30 Aug 2022.dta` (11.6 MB)

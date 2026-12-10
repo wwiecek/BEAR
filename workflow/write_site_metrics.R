@@ -1,7 +1,7 @@
 # Write landing-page metrics for the Quarto site.
 # Run from the BEAR project root after BEAR.rds has been built.
 
-source("R/bear_data_files.R")
+source("workflow/bear_data_files.R")
 
 fmt_int <- function(x) format(x, big.mark = ",", scientific = FALSE)
 

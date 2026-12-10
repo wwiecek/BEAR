@@ -3,7 +3,7 @@ library(tidyverse)
 library(patchwork)
 
 source("R/settings.R")
-source("R/paper_selection.R")
+source("paper/paper_selection.R")
 source("R/psr.R")
 source("R/helpers.R")
 source("R/mix.R")

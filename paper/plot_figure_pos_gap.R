@@ -7,7 +7,7 @@ source("R/settings.R")
 source("R/helpers.R")
 source("R/mix.R")
 source("R/psr.R")
-source("R/paper_selection.R")
+source("paper/paper_selection.R")
 
 set.seed(42)
 

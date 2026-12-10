@@ -24,7 +24,7 @@ database contains additional datasets. More complete documentation is available 
 suppressPackageStartupMessages(library(tidyverse))
 
 source("R/settings.R")
-source("R/paper_selection.R")
+source("paper/paper_selection.R")
 
 psr_table <- read_paper_psr() |>
   dplyr::transmute(dataset, PoS = assurance)

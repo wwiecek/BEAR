@@ -1,6 +1,6 @@
 # Refresh tracked summaries from saved datasets without rerunning processing.
 source("R/write_summary.R")
-source("R/bear_data_files.R")
+source("workflow/bear_data_files.R")
 
 for (file in bear_data_files()) {
   message("Summarising ", basename(file))

@@ -3,7 +3,7 @@
 library(tidyverse)
 
 source("R/settings.R")
-source("R/paper_selection.R")
+source("paper/paper_selection.R")
 
 psr_results <- read_paper_psr()
 write_csv(psr_results, "paper/power_sign_rep.csv")

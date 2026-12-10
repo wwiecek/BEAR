@@ -6,8 +6,9 @@ source("R/mix.R")
 source("R/psr.R") # for powsignrep()
 source("R/fit_density_calc.R")
 source("R/plot_mixture.R")
-source("R/plot_omega_repl.R")
-source("R/paper_selection.R")
+source("paper/plot_omega_repl.R")
+source("paper/paper_selection.R")
+source("replications/mixture_inputs.R")
 
 replication_original_panels <- c("SCORE original", "OSC original")
 
@@ -17,7 +18,16 @@ if (!exists("plot_exclude")) {
   plot_exclude <- c(plot_exclude, paper_collection_plot_exclude)
 }
 plot_exclude <- setdiff(unique(plot_exclude), replication_original_panels)
-load_paper_mixture_inputs(exclude = plot_exclude)
+mixtures <- load_paper_mixtures(exclude = plot_exclude)
+load("paper/bear_lists.Rdata")
+archive_inputs <- replication_mixture_inputs()
+bear_list_thin[names(archive_inputs)] <- archive_inputs
+bear_list_thin <- bear_list_thin[setdiff(names(bear_list_thin), plot_exclude)]
+psr_results <- read_paper_psr()
+psr_table <- psr_results %>%
+  filter(!dataset %in% plot_exclude) %>%
+  transmute(dataset, PoS = assurance) %>%
+  arrange(desc(PoS))
 
 set.seed(42)
 
@@ -158,7 +168,7 @@ ggsave(replication_output_path, mixtures_plot_replication_projects,
 
 # Omega vs repl -----
 
-omega_repl_collection_groups <- build_omega_repl_data(mixtures, psr = read_paper_psr()) %>%
+omega_repl_collection_groups <- build_omega_repl_data(mixtures, psr_results) %>%
   filter(dataset %in% paper_selected_datasets) %>%
   mutate(colour_group = unname(collection_group_keys[dataset]))
 

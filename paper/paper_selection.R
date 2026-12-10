@@ -1,6 +1,6 @@
 # Shared paper dataset selection and grouping.
 # Source after R/settings.R.
-source("R/paper_inputs.R")
+source("paper/paper_inputs.R")
 
 # The paper includes replication datasets and original-study distributions.
 bear_names["SCORE_claims"] <- "SCORE, all claims"
@@ -20,19 +20,12 @@ bear_labels <- c(bear_labels, c(
   "Many Labs original" = "Many Labs original\npsychology",
   "OSC original" = "OpenSciCollab original\npsychology"
 ))
-bear_domain <- c(bear_domain, c(
-  "ManyLabs2"     = "psychology",
-  "SCORE original" = "social & behavioural sciences",
-  "Many Labs original" = "psychology",
-  "OSC original" = "psychology",
-  "OSC"           = "psychology",
-  "SCORE_replications" = "social & behavioural sciences"
-))
 replication_classes <- read.csv("replications/dataset_classification.csv")
 bear_dataset_classes <- Map(c, bear_dataset_classes,
                             lapply(replication_classes[bear_class_cols], setNames,
                                    nm = replication_classes$dataset))
-paper_do_not_include <- c(paper_do_not_include, "ManyLabs2", "Many Labs original")
+paper_do_not_include <- c("Sladekova", "Head", "JagerLeek", "Yang",
+                          "ManyLabs2", "Many Labs original")
 
 paper_collection_plot_exclude <- c(
   "Bartos", "Brodeur",

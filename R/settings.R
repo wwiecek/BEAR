@@ -126,15 +126,6 @@ if (length(missing_dataset_classification) > 0) {
        paste(missing_dataset_classification, collapse = ", "))
 }
 
-# This is a vector to remove some fitted mixtures 
-# which we will not use in the BEAR paper
-paper_do_not_include <- c(
-  # "ctgov", "Cochrane2019", 
-  # "euctr", "clinicaltrials",
-  "Sladekova", 
-  "Head", "JagerLeek",
-  "Yang")
-
 bear_colors <- c(
   # "curated"      = "#E41A1C",
   "curated"      = "#377EB8",

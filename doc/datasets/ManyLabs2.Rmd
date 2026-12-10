@@ -21,13 +21,15 @@ January 2026
 replications of 28 classic and contemporary effects in psychology, with the
 same effects tested across many samples and research sites.
 
-**Data availability:**
+### Data availability
+
 The authors make their replication package available through OSF
 (<https://osf.io/fanre/>). We use the Many Labs 2 analyses included in the
 paper's key table and the replication results aggregated by site from the public
 data package.
 
-**Data processing:**
+### Data processing
+
 We use the 28 preregistered analyses included in the paper. Each row is a
 site-level replication estimate for one analysis, so the dataset has many more
 rows than analyses. We use the Many Labs 2 analysis identifier as `metaid`.
@@ -45,7 +47,7 @@ statistic as `z` and derived the implied standard error. Original-study effects
 were matched by analysis where available and stored separately from the
 replication estimates.
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we combine `study.source` and `source.Filename` to identify a replication site/sample.
 - `doi_replication` identifies the Many Labs 2 paper reporting these

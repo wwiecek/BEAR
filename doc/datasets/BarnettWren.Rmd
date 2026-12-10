@@ -17,17 +17,19 @@ One estimate per article from a random sample of 50,000 articles with usable con
 **Research question:**
 Bias for statistical significance in health and medical journals
 
-**Data availability:**
+### Data availability
+
 The dataset `Georgescu.Wren.RData` may be downloaded from <https://github.com/agbarnett/intervals/tree/master/data> or <https://github.com/jdwren/ASEC>. The repositories give no clear licence, but the BMJ Open article is CC BY 4.0.
 
-**Data description and source:**
+### Data description and source
+
 The dataset is a collection of confidence intervals for ratio estimates from Medline papers published between 1976 and 2019.
 Authors scraped (via regular expressions, followed by an independent check using another data mining algorithm, manual checks for 10,000 intervals) 968,000 CIs from abstracts and 350,000 from full texts.
 
 **Notes:**
 These are "ratio estimates" such as odds ratios, hazard ratios and risk ratios. Note that binary outcomes tend to contain (much) less information than continuous outcomes.
 
-**Data processing:**
+### Data processing
 
 We use the default approach to deriving estimates from confidence intervals (see 
 elsewhere in the documentation). We set missing `ci.level` values to 0.95. 
@@ -50,7 +52,7 @@ For the main version of BEAR dataset, `BEAR.rds`,
 50,000 studies are selected at random, with
 one row per study, in order to keep the file size manageable. 
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we use the PubMed identifier (`pubmed`).
 - There is no information on study design (i.e. we cannot distinguish, for example, 

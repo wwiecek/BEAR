@@ -18,12 +18,14 @@ All 2,239 estimates, but without some relevant columns detailing exercise progra
 What is the effect of physical exercise on cognition, memory, and executive function,
 with a particular focus on selective reporting and heterogeneity?
 
-**Data availability:**
+### Data availability
+
 Replication data are publicly available through
 PsyArXiv <https://osf.io/preprints/psyarxiv/qr8e2_v1>
 under a Creative Commons Attribution 4.0 licence.
 
-**Data description and source:**
+### Data description and source
+
 Bartoš et al. (2025) extended the systematic review and
 meta-meta-analysis by Singh et al. (2025). Singh et al. compiled a set of 
 peer-reviewed systematic reviews with
@@ -35,14 +37,15 @@ tables, forest plots, and online supplementary materials.
 Their analysis included 2,239 effect-size estimates
 from 215 meta-analyses.
 
-**Data processing:**
+### Data processing
+
 Z-values were computed as the effect size divided by its reported standard error.
 No filtering or recoding beyond variable renaming was required.
 DOIs of meta-analyses were extracted from the supplied references or obtained 
 through Crossref.
 
 
-**Study characteristics:**
+### Study characteristics
 
 - We do not have study year; we do have the publication year for each source meta-analysis, 
   but choose not to use it.

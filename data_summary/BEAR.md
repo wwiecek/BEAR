@@ -10,7 +10,7 @@
 |dataset         |       0|     24|     0|                                                                     |
 |metaid          |  300510|   6889|     0|                                                                     |
 |studyid         |      91| 239438|     0|                                                                     |
-|doi_meta        |  450483|   5627|     0|                                                                     |
+|doi_meta        |  362265|   5859|     0|                                                                     |
 |doi_study       |  394338|  57963|     0|                                                                     |
 |doi_replication |  486958|      3|     0|                                                                     |
 |method          |  326971|      7|     0|rct: 137674; not rct, not mixed: 19446; quasi_experimental: 1314     |

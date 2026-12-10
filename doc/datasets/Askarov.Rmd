@@ -17,13 +17,15 @@
 **Research question:**
 Impact of mandatory data sharing on (excessive) statistical significance in economics papers
 
-**Data availability:**
+### Data availability
+
 The file `Mandatory data-sharing 30 Aug 2022.dta` may be downloaded from 
 <https://github.com/anthonydouc/Datasharing/blob/master/Stata/>;
 the reproducibility package is available at 
 <https://dataverse.harvard.edu/file.xhtml?fileId=7884702&version=1.0>.
 
-**Data description and source:**
+### Data description and source
+
 The paper includes 64,000 economic estimates surveyed by Ioannidis et al. (2017) 
 plus results of "searching through numerous databases, journal websites, and also 
 an email survey of 109 authors known to have produced meta-analyses of economic 
@@ -43,12 +45,13 @@ which is also used by Arel-Bundock et al.
 At least 424 of the estimates in this dataset are also in Arel-Bundock et al.
 dataset which also used Doucouliagos et al data.
 
-**Data processing:**
+### Data processing
+
 We use the same source file `Mandatory data-sharing 30 Aug 2022.dta` (11.6 MB)
 as in the reproducibility package. Signed z-values were computed as reported
 effect sizes divided by their standard errors.
 
-**Study characteristics:**
+### Study characteristics
 
 - **Study ID:** we use the source study identifier.
 - **Meta-analysis ID:** we use `filename`.

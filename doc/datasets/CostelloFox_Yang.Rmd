@@ -36,6 +36,8 @@ Yang et al, BEAR uses the source file names as meta-analysis identifiers.
 
 In `BEAR.rds`, we re-label the effect measures as SMD, response ratio and correlation. 
   The individual dataset keeps the original Yang et al. coding (Zr, lnRR, SMD).
+The 232 source papers were matched to bibliographic records. Their DOIs are
+recorded as `doi_meta`. Distinct meta-analyses from the same paper share a DOI.
 
 **Yang:**
 

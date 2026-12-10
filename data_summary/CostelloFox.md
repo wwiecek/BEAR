@@ -1,7 +1,7 @@
 # CostelloFox
 
 - Rows: 88,218
-- Columns: 15
+- Columns: 16
 
 ## Variable type: character
 
@@ -13,6 +13,7 @@
 |grouped_es          |       0|      4|     0|SMD: 38882; lnRR: 31490; Zr: 13882 |
 |key                 |       0|  12927|     0|                                   |
 |study2              |       0|  12927|     0|                                   |
+|doi_meta            |       0|    232|     0|                                   |
 
 ## Variable type: logical
 

@@ -6,7 +6,7 @@
 `OSC.rds`  
 168 records from the Reproducibility Project: Psychology, with statistics from the original experiments and their replications where available.
 
-**Included in combined BEAR data**  
+**Included in the replication archive**  
 97 replications with enough information to calculate a signed z-value, with the original results alongside them.
 
 :::
@@ -20,8 +20,8 @@ replications of a quasi-random sample of 100 experiments in psychology.
 ### Data collection
 
 The authors make a comprehensive dataset of results available with their paper.
-BEAR includes only the replications because all original studies in that set
-have $p < 0.05$.
+The archive uses the replication estimates as rows and retains the original
+results alongside them.
 
 ### Data availability
 
@@ -40,7 +40,7 @@ sample size as `ss`.
 `doi_replication` identifies the Open Science Collaboration paper reporting
 these replication results; it is shared across studies.
 
-In `BEAR.rds`, the measure is recorded as "correlation", based on the fact that 
+In `BEAR_replications.rds`, the measure is recorded as "correlation", based on the fact that 
 is the column from original dataset that we use.
 
 ### Study characteristics

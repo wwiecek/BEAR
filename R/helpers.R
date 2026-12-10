@@ -1,11 +1,11 @@
 
-load_all_mixtures <- function(exclude = NULL) {
+load_all_mixtures <- function(exclude = NULL, mixture_dir = "mixtures") {
   mfl <- list()
-  nms <- gsub(".rds", "", list.files("mixtures/"))
+  nms <- sub("\\.rds$", "", list.files(mixture_dir, pattern = "\\.rds$"))
   if(!is.null(exclude))
     nms <- nms[!(nms %in% exclude)]
   for(nm in nms) {
-    fnm <- paste0("mixtures/", nm, ".rds")
+    fnm <- file.path(mixture_dir, paste0(nm, ".rds"))
     mfl[[nm]] <- readRDS(fnm)
   }
     

@@ -1,4 +1,4 @@
-# Save the Reproducibility Project: Psychology source table for BEAR.
+# Prepare the Reproducibility Project: Psychology source table.
 # Source package: https://osf.io/ytpuq/overview
 
 source("R/write_summary.R")
@@ -13,4 +13,5 @@ osc_raw$doi_replication <- "10.1126/science.aac4716"
 #             p_repl = T_pval_USE..R.) %>% 
 #   mutate(z_orig = qnorm(1 - p_orig/2),
 #          z_repl = qnorm(1 - p_repl/2))
-save_rds_summary(osc_raw, "data/OSC.rds")
+saveRDS(osc_raw, "replications/data/OSC.rds")
+write_summary(osc_raw, "replications/data_summary/OSC.md")

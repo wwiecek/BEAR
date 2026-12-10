@@ -1,16 +1,17 @@
-## SCORE (social science)
+## SCORE
 
 ::: {.dataset-download-summary}
 
 **Standalone dataset**
 
-- `SCORE_all_claims.rds` — 3,066 claims from 200 social and behavioural science papers, with the reported statistics used to assess each claim.
-- `SCORE_replications.rds` — 274 original claims with matched replication results, in 548 rows.
+`SCORE_all_claims.rds`  
+3,066 claims from 200 social and behavioural science papers, with the
+reported statistics used to assess each claim.
 
 **Included in combined BEAR data**
 
-- **All claims.** 1,942 claims from 159 papers with enough reported information to calculate a z-value.
-- **Replications.** 267 replications from 163 papers with enough information to calculate a z-value. Each row pairs the replication with the original result.
+1,942 claims from 159 papers with enough reported information to calculate
+a z-value.
 
 :::
 
@@ -19,49 +20,40 @@
 
 **Research question:**
 investigating the replicability of published claims in the social and
-behavioural sciences.
+behavioural sciences. The original paper conducted replications of 
+some of the published claims and extracted over 3,000 claims from the
+literature. (Paired replication data is included elsewhere in BEAR.)
 
 ### Data availability
 
-The SCORE replication package is available at <https://osf.io/g5sny/>. The package includes replication data as well as reviews of claims made in the included papers.
+The SCORE replication package is available at <https://osf.io/g5sny/>. 
+The package includes replication data as well as reviews of claims made in the included papers.
 
 ### Data description and source
 
-BEAR includes two SCORE outputs. The source dataset of replications has 548 rows:
-274 original claims and 274 matched replications. After BEAR processing and
-filtering, 267 matched replication rows are included. The source dataset for
-"all claims" has 3,066 rows for claims from the set of replicated papers (but no
-replications of these claims), where we select one statistic per claim; after
-BEAR processing and filtering, 1,942 claim rows are included.
+The SCORE project supplies several datasets. The BEAR release uses the
+all-claims dataset, with 3,066 claims from the papers selected for the project.
+We select one statistic per claim and retain 1,942 rows after filtering.
+The matched original and replication results are available in the replication
+archive.
 
 ### Data processing
 
-For the matched replication output, we used the package's converted correlation
-scale where available for original and replication statistics.
-For the set of all claims, effects are heterogeneous across the source
-papers.
-
-When several inputs are available for constructing a z-value in the set of all
-claims, we prefer reported z, then reported t, then coefficient divided by
-standard error, then signed square-root F for numerator df 1, then a 95%
-confidence interval with a point estimate, then a two-sided p-value conversion.
-When the selected statistic only supplies a p-value and no sign can be inferred,
-the z-value is unsigned. In the text for all claims, it is typical to have multiple
+It is typical to have multiple
 statistics backing up a single claim, e.g. "F(1,38) = 3.73, p = .033, partial
 eta-squared = .16; F(1,39) = 7.28, p = .010, partial eta-squared = .16; F<1".
-We created a rule to pick one statistic per claim using agreement with the SCORE
-classification as significant or non-significant, the statistic's provenance,
-exactness, the available effect and standard error, and text order.
+We created a rule to pick one statistic per claim.
+We prefer reported z, then reported t, then coefficient divided by
+standard error, then signed square-root F for numerator df 1, then a 95%
+confidence interval with a point estimate, then a two-sided p-value conversion.
+When a row of data only supplies a p-value and no sign can be inferred,
+the z-value is unsigned. 
 
 ### Study characteristics
 
-- **Study ID:** we use the DOI/source-paper identifier in both outputs.
-- `doi_study` identifies the original paper on both matched rows;
-  `doi_replication` identifies the shared SCORE replication publication on
-  replication rows. The all-claims output also uses `doi_study`.
+- **Study ID:** is paper DOI.
 - **Topic:** field of study (e.g. "political science") as classified by the authors.
-- The underlying study design is not systematically described.
-- Measures: SCORE "claims" dataset measures include regression coefficients, 
-  standardised mean differences, correlations, and variance-explained statistics; 
-  but the effect measure is unclassified for over 80% of data. SCORE replications 
-  use correlations where available.
+- Measures include regression coefficients, standardised mean differences,
+  correlations and variance-explained statistics. However, the effect measure is
+  unclassified for over 80% of the data.
+- The study designs are also not systematically described.

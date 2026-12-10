@@ -6,7 +6,7 @@ library(tidyverse)
 source("R/write_summary.R")
 
 zip_path <- "data_raw/ManyLabs/reproducibility_package/OSFdata.zip"
-out_path <- "data/ManyLabs2.rds"
+out_path <- "replications/data/ManyLabs2.rds"
 
 primary_results_path <- "OSFdata/!!RawData/ML2_results_primary_all.rds"
 secondary_results_path <- "OSFdata/!!RawData/ML2_results_secondary_all.rds"
@@ -146,12 +146,9 @@ manylabs2 <- map2(
     orig.ss = as.numeric(orig.ss)
   )
 
-save_rds_summary(manylabs2, out_path)
-
 # Checks -----
 
-old_manylabs <- readRDS("data/psymetadata.rds") %>%
-  filter(subset == "manylabs2018") %>%
+old_manylabs <- readRDS("replications/data/psymetadata_manylabs2018.rds") %>%
   select(metaid, z, b, se, ss) %>%
   arrange(metaid) %>%
   group_by(metaid) %>%
@@ -213,3 +210,6 @@ print(manylabs2 %>% summarise(rows = n(), analyses = n_distinct(metaid)))
 print(manylabs2 %>% distinct(metaid, subset) %>% count(subset))
 print(old_comparison)
 print(coverage)
+
+saveRDS(manylabs2, out_path)
+write_summary(manylabs2, "replications/data_summary/ManyLabs2.md")

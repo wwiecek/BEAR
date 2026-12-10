@@ -17,6 +17,9 @@ artefacts used by BEAR.
   replication, and sign summaries from fitted models, then refreshes the
   mixture plots for each dataset used by this website.
 
+The [replication archive](replications.qmd) has its own data build and
+mixture workflow.
+
 ## Data layers
 
 The repository contains code, documentation, and selected outputs. Large

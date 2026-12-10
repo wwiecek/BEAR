@@ -3,9 +3,10 @@
 library(tidyverse)
 
 source("R/settings.R")
-source("R/paper_selection.R")
+source("paper/paper_selection.R")
 
-psr_results <- read_csv("paper/power_sign_rep.csv", show_col_types = FALSE)
+psr_results <- read_paper_psr()
+write_csv(psr_results, "paper/power_sign_rep.csv")
 psr_table <- psr_results %>% transmute(dataset, PoS = assurance)
 paper_groups <- lapply(paper_dataset_groups, order_paper_datasets,
                        psr_table = psr_table)

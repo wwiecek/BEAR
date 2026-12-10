@@ -24,7 +24,7 @@ _psymetadata_ is an R package that curates multiple open datasets from published
 
 ### Data availability
 
-22 datasets are distributed with the `psymetadata` R package (CRAN). The Many Labs 2 data are available separately in the replication archive. After excluding Many Labs 2 and separately representing the intelligence meta-meta-analysis, the remaining psychology datasets range from 65 rows to over 1,000. The package is GPL-3; individual datasets originate from the cited source papers.
+22 datasets are distributed with the `psymetadata` R package (CRAN). The Many Labs 2 data (which are one of the 22 sets) are available separately in the replication archive. After excluding Many Labs 2 and separately representing the intelligence meta-meta-analysis, the remaining psychology datasets range from 65 rows to over 1,000. The package is GPL-3; individual datasets originate from the cited source papers.
 
 ### Data processing
 

@@ -20,11 +20,14 @@ a z-value.
 
 **Research question:**
 investigating the replicability of published claims in the social and
-behavioural sciences.
+behavioural sciences. The original paper conducted replications of 
+some of the published claims and extracted over 3,000 claims from the
+literature. (Paired replication data is included elsewhere in BEAR.)
 
 ### Data availability
 
-The SCORE replication package is available at <https://osf.io/g5sny/>. The package includes replication data as well as reviews of claims made in the included papers.
+The SCORE replication package is available at <https://osf.io/g5sny/>. 
+The package includes replication data as well as reviews of claims made in the included papers.
 
 ### Data description and source
 
@@ -36,26 +39,21 @@ archive.
 
 ### Data processing
 
-Reported effects are heterogeneous across the source papers.
-
-When several inputs are available for constructing a z-value in the set of all
-claims, we prefer reported z, then reported t, then coefficient divided by
-standard error, then signed square-root F for numerator df 1, then a 95%
-confidence interval with a point estimate, then a two-sided p-value conversion.
-When the selected statistic only supplies a p-value and no sign can be inferred,
-the z-value is unsigned. In the text for all claims, it is typical to have multiple
+It is typical to have multiple
 statistics backing up a single claim, e.g. "F(1,38) = 3.73, p = .033, partial
 eta-squared = .16; F(1,39) = 7.28, p = .010, partial eta-squared = .16; F<1".
-We created a rule to pick one statistic per claim using agreement with the SCORE
-classification as significant or non-significant, the statistic's provenance,
-exactness, the available effect and standard error, and text order.
+We created a rule to pick one statistic per claim.
+We prefer reported z, then reported t, then coefficient divided by
+standard error, then signed square-root F for numerator df 1, then a 95%
+confidence interval with a point estimate, then a two-sided p-value conversion.
+When a row of data only supplies a p-value and no sign can be inferred,
+the z-value is unsigned. 
 
 ### Study characteristics
 
-- **Study ID:** we use the DOI or source-paper identifier.
-  `doi_study` identifies the source publication.
+- **Study ID:** is paper DOI.
 - **Topic:** field of study (e.g. "political science") as classified by the authors.
-- The underlying study design is not systematically described.
 - Measures include regression coefficients, standardised mean differences,
-  correlations and variance-explained statistics. The effect measure is
+  correlations and variance-explained statistics. However, the effect measure is
   unclassified for over 80% of the data.
+- The study designs are also not systematically described.

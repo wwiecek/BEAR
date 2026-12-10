@@ -1,5 +1,16 @@
 ## Lang 2025 (economics)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Lang.rds`  
+3,885 estimates from 730 empirical economics papers, with study designs and details of where each estimate was reported. We kept the authors’ estimates and cleaned up paper identifiers.
+
+**Included in combined BEAR data**  
+All 3,885 estimates, with more general labels for study designs than the original file and less detail on where estimates came from.
+
+:::
+
 **Reference:**
 @lang2025credible.
 

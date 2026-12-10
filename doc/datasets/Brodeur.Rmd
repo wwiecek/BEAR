@@ -1,5 +1,16 @@
 ## Brodeur et al. 2024 (economics)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Brodeur.rds`  
+16,390 test statistics from 329 papers in leading economics journals, with details on preregistration, pre-analysis plans and trial design. We added article DOIs to the authors’ data.
+
+**Included in combined BEAR data**  
+15,917 test statistics from 328 papers, restricted to results the authors labelled as coming from randomised trials.
+
+:::
+
 **Reference:**
 @brodeur2024preregistration.
 

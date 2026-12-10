@@ -1,5 +1,16 @@
 ## Sladekova et al. 2023 (psychology)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Sladekova.rds`  
+11,634 estimates from 406 psychology meta-analyses, coming from a very wide collection of files. Note that due to inconsistent coding, we cannot consistently derive some basic properties, e.g. which estimates come from the same paper.
+
+**Included in combined BEAR data**  
+A subset of 2,758 estimates confirmed to be on the Fisher-transformed correlation scale.
+
+:::
+
 **Reference:**
 @sladekova2023estimating.
 

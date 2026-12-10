@@ -1,5 +1,16 @@
 ## Barnett and Wren 2019 (PubMed/Medline)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`BarnettWren.rds`  
+1,320,226 confidence intervals for ratio estimates from the abstracts and full texts of 419,234 biomedical articles indexed in MEDLINE.
+
+**Included in combined BEAR data**  
+One estimate per article from a random sample of 50,000 articles with usable confidence intervals. Effects are on the log scale.
+
+:::
+
 **Reference:**
 @barnett2019examination.
 

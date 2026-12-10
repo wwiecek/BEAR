@@ -1,5 +1,16 @@
 ## Head et al 2015 (PubMed/Medline)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Head.rds`  
+2,010,875 p-values from the abstracts and results sections of 219,867 open-access biomedical articles in PubMed. We exclude supplements and articles without a results section.
+
+**Included in combined BEAR data**  
+One p-value per article from a random sample of 50,000 articles.
+
+:::
+
 **Reference:**
 @head2015extent.
 

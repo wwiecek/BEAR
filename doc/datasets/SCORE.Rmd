@@ -1,5 +1,19 @@
 ## SCORE (social science)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**
+
+- `SCORE_all_claims.rds` — 3,066 claims from 200 social and behavioural science papers, with the reported statistics used to assess each claim.
+- `SCORE_replications.rds` — 274 original claims with matched replication results, in 548 rows.
+
+**Included in combined BEAR data**
+
+- **All claims.** 1,942 claims from 159 papers with enough reported information to calculate a z-value.
+- **Replications.** 267 replications from 163 papers with enough information to calculate a z-value. Each row pairs the replication with the original result.
+
+:::
+
 **Reference:**
 @tyner2026investigating.
 

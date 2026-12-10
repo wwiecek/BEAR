@@ -1,5 +1,16 @@
 ## Askarov et al 2023 (economics)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Askarov.rds`  
+22,172 estimates from 2,021 studies in 360 economics meta-analyses.
+
+**Included in combined BEAR data**  
+21,408 estimates from 1,913 studies in 352 meta-analyses, after applying the authors’ restriction on which journals to include.
+
+:::
+
 **Reference:**
 @askarov2023significance.
 

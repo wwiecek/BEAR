@@ -109,18 +109,71 @@ dataset_tag_legend <- function() {
 download_metadata <- read.csv(downloads_file, stringsAsFactors = FALSE)
 model_summary <- read.csv(model_summary_file, stringsAsFactors = FALSE)
 
-data_callout <- function(source_file) {
+# Read the Markdown used in both the PDF and the website.
+dataset_download_summary <- function(lines, source_file) {
+  start <- which(lines == "::: {.dataset-download-summary}")
+  end <- which(lines == ":::" & seq_along(lines) > start[1])[1]
+  if (length(start) != 1 || is.na(end))
+    stop("Expected one dataset download summary in ", source_file)
+  summary <- lines[seq.int(start + 1L, end - 1L)]
+  standalone <- which(trimws(summary) == "**Standalone dataset**")
+  combined <- which(trimws(summary) == "**Included in combined BEAR data**")
+  if (length(standalone) != 1 || length(combined) != 1 ||
+      standalone >= combined - 1L || combined >= length(summary))
+    stop("Expected both download headings with text in ", source_file)
+  list(standalone = summary[seq.int(standalone + 1L, combined - 1L)],
+       combined = summary[seq.int(combined + 1L, length(summary))],
+       description = lines[-seq.int(start, end)])
+}
+
+dataset_download_cards <- function(summary, source_file) {
   rows <- download_metadata[download_metadata$source_file == source_file, ]
   if (nrow(rows) == 0) stop("Missing download metadata for: ", source_file)
-  links <- paste0("[", rows$file_name, "](", download_base_url, "/",
-                  rows$file_name,
-                  ") (", rows$file_size_label, ")")
+  standalone <- summary$standalone
+  links <- paste0("[", rows$file_name, " (", rows$file_size_label,
+                  ")](", download_base_url, "/", rows$file_name, ")")
+  file_refs <- paste0("`", rows$file_name, "`")
+  if (!all(vapply(file_refs, function(ref) any(grepl(ref, standalone,
+                                                     fixed = TRUE)), logical(1))))
+    stop("Missing a standalone filename in ", source_file)
+
+  if (nrow(rows) == 1) {
+    # Move the PDF's filename line into the website's download button.
+    file_line <- trimws(standalone) == file_refs
+    if (sum(file_line) != 1)
+      stop("Expected the standalone filename on its own line in ", source_file)
+    standalone <- standalone[!file_line]
+    standalone <- c(standalone, "", paste0(links, "{.dataset-download-link}"))
+  } else {
+    for (i in seq_len(nrow(rows))) {
+      standalone <- sub(file_refs[i], links[i], standalone, fixed = TRUE)
+    }
+  }
+
   c(
-    "::: {.callout-note}",
-    paste0("To download only this data file: ", paste(links, collapse = "; ")),
-    "",
-    "To download all BEAR datasets, click [here](../getting-started.qmd).",
-    ":::"
+    ':::: {.dataset-downloads role="group" aria-label="Dataset downloads"}',
+    '::: {.dataset-download-card}',
+    '',
+    '## Standalone dataset {#standalone-dataset .unlisted .unnumbered}',
+    '',
+    '[Standalone files retain as much detail as possible for metascience research.]{.dataset-download-note}',
+    '',
+    standalone,
+    '',
+    ':::',
+    '',
+    '::: {.dataset-download-card .dataset-download-combined}',
+    '',
+    '## Included in combined BEAR data {#combined-bear-data .unlisted .unnumbered}',
+    '',
+    '[BEAR.rds is a standardised table for comparing metascience datasets.]{.dataset-download-note}',
+    '',
+    summary$combined,
+    '',
+    '[Get BEAR.rds](../getting-started.qmd){.dataset-download-link}',
+    '',
+    ':::',
+    '::::'
   )
 }
 
@@ -240,16 +293,6 @@ dataset_description_lines <- function(source_file) {
   lines
 }
 
-dataset_at_a_glance_html <- function(row) {
-  paste0(
-    "<div class=\"dataset-at-a-glance\" aria-label=\"Dataset at a glance\">",
-    "<div class=\"dataset-at-a-glance-item\"><span>Domain</span><strong>",
-    html_escape(row$domain), "</strong></div>",
-    "<div class=\"dataset-at-a-glance-item\"><span>Data</span><strong>",
-    html_escape(row$data_label), "</strong></div></div>"
-  )
-}
-
 model_summary_table_html <- function(row, title = "") {
   characteristics <- c(
     "Probability of significance",
@@ -311,6 +354,8 @@ invisible(lapply(seq_len(nrow(dataset_index)), function(i) {
   page_datasets <- site_dataset_plot_keys(file.path(dataset_dir, source_file),
                                           row$key)
 
+  summary <- dataset_download_summary(dataset_description_lines(source_file),
+                                      source_file)
   page_lines <- c(
     "---",
     paste0("title: \"", yaml_escape(site_clean_dataset_title(row$title,
@@ -326,13 +371,11 @@ invisible(lapply(seq_len(nrow(dataset_index)), function(i) {
     "",
     dataset_page_tags_html(page_datasets),
     "",
-    dataset_at_a_glance_html(row),
-    "",
-    data_callout(source_file),
+    dataset_download_cards(summary, source_file),
     "",
     "## Description",
     "",
-    dataset_description_lines(source_file),
+    summary$description,
     "",
     "## Model of z-values",
     "",

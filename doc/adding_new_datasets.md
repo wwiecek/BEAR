@@ -228,11 +228,28 @@ audit trail.
 
 ## 7. Document The Dataset
 
-Update `doc/datasets.Rmd`, not generated TeX output. Add the citation to
-`doc/references.bib` and cite it from the dataset section. The dataset section
-should explain the source, row unit, z-value construction, any filtering, and
-any variables needed for interpretation. Write it as paper supplementary
-material rather than repository documentation.
+Write the dataset section in `doc/datasets/<dataset>.Rmd` and include it in
+`doc/datasets.Rmd`. Add its citation to `doc/references.bib`. Explain the
+source, row unit, z-value construction and filtering as you would in a paper
+appendix.
+
+Start the section with a `::: {.dataset-download-summary}` block. Use the
+bold labels **Standalone dataset** and **Included in combined BEAR data**,
+and close the block with `:::`. The PDF prints this text and the site renders
+it as download cards.
+
+- **Standalone dataset** starts with what the file contains, how many
+  results and studies there are, and where they come from. Mention distinctive
+  detail or substantial processing by us. Use the filename in backticks on
+  its own line, or one bullet per file if the page has several downloads.
+  The site supplies links and sizes from `site/dataset_downloads.csv`.
+- **Included in combined BEAR data** gives the retained count and the main
+  inclusion rules or changes. If all results carry over, say so. Mention
+  important changes to the estimates or study detail. Leave technical
+  qualifications to the description and dictionary.
+
+Check counts and sizes against the files readers can download. Keep both
+summaries short and use terms a first-time reader can understand.
 
 For each dataset section, make clear whether row counts refer to the source
 data or to the transformed BEAR dataset. It is fine to cite both, but label

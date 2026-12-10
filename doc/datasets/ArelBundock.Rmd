@@ -1,5 +1,16 @@
 ## Arel-Bundock et al 2022 (political science)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`ArelBundock.rds`  
+16,649 estimates from 351 political science meta-analyses in 46 articles (with very little extra additions from us).
+
+**Included in combined BEAR data**  
+All 16,649 estimates are included in BEAR.rds, although the standalone file has more detailed topics and DOIs for the meta-analysis articles.
+
+:::
+
 **Reference:**
 @arel2022quantitative.
 

@@ -1,5 +1,16 @@
 ## Many Labs 2 (psychology)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`ManyLabs2.rds`  
+1,592 replication estimates for 28 psychology effects tested across 128 sites or samples, with original estimates where available.
+
+**Included in combined BEAR data**  
+All 1,592 replication estimates, with the original estimates where available.
+
+:::
+
 **Reference:**
 @klein2018manylabs.
 

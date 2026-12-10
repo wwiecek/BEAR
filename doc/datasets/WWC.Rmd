@@ -1,5 +1,16 @@
 ## What Works Clearinghouse (education)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`WWC.rds`  
+13,054 findings from 1,559 studies of education programmes and practices reviewed by the What Works Clearinghouse, with many additional study characteristics.
+
+**Included in combined BEAR data**  
+7,080 findings from 1,402 randomised or quasi-experimental studies that met the Clearinghouse’s standards for study design. We also exclude subgroup results.
+
+:::
+
 Large database of education effect sizes created by the Institute of Education Sciences [@wwc2025studyfindings].
 
 **Snapshot date:**

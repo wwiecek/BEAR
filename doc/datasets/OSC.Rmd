@@ -1,5 +1,16 @@
 ## Open Science Collaboration 2015 (psychology)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`OSC.rds`  
+168 records from the Reproducibility Project: Psychology, with statistics from the original experiments and their replications where available.
+
+**Included in combined BEAR data**  
+97 replications with enough information to calculate a signed z-value, with the original results alongside them.
+
+:::
+
 **Reference:**
 @opensciencecollaborationEstimatingReproducibilityPsychological2015a.
 

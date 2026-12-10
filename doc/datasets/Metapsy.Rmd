@@ -1,5 +1,16 @@
 ## Metapsy (psychotherapy)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Metapsy.rds`  
+4,505 results from randomised trials of psychotherapy, drawn from 20 regularly updated meta-analysis datasets.
+
+**Included in combined BEAR data**  
+4,395 results with enough information to calculate a z-value.
+
+:::
+
 Studies included in _Metapsy_ (<https://www.metapsy.org/>), a set of living meta-analytic databases of randomised trials of psychotherapeutic interventions.
 
 **Snapshot date:**

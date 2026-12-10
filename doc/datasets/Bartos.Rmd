@@ -1,5 +1,16 @@
 ## Bartoš et al. 2025 (exercise)
 
+::: {.dataset-download-summary}
+
+**Standalone dataset**  
+`Bartos.rds`  
+2,239 estimates from randomised trials in 215 meta-analyses of exercise and cognition, with details on participants, exercise and outcomes.
+
+**Included in combined BEAR data**  
+All 2,239 estimates, but without some relevant columns detailing exercise programmes and who took part in them.
+
+:::
+
 **Reference:**
 @bartos2025exercise, which builds on another analysis, @singh2025exercise.
 

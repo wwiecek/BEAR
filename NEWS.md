@@ -9,6 +9,7 @@ Additions:
 - Added `topic` for dataset-specific subject classifications and removed the incomplete common `field` column.
 - Added DOI identifiers to many datasets, differentiating between DOIs of papers
   and DOIs of meta-analyses; also `doi_replication` for replication efforts.
+- Arel-Bundock subset labels show the article subject and citation.
 
 Not that some DOI assignments and `topic` classifications may be guesses; 
 please refer to dataset documentation.

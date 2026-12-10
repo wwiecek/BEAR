@@ -259,6 +259,9 @@ automatic repair is applied to the mismatches. A future correction should
 establish the original effect, the matching variance, and the intended test
 before changing these rows.
 
+The [study grouping note](study_grouping.md) records the three A11 citation
+aliases applied by the processor and the evidence needed for further changes.
+
 ## Local evidence and checks
 
 Local source material is kept under `data_raw/Sladekova/` and is not tracked:

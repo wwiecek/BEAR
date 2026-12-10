@@ -181,6 +181,14 @@ under `doi/validation/` and verify that all pre-existing columns,
 their types, order and missingness are unchanged after reprocessing, apart from
 explicitly adjudicated corrections.
 
+Add columns to the combined `BEAR.rds` only when the user explicitly
+requests a schema expansion. This rule applies to dataset additions and
+updates, including metadata enrichment. Map source fields to existing
+BEAR columns where their meanings match and keep additional dataset-specific
+fields in the standalone dataset. Treat `bear_schema_columns` in
+`R/validate_bear_schema.R` as the approved column list. Review changes to
+that list and the combined dictionary against the user's request.
+
 Before saving, use `transmute()` or a narrow `select()` so the output schema
 is explicit. Include standard BEAR fields where they apply, such as dataset,
 estimate ID, paper or study ID, year, z, z operator, effect, standard error,

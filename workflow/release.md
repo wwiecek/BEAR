@@ -14,6 +14,11 @@ in `data/`. Complete any dataset reprocessing and its checks before starting.
    bash tests/run.sh && Rscript --vanilla main.R
    ```
 
+   Compare the rebuilt `BEAR.rds` column names with the previously
+   approved schema. Check diffs to `R/validate_bear_schema.R` and the
+   [combined dictionary](../doc/bear_data_dictionary.md). Release a build
+   with additional columns only if the user explicitly requested them.
+
    Compare the combined row counts by dataset with the previous build,
    review the refreshed website outputs, and record the checksum of
    `BEAR.rds` for the reviewed build.

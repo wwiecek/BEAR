@@ -43,7 +43,8 @@ _Working with correlations_ for its Fisher-transformed entries.
 - **Study ID:** we use a descriptive source label and year where available,
   otherwise the label or a row-specific ID. Note that
   for some sets we are not able to identify observations belonging to the same paper; 
-  `study_label` has source text, e.g. author-year.
+  `study_label` has source text, e.g. author-year. Three abbreviated citations
+  in the Payne and Marcus review share IDs with their full citations.
 - **Year:** the available source study or publication year.
 - **Meta-analysis ID:** we use the source filename to distinguish meta-analyses.
 - **Meta-analysis DOI:** `doi_meta` identifies the original meta-analytic

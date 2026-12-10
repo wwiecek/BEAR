@@ -116,6 +116,22 @@ onedf <- imap(dfs, function(df, metaid) {
     !is.na(descriptive_id) ~ descriptive_id,
     TRUE ~ row_unique_id
   )
+  # Verified aliases from the same citation, cluster, year and sample size.
+  if (metaid == "A11_3.csv") {
+    full <- match(c(10L, 19L, 21L), ret$source_row)
+    short <- match(c(11L, 20L, 22L), ret$source_row)
+    stopifnot(!anyNA(c(full, short)),
+              identical(ret$studyid[full], c("goldwasser auerbach harkins_1987",
+                "rokke tomhave jocic_2000",
+                "sallis lichstein clarkson stalgaitis campbell_1983")),
+              identical(ret$studyid[short], c("goldwasser et al_1987",
+                "rokke et al_2000", "sallis et al_1983")),
+              identical(ret$cluster[full], c(10L, 17L, 18L)),
+              identical(ret$cluster[full], ret$cluster[short]),
+              identical(ret$study_year[full], ret$study_year[short]),
+              identical(ret$ss[full], ret$ss[short]))
+    ret$studyid[short] <- ret$studyid[full]
+  }
   if(is.null(ret$year)) {
     ret$year <- as.numeric(NA)
   } else {

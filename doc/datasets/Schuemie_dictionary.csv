@@ -1,29 +1,27 @@
-group,variable,type,definition,source,provenance
-Identifiers and article,estimate_id,integer,"Row number in the Appendix G worksheet, including the two header rows.",BEAR processing,Constructed
-Identifiers and article,studyid,character,PubMed ID used to group estimates by article.,Appendix G,Original
-Identifiers and article,pmid,character,PubMed identifier supplied in the workbook.,Appendix G,Original
-Identifiers and article,authors,character,Author citation as extracted by Schuemie et al.,Appendix G,Original
-Identifiers and article,title,character,Article title as extracted by Schuemie et al.,Appendix G,Original
-Identifiers and article,journal,character,Journal name or abbreviation as extracted by Schuemie et al.,Appendix G,Original
-Identifiers and article,source_url,character,Article's PubMed URL from the main labelled column.,Appendix G,Original
-Identifiers and article,year,integer,Publication year.,Appendix G,Original
-Estimate and test,method,character,"Observational, based on the source search. The individual study design is unavailable.",BEAR processing,Constructed
-Estimate and test,measure,character,Ratio. The workbook gives no row-level ratio subtype.,BEAR processing,Constructed
-Estimate and test,effect_scale,character,Natural log of the source ratio.,BEAR processing,Constructed
-Estimate and test,ratio,double,Source ratio on its original scale.,Appendix G,Original
-Estimate and test,p,double,Extracted p-value on the scale from 0 to 1. Operators are unavailable and values recorded as zero are retained here.,Appendix G,Original
-Estimate and test,ci_lower,double,"Lower confidence limit as stored in the workbook, on the ratio scale.",Appendix G,Original
-Estimate and test,ci_upper,double,"Upper confidence limit as stored in the workbook, on the ratio scale.",Appendix G,Original
-Estimate and test,b,double,Natural logarithm of the extracted ratio.,BEAR processing,Derived
-Estimate and test,se,double,"Standard error on the log scale, derived from the full interval width. Missing when the interval is unusable.",BEAR processing,Derived
-Estimate and test,z,double,Normal-equivalent test statistic from the interval or positive extracted p-value. The ratio supplies the sign where possible.,BEAR processing,Derived
-Estimate and test,z_source,character,Input used for z. ci denotes a confidence interval and p denotes a positive numeric p-value.,BEAR processing,Constructed
-Estimate and test,z_operator,character,Equals denotes a provisional point statistic. Missing when z is missing. The workbook lacks p-value bounds.,BEAR processing,Constructed
-Authors' calculations,source_se,double,"Authors' derived standard error. Retains zero, negative and infinite entries as supplied.",Appendix G,Original
-Authors' calculations,source_significant,logical,Authors' significance flag under their conventional test.,Appendix G,Original
-Authors' calculations,p_small_bias,double,Authors' calibrated p-value under the small-bias assumption.,Appendix G,Original
-Authors' calculations,significant_small_bias,logical,Authors' significance flag under the small-bias assumption.,Appendix G,Original
-Authors' calculations,p_medium_bias,double,Authors' calibrated p-value under the medium-bias assumption.,Appendix G,Original
-Authors' calculations,significant_medium_bias,logical,Authors' significance flag under the medium-bias assumption.,Appendix G,Original
-Authors' calculations,p_large_bias,double,Authors' calibrated p-value under the large-bias assumption.,Appendix G,Original
-Authors' calculations,significant_large_bias,logical,Authors' significance flag under the large-bias assumption.,Appendix G,Original
+"group","variable","type","definition","applies_to","source","provenance","allowed_values_or_units","missingness","notes"
+"Identifiers and article","studyid","character","PubMed identifier supplied in the workbook.","all rows","Appendix G","Original","PubMed identifier","Present in this snapshot","Several estimates may share the same PubMed ID."
+"Identifiers and article","authors","character","Author citation as extracted by Schuemie et al.","all rows","Appendix G","Original","","Present in this snapshot",""
+"Identifiers and article","title","character","Article title as extracted by Schuemie et al.","all rows","Appendix G","Original","","Present in this snapshot",""
+"Identifiers and article","journal","character","Journal name or abbreviation as extracted by Schuemie et al.","all rows","Appendix G","Original","","Present in this snapshot",""
+"Identifiers and article","source_url","character","Article's PubMed URL from the main labelled column.","all rows","Appendix G","Original","","Present in this snapshot",""
+"Identifiers and article","year","integer","Publication year.","all rows","Appendix G","Original","calendar year","Present in this snapshot",""
+"Estimate and test","method","character","Observational, based on the source search. The individual study design is unavailable.","all rows","BEAR processing","Constructed","observational","Present in this snapshot",""
+"Estimate and test","measure","character","Ratio. The workbook gives no row-level ratio subtype.","all rows","BEAR processing","Constructed","ratio","Present in this snapshot",""
+"Estimate and test","effect_scale","character","Natural log of the source ratio.","all rows","BEAR processing","Constructed","log","Present in this snapshot",""
+"Estimate and test","ratio","double","Source ratio on its original scale.","all rows","Appendix G","Original","ratio scale","Present in this snapshot",""
+"Estimate and test","p","double","Extracted p-value on the scale from 0 to 1. Operators are unavailable and values recorded as zero are retained here.","rows with an extracted p-value","Appendix G","Original","0 to 1","Missing when no p-value was extracted","The workbook does not preserve operators such as <. Values recorded as zero are retained."
+"Estimate and test","ci_lower","double","Lower confidence limit as stored in the workbook, on the ratio scale.","rows with an extracted confidence interval","Appendix G","Original","ratio scale","Missing when no confidence interval was extracted",""
+"Estimate and test","ci_upper","double","Upper confidence limit as stored in the workbook, on the ratio scale.","rows with an extracted confidence interval","Appendix G","Original","ratio scale","Missing when no confidence interval was extracted",""
+"Estimate and test","b","double","Natural logarithm of the extracted ratio.","all rows","BEAR processing","Derived","log-ratio scale","Present in this snapshot",""
+"Estimate and test","se","double","Standard error on the log scale, derived from the full interval width. Missing when the interval is unusable.","rows with a qualifying confidence interval","BEAR processing","Derived","log-ratio scale","Missing for p-derived or unresolved results",""
+"Estimate and test","z","double","Normal-equivalent test statistic from the interval or positive extracted p-value. The ratio supplies the sign where possible.","rows with a provisional test statistic","BEAR processing","Derived","standard normal units","Missing when neither input yields a provisional statistic",""
+"Estimate and test","z_source","character","Input used for z. ci denotes a confidence interval and p denotes a positive numeric p-value.","rows with a provisional test statistic","BEAR processing","Constructed","ci or p","Missing when z is missing",""
+"Estimate and test","z_operator","character","Equals denotes a provisional point statistic. Missing when z is missing. The workbook lacks p-value bounds.","rows with a provisional test statistic","BEAR processing","Constructed","=","Missing when z is missing",""
+"Authors' calculations","source_se","double","Authors' derived standard error. Retains zero, negative and infinite entries as supplied.","all rows","Appendix G","Original","log-ratio scale","Present in this snapshot","The source calculation uses the distance from the log estimate to the lower confidence limit where verifiable."
+"Authors' calculations","source_significant","logical","Authors' significance flag under their conventional test.","all rows","Appendix G","Original","TRUE or FALSE","Present in this snapshot",""
+"Authors' calculations","p_small_bias","double","Authors' calibrated p-value under the small-bias assumption.","all rows","Appendix G","Original","0 to 1","Present in this snapshot",""
+"Authors' calculations","significant_small_bias","logical","Authors' significance flag under the small-bias assumption.","all rows","Appendix G","Original","TRUE or FALSE","Present in this snapshot",""
+"Authors' calculations","p_medium_bias","double","Authors' calibrated p-value under the medium-bias assumption.","all rows","Appendix G","Original","0 to 1","Present in this snapshot",""
+"Authors' calculations","significant_medium_bias","logical","Authors' significance flag under the medium-bias assumption.","all rows","Appendix G","Original","TRUE or FALSE","Present in this snapshot",""
+"Authors' calculations","p_large_bias","double","Authors' calibrated p-value under the large-bias assumption.","all rows","Appendix G","Original","0 to 1","Present in this snapshot",""
+"Authors' calculations","significant_large_bias","logical","Authors' significance flag under the large-bias assumption.","all rows","Appendix G","Original","TRUE or FALSE","Present in this snapshot",""

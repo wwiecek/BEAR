@@ -94,5 +94,7 @@ Rscript --vanilla process/validate_Schuemie.R
 The processor writes the local `data/Schuemie.rds` and its summary.
 The validator writes CSVs under `data_raw/Schuemie2014/audit/` with source
 rows for review, shared ratio intervals, shared numeric p-values and
-coverage counts. The counts above are based on the full standalone files
+coverage counts. Worksheet row numbers appear in the audit CSVs. The
+standalone file uses `studyid` for the PubMed identifier. The counts above
+are based on the full standalone files
 and the saved combined BEAR file in this checkout.

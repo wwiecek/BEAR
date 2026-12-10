@@ -18,7 +18,7 @@ stopifnot(identical(names(appendix), c(
   "p-value assuming large bias", significance_header, "", ""
 )))
 names(appendix) <- c(
-  "authors", "title", "journal", "source_url", "link_label", "pmid", "year",
+  "authors", "title", "journal", "source_url", "link_label", "studyid", "year",
   "ratio", "p", "ci_lower", "ci_upper", "source_significant", "source_se",
   "p_small_bias", "significant_small_bias", "p_medium_bias",
   "significant_medium_bias", "p_large_bias", "significant_large_bias",
@@ -29,7 +29,7 @@ names(appendix) <- c(
 critical_value <- qnorm(0.975)
 schuemie <- appendix %>%
   mutate(
-    estimate_id = row_number() + 2L, studyid = pmid, year = as.integer(year),
+    year = as.integer(year),
     across(c(ratio, p, ci_lower, ci_upper, source_se, p_small_bias,
              p_medium_bias, p_large_bias), as.numeric),
     across(c(source_significant, significant_small_bias, significant_medium_bias,
@@ -53,15 +53,15 @@ schuemie <- appendix %>%
     z_source = case_when(use_ci ~ "ci", use_p ~ "p"),
     z_operator = if_else(is.na(z), NA_character_, "=")
   ) %>%
-  select(estimate_id, studyid, pmid, authors, title, journal, source_url, year,
+  select(studyid, authors, title, journal, source_url, year,
          method, measure, effect_scale, ratio, p, ci_lower, ci_upper, b, se, z,
          z_source, z_operator, source_se, source_significant, p_small_bias,
          significant_small_bias, p_medium_bias, significant_medium_bias,
          p_large_bias, significant_large_bias)
 
 stopifnot(
-  nrow(schuemie) == 12467L, n_distinct(schuemie$pmid) == 4969L,
-  !anyDuplicated(schuemie$estimate_id), all(grepl("^[0-9]+$", schuemie$pmid)),
+  nrow(schuemie) == 12467L, n_distinct(schuemie$studyid) == 4969L,
+  all(grepl("^[0-9]+$", schuemie$studyid)),
   all(schuemie$year %in% 2002:2012), all(is.finite(schuemie$b)),
   sum(schuemie$p == 0, na.rm = TRUE) == 327L,
   sum(schuemie$z_source == "ci", na.rm = TRUE) == 10288L,

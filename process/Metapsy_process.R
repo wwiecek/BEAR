@@ -51,6 +51,11 @@ doi_mapping <- if (file.exists("doi/Metapsy/final/doi_mapping.rds")) {
   readRDS("doi/Metapsy/final/doi_mapping.rds")
 } else tibble(metaid = character(), study = character(),
               reference = character(), doi = character())
+doi_keys <- c("metaid", "study", "reference")
+reviewed_dois <- read_csv("doi/Metapsy/reviewed_dois.csv",
+                          col_types = cols(.default = col_character())) %>%
+  select(all_of(doi_keys), doi)
+doi_mapping <- rows_upsert(doi_mapping, reviewed_dois, by = doi_keys)
 if (file.exists("doi/Metapsy/final/manual_doi_map.csv")) {
   manual_mapping <- read_csv("doi/Metapsy/final/manual_doi_map.csv",
                              show_col_types = FALSE)
@@ -60,10 +65,7 @@ if (file.exists("doi/Metapsy/final/manual_doi_map.csv")) {
     full_join(manual_mapping, by = c("metaid", "study", "reference")) %>%
     mutate(doi = coalesce(doi, lookup_doi)) %>% select(-lookup_doi)
 }
-if (nrow(doi_mapping)) {
-  metapsy <- join_identifiers(metapsy,
-    doi_mapping, c("metaid", "study", "reference"), "doi")
-}
+metapsy <- join_identifiers(metapsy, doi_mapping, doi_keys, "doi")
 # Four source citations recur with conflicting DOI suffixes. Publisher or
 # registry records identify the article from its title, authors and journal.
 metapsy <- metapsy %>% mutate(doi = case_when(

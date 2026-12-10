@@ -58,10 +58,14 @@ are ignored; rerun the ordinary processing scripts to attach them to
 `data/*.rds`. Processing itself does not make network requests. Supplied DOIs
 are retained without a cache.
 
-Bartoš `doi_meta` values identify the cited meta-analyses,
-not primary trials. Metapsy retains source DOIs and accepts bibliographic
-matches supported by title, author, journal and year; joins are scoped by
-source database, study label and exact reference. Jager–Leek uses exact PubMed identifiers in
+Bartoš `doi_meta` values identify the cited meta-analyses. Metapsy
+`doi_study` values identify individual papers. Metapsy uses source DOIs,
+public bibliographies and checked citation matches, linked by source
+database, study label and exact reference. Both processors read tracked
+mappings for the December 2026 review.
+[DOI review](../doi/validation/bartos_metapsy_doi_review.md)
+
+Jager–Leek uses exact PubMed identifiers in
 Europe PMC and retains the source identifiers. SCORE retains original-paper
 DOIs directly: `doi_study` identifies the original publication on both rows in
 the matched output, while `doi_replication` identifies the shared SCORE

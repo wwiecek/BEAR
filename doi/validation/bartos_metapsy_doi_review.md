@@ -3,8 +3,11 @@
 BEAR had missing DOI links in two datasets. For Bartoš, the DOI should
 identify the published meta-analysis. For Metapsy, it should identify the
 paper reporting the individual study. On 10 December 2026, I found DOIs
-for four Bartoš papers and 410 Metapsy reference records. These are proposed
-additions. The current `BEAR.rds` still uses the earlier mappings.
+for four Bartoš papers and 410 Metapsy reference records. The accepted
+matches are recorded in the [Bartoš mapping](../Bartos/reviewed_dois.csv)
+and the [Metapsy mapping](../Metapsy/reviewed_dois.csv). In the regenerated
+individual datasets, 70 Bartoš estimates and 1,119 Metapsy estimates gained
+a DOI.
 
 ## What to check
 

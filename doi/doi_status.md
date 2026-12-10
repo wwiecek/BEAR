@@ -10,13 +10,9 @@
 
 ## Bartoš and Metapsy
 
-- **Bartoš.** Attach the four verified meta-analysis DOIs. The fifth
-  reference is identified by PMID and stays without a DOI.
-- **Metapsy.** Attach the DOIs found for 410 reference records. Of the
-  103 still lacking a DOI, one still needs a citation.
-  Keep the database, study label and exact reference together when applying
-  the decisions.
-- [Review results and evidence](validation/bartos_metapsy_doi_review.md)
+- **Metapsy.** Of the 103 records still lacking a DOI after the review,
+  one needs a citation. Check the other 102 against the available references.
+  [Review results and evidence](validation/bartos_metapsy_doi_review.md)
 
 ## Find references for primary papers
 

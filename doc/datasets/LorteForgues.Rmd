@@ -1,0 +1,78 @@
+## Lortie-Forgues and Inglis (education)
+
+::: {.dataset-download-summary}
+
+**Standalone dataset**
+
+`LorteForgues.rds`
+
+271 estimates from 141 randomised education trials commissioned by the
+Education Endowment Foundation (EEF) and the National Center for Education
+Evaluation and Regional Assistance (NCEE). The file identifies the outcome
+selected for each trial in the authors' main analysis.
+
+**Included in combined BEAR data**
+
+All 271 estimates from 141 trials.
+
+:::
+
+**Reference**\
+@lortieforgues2019education.
+
+**Research question**\
+How large and how precisely estimated are the effects of interventions tested
+in large randomised education trials?
+
+### Data availability
+
+The public workbook contains 271 estimates and is available on Figshare under
+CC BY 4.0 [@lortieforgues2019data]. The article's supplementary tables identify
+the trials and outcomes.
+
+### Data description and source
+
+The authors searched EEF evaluation reports and NCEE reports indexed by the
+Institute of Education Sciences and ERIC through 1 June 2018. They included randomised trials of academic outcomes
+for students in kindergarten through grade 12 or the UK equivalent, excluding
+pilots. The sample contains 82 EEF and 59 NCEE trials. The authors independently
+recoded 43 trials and reported 99% agreement.
+
+The authors extracted standardised mean differences for primary academic
+outcomes. When a report did not identify primary outcomes, they used the
+estimates in its summary. They randomly selected one outcome per trial for
+their main analysis. The standalone file records that selection, the order in
+which the outcomes were reported and the largest-effect selection.
+
+### Data processing
+
+Each row is an estimate for an academic outcome and comparison. Positive
+effects favour the intervention. We divide each standardised mean difference
+by its standard error to obtain a signed Wald statistic $z$ and compute the
+two-sided normal p-value $2\Phi(-|z|)$. The standalone file retains the workbook
+p-values, significance indicators and confidence limits. Three workbook
+p-values are recorded as zero and have finite Wald statistics. For eight trials
+covering 14 outcomes, the authors estimated the standard errors from sample
+sizes without accounting for clustering.
+
+### Study characteristics
+
+- **Study ID.** We linked workbook estimates to trial groups in the
+  supplementary tables. A report can contain several trial groups, and
+  contrasts in some groups share a control arm.
+- **Design.** Randomised controlled trials.
+- **Topic.** Academic subject as coded in the workbook.
+- **Subset.** Funder (EEF or NCEE).
+- **Year.** Publication year of the trial report.
+- **Sample size.** The standalone file records the supplementary table's
+  sample size and carries it into the common sample-size field where an
+  outcome-specific denominator was confirmed in the trial report.
+
+### Overlap with the What Works Clearinghouse
+
+We found 21 source reports with findings in the combined WWC data. These
+reports account for 35 trial groups and 59 estimates in this dataset. Within
+those reports we matched 39 estimates from 28 trial groups to findings for the
+same academic outcomes and comparisons in WWC. This is a lower bound. The two
+sources sometimes use different analysis samples, follow-up periods or
+estimation methods. Both datasets retain their estimates.

@@ -45,6 +45,7 @@ dataset_files <- c(
   "datasets/Schuemie.Rmd",
   "datasets/Szucs.Rmd",
   "datasets/SCORE.Rmd",
+  "datasets/LorteForgues.Rmd",
   "datasets/WWC.Rmd"
 )
 

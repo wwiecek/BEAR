@@ -33,7 +33,7 @@
 |exercise_category               |       0|      7|     0|Other: 1268; Mind and Body: 377; Resistance: 274                                                |
 |intervention_duration           |       1|      4|     0|More than 1 Year: 1061; Up to 6 Months: 598; Up to 1 Year: 556                                  |
 |measure_detailed                |       0|      3|     0|SMD: 1837; SMD (Hedges' g): 269; SMD (Cohen's d): 133                                           |
-|doi_meta                        |      73|     87|     0|                                                                                                |
+|doi_meta                        |       3|     91|     0|                                                                                                |
 |doi_scope                       |       0|      1|     0|                                                                                                |
 
 ## Variable type: logical

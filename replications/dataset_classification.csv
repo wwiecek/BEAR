@@ -1,0 +1,7 @@
+dataset,replication,meta_analysis,database,metascience_paper,pubmed_scrape,targeted,random_sample,primary_outcome,rct,workflow_classification,summary_group
+ManyLabs2,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,replications,Replication efforts
+SCORE original,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,replications,Replication efforts
+Many Labs original,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,replications,Replication efforts
+OSC original,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,replications,Replication efforts
+OSC,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,replications,Replication efforts
+SCORE_replications,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,replications,Replication efforts

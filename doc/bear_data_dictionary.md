@@ -6,11 +6,10 @@ filtering and dataset-specific conventions.
 | Variable | Meaning | Notes |
 | --- | --- | --- |
 | `dataset` | Source BEAR dataset. | Defines the source universe and construction rules. |
-| `metaid` | Higher-level analysis identifier. | Meta-analysis, review, replicated finding or analogous grouping; see each dataset page. |
-| `studyid` | Best available source-unit identifier. | Study, paper, trial, replication site/sample, or a documented approximation. |
+| `metaid` | Higher-level analysis identifier. | Meta-analysis, review or analogous grouping; see each dataset page. |
+| `studyid` | Best available source-unit identifier. | Study, paper, trial, or a documented approximation. |
 | `doi_meta` | DOI of the meta-analysis or systematic review containing the result. | Present only where that publication is identified. |
 | `doi_study` | DOI of the individual paper containing the study result. | Missing where no matching paper DOI is established. |
-| `doi_replication` | DOI of the publication reporting a replication. | May be shared by several replicated studies. |
 | `topic` | Subject or intervention category. | Source-specific classification; not harmonised across datasets. |
 | `subset` | How observations are divided. | Sampling, provenance, reporting or analysis grouping. |
 | `method` | Study design or identification strategy. | Standardised categories listed in Method. |
@@ -23,14 +22,8 @@ filtering and dataset-specific conventions.
 | `se` | Standard error corresponding to `b`. | Reported or derived. |
 | `ss` | Sample size. | Generally the number of subjects or units used to obtain the estimate. ClinicalTrials.gov can use trial enrolment. |
 | `year` | Study, publication or registry year. | Convention depends on the dataset. |
-| `orig.z` | Original-study z-value attached to a replication. | Direction follows the original study. |
-| `orig.z_operator` | Bound on the original-study z magnitude. | Same convention as `z_operator`. |
-| `orig.p` | Original-study p-value. | Where available. |
-| `orig.b` | Original-study effect estimate. | Where available. |
-| `orig.se` | Original-study standard error. | Reported or derived. |
-| `orig.ss` | Original-study sample size. | Where available. |
 | `outcome_group` | Cochrane outcome grouping. | The retained Cochrane sample contains efficacy outcomes. |
-| `source` | Retained source-specific provenance. | `claim_text` for SCORE claims, `replication` for SCORE replications and Many Labs 2, and `PLOS supporting MAT file` for Szucs. |
+| `source` | Retained source-specific provenance. | `claim_text` for SCORE claims and `PLOS supporting MAT file` for Szucs. |
 
 `ss` records the number of subjects or other observational units contributing
 to an estimate, where known. It does not count estimates in a meta-analysis.
@@ -57,16 +50,12 @@ DOI fields distinguish the publication level. In individual dataset files,
 `doi_collection` identifies a publication containing several meta-analyses,
 `doi_meta` identifies a meta-analysis or systematic review, and `doi_study`
 identifies an individual paper. Only fields available for a dataset are
-included. The combined `BEAR.rds` retains `doi_meta`, `doi_study` and
-`doi_replication` where available. Collection DOIs remain in the individual
-datasets. A DOI does not replace `studyid`, `metaid`, a PMID or a trial
-registration ID.
-For replication outputs, `doi_study` identifies the original paper on both
-matched rows. `doi_replication` identifies the replication publication where
-one is known; a shared replication paper can cover several original studies.
+included. The combined `BEAR.rds` retains `doi_meta` and `doi_study` where
+available. Collection DOIs remain in individual datasets. A DOI does not
+replace `studyid`, `metaid`, a PMID or a trial registration ID.
 
-`metaid` usually identifies a meta-analysis, systematic review, replicated
-effect, research question or analogous grouping. Its precise meaning is
+`metaid` usually identifies a meta-analysis, systematic review,
+research question or analogous grouping. Its precise meaning is
 dataset-specific; consult the individual dataset documentation before grouping.
 
 ## Topic and subset
@@ -223,11 +212,3 @@ $$
 
 For example, `z = -1.96`, `z_operator = ">"` means a negative direction with
 an underlying magnitude exceeding 1.96. It **does not** mean $z>-1.96$.
-The same interpretation applies to `orig.z_operator` and `orig.z`.
-
-## Original-study values
-
-The `orig.*` columns attach original-study statistics to replication rows in
-OSC, Many Labs 2 and SCORE replications. Availability varies by dataset and
-statistic; missing entries do not imply zero. Individual dataset documentation
-explains pairing and the source of these values.

@@ -1,6 +1,8 @@
 # Write landing-page metrics for the Quarto site.
 # Run from the BEAR project root after BEAR.rds has been built.
 
+source("workflow/bear_data_files.R")
+
 fmt_int <- function(x) format(x, big.mark = ",", scientific = FALSE)
 
 fmt_mln <- function(x) {
@@ -9,9 +11,14 @@ fmt_mln <- function(x) {
 
 calculate_site_metrics <- function(bear = readRDS("BEAR.rds"),
                                    data_dir = "data") {
-  data_files <- list.files(data_dir, pattern = "\\.rds$", full.names = TRUE)
+  data_files <- bear_data_files(data_dir)
   data_points <- if (length(data_files) > 0) {
-    sum(vapply(data_files, function(path) nrow(readRDS(path)), integer(1)))
+    sum(vapply(data_files, function(path) {
+      data <- readRDS(path)
+      if (basename(path) == "psymetadata.rds")
+        data <- data[!data$subset %in% "manylabs2018", ]
+      nrow(data)
+    }, integer(1)))
   } else {
     nrow(bear)
   }

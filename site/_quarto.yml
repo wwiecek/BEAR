@@ -16,6 +16,8 @@ website:
         text: Get data
       - href: datasets.qmd
         text: Datasets
+      - href: replications.qmd
+        text: Replications
       - href: documentation.qmd
         text: Documentation
       - href: selection.qmd

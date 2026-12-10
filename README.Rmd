@@ -30,7 +30,7 @@ library(readr)
 source("R/settings.R")
 bear <- readRDS("BEAR.rds")
 tab_psr <- suppressMessages(
-  readr::read_csv("paper/power_sign_rep.csv", show_col_types = FALSE))
+  readr::read_csv("results/power_sign_rep.csv", show_col_types = FALSE))
 
 fmt_int <- function(x) format(x, big.mark = ",", scientific = FALSE)
 fmt_num <- function(x, digits = 2) format(round(x, digits), nsmall = digits)
@@ -90,9 +90,12 @@ Cochrane, and 219k studies for Head et al.*
 The table groups datasets by broad source family. A separate workflow
 classification used below distinguishes curated datasets of single studies,
 curated sets of meta-analyses (i.e. with additional `metaid` grouping column),
-large-scale scraped datasets from PubMed/Medline, and replication datasets.
-Additional groupings (e.g. clinical trial phases) are available within some datasets. Replication datasets
-also include additional columns that store values from original studies.
+and large-scale scraped datasets from PubMed/Medline. Additional groupings
+such as trial phase are available within some datasets.
+
+The [replication archive](replications/) contains the matched datasets,
+processing scripts and fitted mixtures for OSC, Many Labs 2 and SCORE.
+
 
 ```{r echo=FALSE, message=FALSE}
 bear_summary %>%
@@ -136,8 +139,8 @@ curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v2/BEAR.rd
 git submodule update --init --recursive --depth 1
 ```
 
-That will download about 100 MB of latest versions of individual datasets. In other 
-words, downloading all of the input data files is opt-in rather than part of this 
+That will download about 100 MB of latest versions of individual datasets. In other
+words, downloading all of the input data files is opt-in rather than part of this
 repo, to keep the repo size minimal.
 
 ** (3) If you want to look at version control for BEAR datasets** in the last line do
@@ -175,6 +178,7 @@ We calculate summaries for each dataset (e.g. probablity of significance, replic
 
 ```{r echo=FALSE, message=FALSE}
 tab_psr %>%
+  filter(dataset %in% names(bear_names)) %>%
   mutate(gr = bear_dataset_classes$workflow_classification[dataset]) %>%
   mutate(gr = ifelse(gr %in% c("curated", "meta"), "curated+meta", gr)) %>%
   arrange(gr, desc(assurance)) %>%

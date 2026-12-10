@@ -4,7 +4,7 @@
 
 **Standalone dataset**  
 `clinicaltrialsgov.rds`  
-165,567 primary outcome results from 30,084 completed studies, with 95 columns on trial design, interventions, sponsors and results by study group. Some comparisons have both an estimate reported by the authors and one we calculate from group data.
+165,567 primary outcome results from 30,084 completed studies, with 99 columns on trial design, interventions, sponsors and results by study group. Some comparisons have both an estimate reported by the authors and one we calculate from group data.
 
 **Included in combined BEAR data**  
 66,639 results from 25,206 randomised interventional studies with fewer than 20 rows each in the standalone file. Where estimates overlap, we use the authors’ estimate. Study details include trial phase, intervention type and sample size.

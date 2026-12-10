@@ -6,13 +6,13 @@
 `ManyLabs2.rds`  
 1,592 replication estimates for 28 psychology effects tested across 128 sites or samples, with original estimates where available.
 
-**Included in combined BEAR data**  
+**Included in the replication archive**  
 All 1,592 replication estimates, with the original estimates where available.
 
 :::
 
 **Reference:**
-@klein2018manylabs.
+[Klein et al. (2018)](https://doi.org/10.1177/2515245918810225).
 
 **Snapshot date:**
 January 2026
@@ -33,7 +33,7 @@ data package.
 We use the 28 preregistered analyses included in the paper. Each row is a
 site-level replication estimate for one analysis, so the dataset has many more
 rows than analyses. We use the Many Labs 2 analysis identifier as `metaid`.
-Thus, a single finding such as `Kay.1` contributes one BEAR row for each
+Thus, a single finding such as `Kay.1` contributes one archive row for each
 sample/site estimate, rather than one row for each alternative statistical
 scale reported for the same sample.
 The additional grouping variable distinguishes analyses designated as primary

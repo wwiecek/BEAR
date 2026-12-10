@@ -13,11 +13,12 @@ ps_items <- data(package = "psymetadata")$results %>%
 fisher_subsets <- c("agadullina2018", "barroso2021", "steffens2020",
                     "nuijten2020")
 raw_subsets <- c("gamble2019", "maccann2020", "stasielowicz2019a",
-                 "stasielowicz2019b", "stasielowicz2020", "manylabs2018")
+                 "stasielowicz2019b", "stasielowicz2020")
 smd_subsets <- c("aksayli2019", "coles2019", "gnambs2020", "lowe2020",
                  "maldonado2020", "manybabies2020", "noble2019", "sala2019",
                  "schroeder2020", "spaniol2020", "stramaccia2021", "wibbelink2017")
-stopifnot(setequal(ps_items, c(fisher_subsets, raw_subsets, smd_subsets)))
+stopifnot(setequal(ps_items, c(fisher_subsets, raw_subsets, smd_subsets,
+                                "manylabs2018")))
 
 load_psy <- function(item) {
   e <- new.env(parent = emptyenv())
@@ -64,12 +65,6 @@ standardise_psy <- function(df, group) {
     get_num("n_treatment") + get_num("n_control")
   )
   
-  # metaid
-  if(group == "manylabs2018")
-    metaid <- df$analysis
-  else
-    metaid <- NA_character_
-  
   # ---- study id: use an existing numeric-ish id if present; else fill later ----
   sid_col <- pick1(c("study_id", "studyid", "id", "sample_id", "samp_id"))
   studyid_raw <- suppressWarnings(readr::parse_integer(as.character(if (!is.na(sid_col)) df[[sid_col]] else NA)))
@@ -86,7 +81,7 @@ standardise_psy <- function(df, group) {
     mutate(
       studyid = if_else(is.na(studyid), row_number(), studyid),
       z       = b / se,
-      metaid  = as.character(metaid),
+      metaid  = NA_character_,
       subset   = as.character(group),
       year    = as.numeric(year),
       ss      = as.numeric(ss)
@@ -98,7 +93,7 @@ standardise_psy <- function(df, group) {
 
 
 df_psymetadata <-
-  ps_items %>%
+  setdiff(ps_items, "manylabs2018") %>%
   set_names() %>%
   map(load_psy) %>%
   imap_dfr(standardise_psy) %>%
@@ -110,7 +105,7 @@ df_psymetadata <-
 
 # Validate source values and scale labels before saving -----
 
-stopifnot(nrow(df_psymetadata) == 12367,
+stopifnot(nrow(df_psymetadata) == 10953,
           all(df_psymetadata$measure %in% bear_measure_levels),
           all(df_psymetadata$effect_scale %in% bear_effect_scale_levels))
 for (item in unique(df_psymetadata$subset)) {
@@ -126,7 +121,7 @@ for (item in unique(df_psymetadata$subset)) {
 
 # Examples cover raw r, Fisher correlations, Cohen's d and Hedges' g.
 for (item in c("gamble2019", "maccann2020", "stasielowicz2019a",
-               "stasielowicz2019b", "stasielowicz2020", "manylabs2018"))
+               "stasielowicz2019b", "stasielowicz2020"))
   stopifnot(all(filter(df_psymetadata, subset == item)$effect_scale == "raw"))
 for (item in c("agadullina2018", "barroso2021", "steffens2020", "nuijten2020"))
   stopifnot(all(filter(df_psymetadata, subset == item)$effect_scale == "fisher_z"))

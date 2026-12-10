@@ -6,15 +6,46 @@ editor_options:
 
 # To-do items for BEAR
 
+
+
+
+# Website, releases, presentation
+
+## Add roadmap and additions on the website
+
+People should be able to see what's coming next This to-do should partly
+be turned into description of issues for the website People should be
+able to submit their own data and flag issues
+
+## Remove replications datasets from the main release
+
+I'd keep them on the website, but not merge into BEAR.rds We should
+include pointers to FORTT and Replications Database
+
+
+
+# Improvements to schema, standardisation, documentation
+
+## Documentation should also include description of the model
+
+Added as a new sub-tab on the website, but based 99% on what we wrote with Erik in
+the past
+
+
+
 ## First step towards building consistent schema and data dictionaries --- separate BEAR from individual datasets
 
 Instead of study characteristics have two fields, included in the individual dataset and
 included in BEAR.rds
 
-## What are the effect size measures in WWC
+First I'd explain differences between BEAR.rds and individual datasets, one by one.
 
-DO we not have labels for it? Can't we figure that from documentation and data?
-Is there additional information that we should add to WWC.rds?
+Start by creating a list of decisions made for BEAR which are not made for 
+individual datasets. The goal is to create consistent rules for what goes in
+individual datasets and what then happens when they filter into BEAR.rds.
+This should be included in BEAR dictionary (public-facing) and in 
+adding new datasets workflow (maintainer facing)
+
 
 
 ## Create a default workflow for creating and editing data dictionaries for individual datasets
@@ -50,16 +81,48 @@ and then identify the most complicated dataset which does not have a data dictio
 yet. Then test it on that dataset.
 
 
-## Add roadmap and additions on the website
 
-People should be able to see what's coming next This to-do should partly
-be turned into description of issues for the website People should be
-able to submit their own data and flag issues
 
-## Remove replications datasets from the main release
+## Data dictionaries for richer public datasets
 
-I'd keep them on the website, but not merge into BEAR.rds We should
-include pointers to FORTT and Replications Database
+Short spec:
+
+1.  Prioritise datasets with many columns or substantial metadata beyond
+    `BEAR.rds`: Brodeur, Askarov, OSC, SCORE, WWC, Cochrane, Lang,
+    and Bartos. The [EUCTR dictionary](../doc/datasets/EUCTR_dictionary.md)
+    is complete.
+2.  For each dataset, inspect the saved public `.rds` and make a
+    best-guess definition for every column: row unit, source, meaning,
+    allowed values or units, missingness, and notes needed for
+    interpretation.
+3.  Check source documentation, package docs, replication files, papers,
+    and online data dictionaries where available. Replace guesses with
+    sourced definitions and record unresolved ambiguity.
+4.  Reconsider the public `data/` schema before finalising the
+    dictionary: decide which extra columns should remain in the full
+    public dataset, which should be renamed or collapsed, and which are
+    internal audit fields that should stay out of `data/`.
+5.  Store each dictionary beside the dataset docs as
+    `doc/datasets/<dataset>_dictionary.csv`, with a reproducible
+    `doc/datasets/build_<dataset>_dictionary.R` script that validates
+    one dictionary row per public column and writes
+    `doc/datasets/<dataset>_dictionary.md` for the website.
+6.  As this workflow matures, keep generalising the rules in
+    `doc/adding_new_datasets.md` so future datasets follow the same
+    pattern.
+
+
+
+
+# Improving/fixing existing datasets
+
+## What are the effect size measures in WWC
+
+DO we not have labels for it? Can't we figure that from documentation and data?
+Is there additional information that we should add to WWC.rds?
+
+
+
 
 ## Bartos studyid
 
@@ -73,8 +136,7 @@ paper. Or are we positive this is genuinely one paper, one effect?
 
 ## Continue DOI enrichment
 
-Follow the [DOI action plan](doi_action_plan.md) for the current
-inventory, priorities, identifier distinctions and remaining work.
+See [remaining DOI work](../doi/doi_status.md).
 
 ## Arel-Bundock subsets
 
@@ -121,7 +183,7 @@ each article?
 Review the remaining uses of `source`: could they be renamed or moved to
 more specific fields? Assess the other common columns at the same time.
 
-## Documentation should also include description of the model
+
 
 ## Lang fixes
 
@@ -144,69 +206,37 @@ exactly the same results we had to date
 Use journal as `topic`? Could use JEL as a topic variable, but maybe
 there is an easier classification here?
 
-## Small dataset-specific checks
 
-### Sladekova: remaining work after scale and DOI fixes
 
-Completed 14 October 2026: BEAR includes only the 2,758 clearly
-Fisher-transformed estimates. The individual file retains all 11,634 rows
-with explicit scale classifications. The old `abs(yi) > 1` brief is resolved:
-those values include legitimate transformed effects, and the blanket
-correlation transformation has been removed. Evidence and source links are
-in [the processing note](../process/Sladekova/README.md); the processor is
-`process/Sladekova/Sladekova.R`.
+## Smaller, dataset-specific checks
 
-Meta-analysis DOIs are complete for the selected BEAR rows: all 2,758 rows
-have `doi_meta`, representing 12 papers. The individual file covers 87/88
-papers; A191 remains deliberately unassigned and is outside the Fisher-only
-subset. Primary-study DOI matching remains deferred; see
-[the DOI action plan](doi_action_plan.md).
 
-Remaining work:
+# Extensions 
 
-- Refresh the Sladekova mixture fit and derived plots/summaries after the
-  Fisher-only restriction.
-- Improve study grouping where source evidence permits: 1,843 individual-file
-  rows have fallback IDs, including 578 rows retained in BEAR. Numeric counters
-  should not be treated as study identifiers without checking their meaning.
-- Further sample-size recovery concerns 940 rows in the individual file;
-  none of the selected BEAR rows has a missing sample size.
-- Review excluded source scales if we later want to include more estimates:
-  3,380 raw correlations with Fisher variances, 230 possible mismatches and
-  253 unclear effects. The 5,013 correctly paired raw correlations also need
-  appropriate z derivation before inclusion; no automatic repair is planned.
-- B281 is outside Fisher-only BEAR; its topic remains missing in the full
-  file because source coders disagree. Resolving this
-  is optional and would require additional evidence, rather than a majority
-  rule.
+## Refitting of meta-analyses in all possible datasets
 
-## Data dictionaries for richer public datasets
+Would be fun to measure heterogeneity
 
-Short spec:
 
-1.  Prioritise datasets with many columns or substantial metadata beyond
-    `BEAR.rds`: Brodeur, Askarov, OSC, SCORE, WWC, Cochrane, Lang,
-    and Bartos. The [EUCTR dictionary](../doc/datasets/EUCTR_dictionary.md)
-    is complete.
-2.  For each dataset, inspect the saved public `.rds` and make a
-    best-guess definition for every column: row unit, source, meaning,
-    allowed values or units, missingness, and notes needed for
-    interpretation.
-3.  Check source documentation, package docs, replication files, papers,
-    and online data dictionaries where available. Replace guesses with
-    sourced definitions and record unresolved ambiguity.
-4.  Reconsider the public `data/` schema before finalising the
-    dictionary: decide which extra columns should remain in the full
-    public dataset, which should be renamed or collapsed, and which are
-    internal audit fields that should stay out of `data/`.
-5.  Store each dictionary beside the dataset docs as
-    `doc/datasets/<dataset>_dictionary.csv`, with a reproducible
-    `doc/datasets/build_<dataset>_dictionary.R` script that validates
-    one dictionary row per public column and writes
-    `doc/datasets/<dataset>_dictionary.md` for the website.
-6.  As this workflow matures, keep generalising the rules in
-    `doc/adding_new_datasets.md` so future datasets follow the same
-    pattern.
+## Create subgroup analyses for aprticularly interesting subgroups of data in BEAR
+
+E.g. for clinical trials we would automatically fit mixtures to all phases and present this in the dataset documentation
+
+## Making BEAR more data rich
+
+What can we do? Can we add some columns? Subset columns? Can I Identify
+overlapping sets in Arel-Bundock and Askarov
+
+
+
+## Flowchart of studies in PubMed
+
+-   What fraction of studies reports a p-value?
+
+If something reports significant p-value, - is it a prospective or
+retrospective study? - is it confirmatory of hypothesis generation? -
+are the results in fact positive? (p-value can be difference between two
+groups)
 
 
 
@@ -249,24 +279,3 @@ acuity in patients with diabetic TRD. Despite favorable outcomes,
 attention to preoperative risk factors and meticulous surgical
 techniques remain crucial for optimizing long-term visual prognosis in
 these patients.
-
-## Flowchart of studies in PubMed
-
--   What fraction of studies reports a p-value?
-
-If something reports significant p-value, - is it a prospective or
-retrospective study? - is it confirmatory of hypothesis generation? -
-are the results in fact positive? (p-value can be difference between two
-groups)
-
-There should be a bit about men's height on dating app. Look, everyone
-is at least 6ft!
-
-## Refitting of meta-analyses in all possible datasets
-
-Would be fun to measure heterogeneity
-
-### Making BEAR more data rich
-
-What can we do? Can we add some columns? Subset columns? Can I Identify
-overlapping sets in Arel-Bundock and Askarov

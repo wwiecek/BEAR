@@ -6,6 +6,8 @@
 !**/*.R
 !**/*.md
 !**/article_metadata.csv
+!Bartos/reviewed_dois.csv
+!Metapsy/reviewed_dois.csv
 !ArelBundock/final/doi_mapping.csv
 !ArelBundock/final/study_doi_mapping.csv
 !ArelBundock/final/references_without_doi_mapping.csv

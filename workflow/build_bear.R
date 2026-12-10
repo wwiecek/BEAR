@@ -594,6 +594,15 @@ dtlist[["Bartos"]] <- readRDS("data/Bartos.rds") %>%
 
 
 
+# Schuemie -----
+
+dtlist[["Schuemie"]] <- readRDS("data/Schuemie.rds") %>%
+  filter(!is.na(z)) %>%
+  transmute(studyid, method, measure, effect_scale, year, b, se, z, z_operator,
+            p = if_else(p > 0, p, NA_real_))
+
+
+
 # Szucs -----
 
 dtlist[["Szucs"]] <- readRDS("data/Szucs.rds") %>%

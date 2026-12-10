@@ -67,6 +67,7 @@ Here is a short summary of what’s included in BEAR:
 | Chavalarias et al\* | biomedicine | 50,000 | \- | 50,000 | 1.0 | 63.1% |
 | Head et al\* | biomedicine | 50,000 | \- | 50,000 | 1.0 | 59.8% |
 | Jager and Leek | biomedicine | 15,653 | \- | 5,322 | 2.9 | 77.7% |
+| Schuemie et al | biomedicine | 11,427 | \- | 4,776 | 2.4 | 83.4% |
 
 *Main file `BEAR.rds` makes available a smaller analysis subset.
 Additional data are available in the `data/` folder: 416k studies for
@@ -87,7 +88,7 @@ processing scripts and fitted mixtures for OSC, Many Labs 2 and SCORE.
 |:---------|---------:|--------:|--------------:|--------:|------------:|
 | curated  |        8 |  38,651 |               | 138,257 |       42.4% |
 | meta     |        9 |  53,701 |         7,090 | 189,251 |       42.2% |
-| scrape   |        4 | 155,322 |               | 165,653 |       69.4% |
+| scrape   |        5 | 160,098 |               | 177,080 |       70.3% |
 
 # Downloading BEAR data
 

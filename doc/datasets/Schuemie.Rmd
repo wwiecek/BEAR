@@ -2,13 +2,16 @@
 
 ::: {.dataset-download-summary}
 
-**Standalone dataset**\
-`Schuemie.rds`\
+**Standalone dataset**
+
+`Schuemie.rds`
+
 12,467 ratio estimates from the abstracts of 4,969 papers on observational
 healthcare studies.
 
-**Included in combined BEAR data**\
-All data for which z-values could be derived.
+**Included in combined BEAR data**
+
+11,427 estimates with z-values derived from confidence intervals or p-values.
 
 :::
 
@@ -21,8 +24,8 @@ statistical significance in observational healthcare studies?
 
 ### Data availability
 
-The estimates come from [Appendix G of the paper](https://onlinelibrary.wiley.com/doi/10.1002/sim.5925) 
-and are downloadable online, although we did not find a separate licence for 
+The estimates come from [Appendix G of the paper](https://onlinelibrary.wiley.com/doi/10.1002/sim.5925)
+and are downloadable online, although we did not find a separate licence for
 use of data.
 
 ### Data description and source
@@ -41,7 +44,7 @@ These are not used in BEAR.
 ### Data processing
 
 We take the logarithm of each ratio. For 10,288 estimates, we obtain a
-standard error from the width of a 95% confidence interval. 
+standard error from the width of a 95% confidence interval.
 We opt to use intervals when their limits are positive
 and whose shorter distance from the log estimate is more than 80% of the
 longer distance (see documentation of the default procedure for deriving
@@ -50,20 +53,20 @@ z-values for more context).
 For a further 1,139 estimates, we convert the extracted p-value to a
 two-sided z-statistic and use the ratio to assign its sign where possible.
 The dataset omits p-value inequalities, so we treat positive
-p-values as equalities. 
+p-values as equalities.
 
 We keep all estimates in the standalone file, including 1,040 without a
 derived z-statistic. Of the 327 p-values recorded as zero, 171 have a usable
 confidence interval. The other 156 lack enough information to recover a
 test statistic under these rules. We retain the authors' derived standard
-errors and calibrated p-values as source fields.
+errors, calibrated p-values and p-values stored as zero in the standalone file.
 
 ### Study characteristics
 
 - **Study ID:** PubMed ID
 - **Design:** observational studies; however, the dataset does
-  not distinguish the three designs 
+  not distinguish the three designs
   (cohort, case–control and self-controlled case series).
 - **Measure:** ratios on a log scale.
-- **Year:** publication year. 
+- **Year:** publication year.
 - Sample sizes are unavailable.

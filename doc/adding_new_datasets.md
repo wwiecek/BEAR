@@ -1,13 +1,22 @@
 # Adding New Datasets To BEAR
 
-This is a maintainer workflow for adding durable BEAR datasets. It is based
-on the SCORE addition, but the same checks apply to smaller source packages
-and large scraped datasets.
+This is a maintainer workflow for adding new BEAR datasets. It has been written
+mainly by LLM based on feedback and instructions from Witold.
+
+Datasets in BEAR take two forms: (1) standalone dataset (eventually commited
+to BEAR_data repository, with one .rds file per data source, typically; these
+datasets contain more rich data for metascientific exploraitons), (2) BEAR.rds
+addition of new rows which follows a more rigid schema and therefore has fewer
+columns (typically) and sometimes also restricts the choice of data to the most
+relevant subset for comparative metascientific exploraitons.
+
+
 
 ## 1. Inventory The Source
 
-Before writing processing code, record the basic shape of the source:
+Before writing processing code, investigate and record:
 
+- underlying publicaiton (if dataset is based on an article)
 - source location and whether it is public, private, or manually obtained
 - licence, terms of use, and any redistribution constraints
 - citation key and full reference needed for `doc/references.bib`
@@ -28,7 +37,9 @@ Before writing processing code, record the basic shape of the source:
   converted scales
 
 If the source mixes row units, decide which row unit each BEAR output will
-represent before coding. The SCORE all-claims output has one row per claim.
+represent before coding. 
+
+
 
 ## 2. Choose The Durable Outputs
 
@@ -64,16 +75,18 @@ files. See [Dataset summaries](../data_summary/README.md) for interpretation
 and examples. Raw acquisition files and intermediate checkpoints retain
 ordinary `saveRDS()` calls.
 
+
+
 ## 3. Keep Helper Scope Narrow
 
 Put reusable shared helpers in `R/` only when they are genuinely reused or
 when they isolate tricky parsing, numerical, or validation details. Avoid
-generalising source-specific logic too early. SCORE's statistical-fragment
-parser is deliberately SCORE-specific because it encodes source-text quirks
-and SCORE significance coding.
+generalising source-specific logic too early. 
 
 Prefer existing package functions to custom helpers when the package function
 is clearer. For low-level numerical code, base R is fine if it is direct.
+
+
 
 ## 4. Process Linearly
 
@@ -91,90 +104,16 @@ or `# Validate -----`. Use comments for non-obvious domain assumptions,
 compatibility repairs, parsing rules, and validation invariants. Do not
 narrate obvious code line by line.
 
-## 5. Enrich Article Identifiers and Lock The Schema
+General preference is for concise code that is readable by human reviewers.
 
-Article DOI and PMID enrichment is optional metadata work. It must not replace
-an existing `studyid`, trial-registration DOI, review DOI, or data-package DOI.
-Preserve source-supplied identifiers, name BEAR-obtained identifiers in the
-dataset prose, and use a distinct column where identifier types would otherwise
-be confused.
 
-Name DOI columns by publication level: `doi_collection` for a publication
-containing several meta-analyses, `doi_meta` for a meta-analysis or systematic
-review, and `doi_study` for an individual paper. Include only levels established
-for that dataset. Retain `doi_meta` and `doi_study` where
-available in `BEAR.rds`; do not substitute a collection or review DOI for a
-study-paper DOI.
-Keep PMID, NCT ID and other identifiers in their own fields.
 
-The reusable functions are in `R/doi_lookup.R`. Load `tidyverse` and `httr2`,
-then source that file. `lookup_identifiers(papers, cache_path, provider)` takes
-one row per `query` and optional title, journal, year, author and DOI-pattern
-metadata. It supports Crossref title/citation-to-DOI searches and Europe PMC
-DOI-to-PMID or PMID-to-DOI searches. Deduplicate to one article per query
-before looking anything up.
+## 5. Map Fields To The BEAR Schema
 
-For Crossref article searches with a source journal, pass every separately
-available field as `source_title`, `source_journal`, `source_year`,
-`source_author` and, where it is known, `source_doi_pattern`. The source journal
-activates journal-aware retrieval and ranking; the query is a search string, not
-a substitute for these fields. A full-reference or title-only search is a
-fallback when those fields cannot be recovered; describe it as such in the
-audit.
-
-For every feasible DOI or PMID enrichment, follow this sequence:
-
-1. Process the source data first, producing the article metadata needed for a
-   lookup.
-2. Run the lookup separately. Keep its durable script under `doi/<dataset>/`,
-   its checkpoint and candidate/review table under `doi/<dataset>/derived/`,
-   and any accepted mapping under `doi/<dataset>/final/`. The latter two
-   directories are ignored. Normal processing and `main.R` must not make
-   network requests. Canonical processors may read these files if present, but
-   must create a missing level-specific DOI or `pmid` column rather than
-   require one.
-3. Produce a one-off Markdown review report from the flagged candidates and
-   hand it over with the relevant source data and processed `.rds` file. It
-   should state the review task and flag meanings, then list source metadata,
-   candidate metadata, proposed identifier and reasons for review. This is a
-   handover artefact, not a durable reporting workflow or script.
-4. Obtain human adjudications. Treat a candidate as unverified until this step.
-5. Keep a durable adjudication script under `doi/<dataset>/` when one is
-   needed, and save its accepted mapping under `doi/<dataset>/final/`. Preserve
-   rejected and unresolved candidates in the local review material. Add a concise
-   dataset-specific Markdown note under `process/` when the decisions or their
-   rationale need to be retained, as for Lang.
-
-The canonical processor may attach a dataset-specific accepted mapping with
-`join_identifiers()`, which rejects duplicate keys and conflicting
-identifiers while preserving the original rows. Do not make canonical outputs
-depend on ignored DOI material when a committed `data/*.rds` already records
-the attached identifiers. A missing optional cache or mapping should leave the
-enrichment column absent or missing, unless a dataset has a separately
-documented reason to require an established mapping.
-
-Do not overwrite a checkpoint to refresh API results. Use a new cache path,
-compare the results, and review any disagreement. Crossref candidates should be
-checked against title, journal, year, author and article type; a resolvable DOI
-alone does not establish a correct match. Review weak or ambiguous candidates
-before attaching them. The helper records these checks and marks inconsistent
-Crossref candidates for review. It retries transient failures, but failed
-requests remain retryable rather than becoming permanent non-matches. Set
-`CROSSREF_MAILTO` to identify requests to Crossref's polite pool.
-
-Use `normalise_journal()` for journal comparisons in dataset-specific audits,
-not `normalise_text()`. The former handles the aliases used by the helper,
-including leading "The" and American Economic Journal abbreviations. A change
-to lookup metadata, ranking or journal normalisation requires a new cache path:
-never reuse a title-ranked cache as evidence for a metadata-aware lookup.
-
-For existing workflows, Lang's lookup includes accepted manual corrections and
-is not merely optional metadata; Head's source DOIs are retained and its lookup
-adds PMIDs. Run `Rscript --vanilla tests/test_doi_lookup.R` for the shared
-offline checks. Before a material enrichment, snapshot the dataset and mapping
-under `doi/validation/` and verify that all pre-existing columns,
-their types, order and missingness are unchanged after reprocessing, apart from
-explicitly adjudicated corrections.
+Keep source DOIs where they identify a relevant publication. You may optionally
+also look up DOI identifiers for papers (or meta-analyses) if this seems
+viable. See the [DOI guide](../doi/README.md) for
+field names and how to find, review and attach matches.
 
 Add columns to the combined `BEAR.rds` only when the user explicitly
 requests a schema expansion. This rule applies to dataset additions and
@@ -210,13 +149,26 @@ genuine study-level identifier exists. Under **Study characteristics**, include
 **Study ID** and, where applicable, **Meta-analysis ID**, **Topic** and **Subset**
 bullets explaining construction and limitations.
 
+You should avoid duplication in standalone dataset: if you create `studyid` 
+based on `id` column (for example), then `id` column does not need to be retained 
+in the standalone dataset, unless it has important, unique data that is relevant 
+to users (e.g. studyid is a plain-text readable label and id was a numbered label
+that allows cross-referencing with the original dataset).
+
+
+
 ## 6. Validate The Output
 
-Add validation checks that fail loudly when core assumptions are broken. Common
-checks include:
+Report how many rows are in the source, how many are saved in the standalone
+file, how many have a usable z-value, and how many enter `BEAR.rds`. Explain
+any differences. When adding a dataset, compare the existing rows with a
+baseline built from the same inputs. See [Schuemie](datasets/Schuemie.Rmd)
+for an example.
 
-- expected row counts for each canonical output
-- unique estimate, claim, study, or pair IDs
+Add checks that stop the build if expected counts or other key assumptions
+fail. Check the following where applicable:
+
+- IDs are unique at the level they identify
 - expected subsets, such as original versus replication rows
 - no missing values in required metadata
 - allowed operator values for z or p-value truncation fields
@@ -228,6 +180,8 @@ checks include:
 Save concise validation output when it will help future maintainers understand
 the run. For SCORE, row counts and agreement checks are part of the durable
 audit trail.
+
+
 
 ## 7. Document The Dataset
 
@@ -312,9 +266,8 @@ dataset dictionary. Follow the ClinicalTrials.gov pattern:
   the rendered page for the group links, legend, dots and summary columns.
 
 Good dictionary candidates are datasets with many provenance, source, subgroup,
-or audit fields. In the current repo, likely candidates include
-ClinicalTrials.gov, Brodeur, Askarov, SCORE all claims, WWC, Cochrane, Lang, EUCTR,
-and Bartos. Small narrow datasets usually do not need a separate dictionary.
+or audit fields. Small narrow datasets (e.g. all important columns already 
+follow BEAR schema) usually do not need a separate dictionary.
 
 Keep `doc/datasets.Rmd` reader-facing. Raw source file names may be named when
 they identify what was obtained from the source. Do not refer to internal
@@ -331,8 +284,11 @@ which local documentation or processing evidence the summary is based on.
 
 Review the root `README.md` when a new dataset changes the public description
 of the project. Update relevant README and changelog files when a folder's
-purpose, workflow, or interpretation changes. For major user-visible updates, add a concise entry to the current development
+purpose, workflow, or interpretation changes. For major user-facing updates, 
+add a concise entry to the current development
 section of `NEWS.md`; omit routine maintenance.
+
+
 
 ## 8. Run And Preserve Evidence
 

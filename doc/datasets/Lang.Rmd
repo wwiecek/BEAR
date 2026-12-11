@@ -4,10 +4,13 @@
 
 **Standalone dataset**  
 `Lang.rds`  
-3,885 estimates from 730 empirical economics papers, with study designs and details of where each estimate was reported. We kept the authors’ estimates and cleaned up paper identifiers.
+3,885 estimates from 730 empirical economics papers, with authors attempting to 
+extract only the main findings from each paper. This is close to original replication
+package, but with minimal clean up and additional paper identifiers.
 
 **Included in combined BEAR data**  
-All 3,885 estimates, with more general labels for study designs than the original file and less detail on where estimates came from.
+All 3,885 estimates, with more general labels for study designs than the original 
+file and less detail on where estimates came from.
 
 :::
 
@@ -15,7 +18,9 @@ All 3,885 estimates, with more general labels for study designs than the origina
 @lang2025credible.
 
 **Research question:**
-How frequently are statistically significant rejections of null hypotheses in recent empirical economics false positives?
+How often are statistically significant rejections of the null hypothesis 
+in recent empirical economics false positives?
+
 
 ### Data collection
 
@@ -23,62 +28,72 @@ Lang samples empirical articles from the top five economics journals in 2021 and
 also articles previously collected in Brodeur, Cook, and Heyes, who sampled articles 
 published in 2015 and 2018 in 25 leading economics journals. 
 (See also the "Brodeur" dataset in BEAR for more details.)
-The sample consists mainly of natural, laboratory, or field experiments, 
-excluding articles focused on theory, structural estimation, or econometric methods. 
+The sample consists mainly of natural, laboratory, or field experiments. 
+It excludes articles focused on theory, structural estimation, or econometric methods. 
 
-Lang re-extracted results from all articles rather than using the hypothesis
-tests extracted by Brodeur, Cook, and Heyes. Research assistants read the
-abstracts and results text and retained estimates emphasised in the abstract or
+The dataset contains only estimates emphasised in the abstract or
 described by the authors as principal results. When multiple specifications
-tested the same hypothesis, they retained the authors' preferred specification
-or the specification whose magnitude was used in subsequent analysis.
+tested the same hypothesis, reviewers retained the authors' preferred specification
+(or the specification that was used in subsequent analysis).
 Robustness checks and heterogeneity analyses were excluded unless the
 heterogeneity analysis was itself central to the article.
 
-The source data contain 3,885 extracted hypothesis tests from 736
-articles. Lang's main sample in the cited article restricts these to rejected null hypotheses with
-$1.96 \leq |t| < 10$, leaving 2,082 hypothesis tests from 663 articles.
-The dataset therefore does not identify one focal hypothesis per article. An
-article can contribute several hypothesis tests. However, 
-only one preferred specification is retained for each hypothesis.
-(Lang paper also reports analyses restricted to one null hypothesis per article. The
-supplementary material contains a separate vector with one t-statistic for each
-of the 736 articles, but this vector does not contain row or article identifiers
-that allow it to be linked directly to the 3,885-test table. We therefore do
-not use this in BEAR data.)
+The source data contain 3,885 extracted hypothesis tests under 736 article
+identifiers. Lang's main analysis uses 2,082 tests with $1.96 \leq |t| < 10$,
+under 663 source identifiers.
+
+#### Multiple hypotheses per article
+
+An article can contribute several hypothesis tests and sometimes these are additionally
+grouped in the original dataset according to multiple hypotheses testing (`source_mht`).
+When the source paper indicated a preferred specification, Lang retained
+that specification for the hypothesis.
+
+The group labels are specific to each article. The source does not explain
+how every group was defined or what a blank means.
+
+
 
 ### Data processing
 
-We use the 3,885 results. We use Lang's supplied, derounded t-statistic,
-derounded coefficient (`coef_dr` in the source data) and standard error (`se_dr`); 
-the latter two are available in about 95% of cases. (Using either coefficients or
+For the standalone dataset, `Lang.rds`, we use the 3,885 results. We use the supplied
+t-statistic (derounded by the author), coefficient (`coef_dr` in the source data) 
+and standard error (`se_dr`); the latter two are available in about 95% of cases. 
+(Using either coefficients or
 t-statistics to calculate z-values leads to practically identical results; we use 
 the latter.) We calculate the corresponding two-sided normal-approximation p-value.
-We retain some additional columns in `Lang.rds`. 
+We retain selected fields from the replication package, including additional
+statistics as recorded by Lang. We corrected article titles on eight rows and
+merged duplicate identifiers for three articles. The standalone data retain
+all 3,885 estimates from 730 distinct articles.
 
-We also pull DOIs for source articles using bibliographic metadata matching.
-These DOIs were obtained by us from Crossref, rather than supplied by Lang;
-the saved assignments are preserved when reprocessing the dataset.
-This is done automatically via Crossref. The matches are very good in almost all
-cases. For several edge cases we used LLM review to adjudicate.
+We also add DOIs for source articles using bibliographic metadata matching.
+These DOIs were obtained by us from Crossref. 
+The matches are very good in almost all cases. 
+For several edge cases we used LLM review to adjudicate.
 
+We corrected article titles on eight rows and merged duplicate identifiers 
+for three articles. Other than that all of relevant data are as in the original
+dataset.
 
 
 ### Study characteristics
 
 - **Study ID:** `studyid` is `Lang_paper_` followed by Lang's `unique_paperid`,
-  but with a few minor corrections from us (see GitHub repository for details). 
-  Article DOIs are also available as `doi_study` in `Lang.rds`.
-- **Subset:** `subset` distinguishes observations drawn from the
-  Brodeur--Cook--Heyes 2015/2018 source universe from Lang's 2021 top-five
-  additions.
+  using a single identifier for each set of duplicate article records.
+  Article DOIs are also available as `doi_study`.
+- **Subset:** `lang_source` in the standalone data (`subset` in BEAR) distinguishes
+  estimates drawn from the
+  Brodeur--Cook--Heyes 2015/2018 list of papers and Lang's 2021 
+  choice of papers from top-5 economics journals.
 - **Method:** The `method` labels supplied with the Lang data mix study designs,
   identification strategies, and estimators. Large majority of estimates are one of 
   "RCT", "DID", "IV", "RD", and "OLS". 
-  `Lang.rds` retains the original method labels. When constructing `BEAR.rds`, we
-  collapse some label, e.g. `RCT (DID)` and `RCT (IV)` become `RCT`;
-  `DID (matching)` becomes `DID`; and `RD (DID)` and `RD (IV)` become `RD`. For
-  estimates labelled `OLS`, `matching`, `SYSTEM-GMM`, or `IV-DID (matching)`, we
+  When constructing `BEAR.rds`, we simplify this (`method_merged` in `Lang.rds`)
+  classification: (1) `RCT (DID)` and `RCT (IV)` become `RCT`;
+  (2) `DID (matching)` becomes `DID`; and `RD (DID)` and (3) `RD (IV)` become `RD`. (4) For
+  `OLS`, `matching`, `SYSTEM-GMM`, or `IV-DID (matching)`, we
   retain the estimates but set `method` to missing.
 - The dataset does not have data on type of measure to allow us to classify estimates 
-  as in some other datasets in BEAR (e.g. risk risk vs standardised mean difference).
+  as we do in many other datasets in BEAR (e.g. risk risk vs standardised mean difference).
+- **Sample sizes** are also not available.

@@ -12,20 +12,6 @@ doi_keys <- c("paper_id", "source_title", "citation", "journal", "year",
 
 # Helpers -----
 
-check_value <- function(label, value, expected) {
-  if (!identical(as.integer(value), as.integer(expected))) {
-    stop(label, " is ", value, ", expected ", expected, call. = FALSE)
-  }
-}
-
-check_required <- function(data, vars) {
-  missing_vars <- setdiff(vars, names(data))
-  if (length(missing_vars) > 0) {
-    stop("Missing required fields: ", paste(missing_vars, collapse = ", "),
-         call. = FALSE)
-  }
-}
-
 decode_lang_text <- function(x) {
   vapply(x, function(s) {
     if (is.na(s)) return(NA_character_)
@@ -42,8 +28,6 @@ clean_character <- function(x) {
 # Prepare data -----
 
 lang_raw <- read_dta(lang_path, encoding = "latin1")
-
-check_required(lang_raw, c("t", "year", "method", "unique_paperid"))
 
 lang <- lang_raw %>%
   mutate(
@@ -70,6 +54,14 @@ lang <- lang_raw %>%
     journal = clean_character(journal),
     year = as.integer(year),
     method = clean_character(method),
+    method_merged = case_when(
+      method %in% c("RCT (DID)", "RCT (IV)") ~ "RCT",
+      method == "DID (matching)" ~ "DID",
+      method %in% c("RD (DID)", "RD (IV)") ~ "RD",
+      method %in% c("OLS", "matching", "SYSTEM-GMM", "IV-DID (matching)") ~
+        NA_character_,
+      TRUE ~ method
+    ),
     z,
     abs_z,
     p,
@@ -130,44 +122,17 @@ manual_dois <- if (file.exists("doi/Lang/final/doi_adjudications.csv")) {
     deframe()
 } else character()
 
-# Validate -----
-
-check_value("Full Lang source rows", nrow(lang), 3885)
-check_value("Full Lang source papers", n_distinct(lang$paper_id), 736)
-check_value("Distinct Lang articles", n_distinct(lang$studyid), 730)
-check_value("Droller rows", sum(lang$studyid == "Lang_paper_472"), 6)
-check_value("Jessoe rows", sum(lang$studyid == "Lang_paper_474"), 14)
-stopifnot(all(lang$paper_id[lang$source_row %in% c(2052L, 2054L)] ==
-                "Lang_paper_474"))
-check_value("Lang main sample rows", sum(lang$lang_main_sample), 2082)
-check_value("Lang main sample papers",
-            n_distinct(lang$paper_id[lang$lang_main_sample]), 663)
-check_value("Lang main sample articles",
-            n_distinct(lang$studyid[lang$lang_main_sample]), 660)
-
-p_cut_counts <- map_int(c(.04, .03, .02, .01),
-                        ~sum(lang$p < .x & lang$lang_main_sample))
-expected_p_cut_counts <- c(1963L, 1815L, 1631L, 1384L)
-if (!identical(p_cut_counts, expected_p_cut_counts)) {
-  stop("Main-sample p-threshold counts are ",
-       paste(p_cut_counts, collapse = " / "), ", expected ",
-       paste(expected_p_cut_counts, collapse = " / "), call. = FALSE)
-}
-
-if (anyDuplicated(lang$estimate_id) > 0) {
-  stop("Canonical estimate_id is not unique", call. = FALSE)
-}
-
-# Save -----
+# Attach DOIs -----
 
 # Preserve current assignments, including independent manual corrections.
 if (file.exists("data/Lang.rds")) {
   previous_lang <- readRDS("data/Lang.rds")
   if ("doi_study" %in% names(previous_lang)) {
-    lang <- join_identifiers(lang,
-      rename(previous_lang, doi = doi_study), "estimate_id", "doi")
-  } else if ("doi" %in% names(previous_lang)) {
-    lang <- join_identifiers(lang, previous_lang, "estimate_id", "doi")
+    previous_lang <- rename(previous_lang, doi = doi_study)
+  }
+  if ("doi" %in% names(previous_lang)) {
+    doi_key <- if ("estimate_id" %in% names(previous_lang)) "estimate_id" else "studyid"
+    lang <- join_identifiers(lang, filter(previous_lang, !is.na(doi)), doi_key, "doi")
   }
 }
 if (file.exists("doi/Lang/derived/lang_doi_lookup.csv")) {
@@ -196,42 +161,16 @@ if (file.exists("doi/Lang/derived/lang_doi_journal_lookup.csv")) {
 }
 if (!"doi" %in% names(lang)) lang$doi <- NA_character_
 lang <- lang %>% mutate(doi = coalesce(unname(manual_dois[studyid]), doi))
-stopifnot(n_distinct(lang$source_title[lang$studyid == "Lang_paper_474"]) == 1L)
 lang <- lang %>% rename(doi_study = doi)
-save_rds_summary(lang, "data/Lang.rds")
 
-# Validation summary -----
-
-cat("Lang validation summary\n")
-cat("Full source:", nrow(lang), "tests from", n_distinct(lang$paper_id),
-    "source IDs;", n_distinct(lang$studyid), "articles\n")
-cat("Main sample:", sum(lang$lang_main_sample), "tests from",
-    n_distinct(lang$paper_id[lang$lang_main_sample]), "source IDs;",
-    n_distinct(lang$studyid[lang$lang_main_sample]), "articles\n")
-
-cat("Year counts\n")
-print(lang %>% count(year, name = "tests") %>% arrange(year))
-
-cat("\nMethod counts\n")
-print(lang %>% count(method, name = "tests", sort = TRUE))
-
-cat("\nSource counts\n")
-print(lang %>%
-        count(lang_source_brodeur, lang_source, name = "tests") %>%
-        mutate(papers = map_int(lang_source_brodeur,
-                                ~n_distinct(lang$paper_id[
-                                  lang$lang_source_brodeur == .x]))))
-
-cat("\nMissing title/author/journal metadata\n")
-print(lang %>%
-        group_by(lang_source_brodeur, lang_source) %>%
-        summarise(
-          tests = n(),
-          papers = n_distinct(paper_id),
-          title_missing = sum(is.na(source_title)),
-          author_missing = sum(is.na(source_author1)),
-          journal_missing = sum(is.na(journal)),
-          .groups = "drop"
-        ))
-cat("\nNote: the 392 non-Brodeur 2021 rows lack title, author, and journal ",
-    "metadata in the supplied source file.\n", sep = "")
+# Use the historical cohort labels for cache joins and reader-facing labels here.
+lang_public <- lang %>%
+  mutate(lang_source = if_else(lang_source_brodeur,
+                               "Brodeur Cook, and Heyes list of studies",
+                               "Lang (2021 top-5 journals)")) %>%
+  select(studyid, doi_study, source_title, citation, journal, year,
+         method, method_merged, lang_source,
+         z, p, b, se, source_mht, source_table, source_report,
+         source_note, source_coef, source_se2, source_se3, source_p_value2,
+         source_t_stat)
+save_rds_summary(lang_public, "data/Lang.rds")

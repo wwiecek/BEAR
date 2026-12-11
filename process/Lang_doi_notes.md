@@ -30,9 +30,10 @@ PDF page 50, gives GDD 0.00000637 (SE 0.0000761) and HDD 0.000348 (SE 0.000548),
 matching the disputed rows. These are incorrect titles, not misplaced estimates.
 Do not move either row to Droller.
 
-Only `studyid`, the affected `source_title` values and DOIs are corrected.
-`paper_id`, `source_unique_paperid`, original citations, row order and all numeric
-inputs remain intact. `source_title_original` preserves the pre-correction title.
+The bibliographic corrections affect `studyid`, eight `source_title` values
+and DOI assignments. Original IDs and titles are kept during processing and
+in the raw data. The standalone file uses the corrected `studyid` and retains
+the original citations, estimate order and values of the published statistics.
 The 736 source IDs represent 730 articles (660 in the 2,082-row main sample).
 The raw Stata file is never edited. Manual DOI overrides are applied last, after
 cached automatic assignments, so subsequent lookup cannot undo them.
@@ -74,3 +75,7 @@ Run `tests/test_doi_lookup.R` for shared matching tests. The September 2026
 Lang correction audit is retained locally under `doi/validation/`.
 The saved `BEAR.rds` is not rebuilt here. A later rebuild will pick up the
 consolidated article IDs; it will still use `Lang_paper_*`, not DOI study IDs.
+
+After reprocessing Lang, run `Rscript --vanilla process/validate_Lang.R`
+from the project root to check the saved data against the Stata source,
+the published sample counts and the article corrections.

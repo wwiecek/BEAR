@@ -185,29 +185,6 @@ more specific fields? Assess the other common columns at the same time.
 
 
 
-## Lang fixes
-
-REview data_raw/Lang/ in detail. Is there a trace to the authors picking
-one hypothesis per study systematically (focal hypothesis) or we cannot
-distinguish them? When they do one-observation-per-paper does it look
-like they grabbed it at random or systematically? YOu may need to read
-the original paper for context. Should BEAR.rds be picking one estimate
-per each MHT group? Read their documentatioin and code and give your
-opinion. Would our results change if we did that?
-
-In Lang.rds all `source_` variables, save for MHT, do not feel useful to
-the consumers of BEAR. Do you agree? If yes, remove.
-
-Some checking and validation code seems pointless here given that we
-only do this data processing once, like you shouldn't check for required
-columns. See if this script can be simplified while still producing
-exactly the same results we had to date
-
-Use journal as `topic`? Could use JEL as a topic variable, but maybe
-there is an easier classification here?
-
-
-
 ## Smaller, dataset-specific checks
 
 

@@ -24,10 +24,6 @@ For the scores below, **10 = I would do this now / it blocks the next phase; 8â€
 |---|---:|---|---|---|---|
 | **19** | **5** | **KEEP** | Identify overlaps between Arel-Bundock and Askarov | **Local `.md`** | Useful mainly for understanding corpus overlap, less for core processing. DOI/citation enrichment will make this much easier. |
 | **20** | **6** | **KEEP** | Investigate Bartos primary-study IDs | **Local `.md`** | Current `studyid=id` remains row-unique because the supplied source doesn't give an obvious primary-RCT identifier. Worth one serious investigation; if unrecoverable, document and close it permanently. |
-| **21** | **8** | **KEEP** | **Resolve Lang hypothesis-selection/MHT question** | **Local `.md`** | Much has been clarified: 3,885 tests/736 articles, multiple principal hypotheses per article, one preferred specification per hypothesis; separate 736-value vector cannot currently be linked. Remaining useful question is whether `MHT` or other fields allow a principled reduced sample and whether results change. |
-| **22** | **8** | **KEEP as action** | **Ask Kevin Lang the remaining selection questions** | **Obsidian + local `.md`** | A short author query could settle #21 much more cheaply than prolonged reverse engineering. Also ask whether there are newer/related economics datasets worth importing. |
-| **23** | **4** | **MERGE** | Remove unnecessary Lang `source_*` variables | **Local `.md`** | Do as part of public-schema review, not as an independent project. Rich provenance is useful in the source `.rds`; just distinguish reader-facing metadata from audit fields. |
-| **25** | **5** | **KEEP** | Give Lang a useful `topic` | **Local `.md`** | Still absent from common BEAR. JEL classifications would be better than journal if readily available; otherwise a coarse economics-topic mapping could suffice. Not urgent. |
 
 ### C. Cochrane and PubMed
 

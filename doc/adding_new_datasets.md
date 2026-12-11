@@ -4,6 +4,21 @@ This is a maintainer workflow for adding durable BEAR datasets. It is based
 on the SCORE addition, but the same checks apply to smaller source packages
 and large scraped datasets.
 
+## Workflow for agents
+
+1. Check the working tree and create a dataset branch in a separate worktree.
+   Preserve other ongoing work.
+2. Read the source paper PDF and its supplement, where available, and check
+   the data documentation. Pin the source version and keep downloaded files
+   under the dataset's ignored `data_raw/` directory.
+3. Build the processor and update the documentation using this guide.
+   Reconcile source, standalone and combined row counts. Check the z-value
+   derivation and report availability and exclusions. Compare the rest of the
+   combined build against a baseline made with the same inputs.
+4. Run the relevant checks and prepare the PR for review. Open it on GitHub
+   when authorised. Summarise the validation results and any steps needed before
+   merge. Keep standalone data local until publication is authorised.
+
 ## 1. Inventory The Source
 
 Before writing processing code, record the basic shape of the source:

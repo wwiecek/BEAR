@@ -29,6 +29,6 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: any::tidyverse, any::httr2, any::testthat, any::skimr,
-            any::haven, any::knitr, any::matrixStats
+            any::haven, any::knitr, any::matrixStats, any::metafor
           install-quarto: false
       - run: bash tests/run.sh

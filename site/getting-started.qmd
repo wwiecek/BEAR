@@ -10,7 +10,9 @@ would be useful in your work, please get in touch. This will be updated soon.
 **(1) I just want to get one large table of data (BEAR.rds)**
 
 The fastest way to use BEAR is to download the combined `BEAR.rds`
-dataset from [GitHub Releases](https://github.com/wwiecek/BEAR/releases).
+dataset from [GitHub Releases](https://github.com/wwiecek/BEAR/releases). The combined download is
+the June 2026 release. The dataset pages also describe additions on the
+development branch, with separate downloads for those datasets.
 
 Alternatively, in command line do
 

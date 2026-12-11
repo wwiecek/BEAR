@@ -37,6 +37,7 @@ bear_names <- c(
   "Yang" = "Yang et al",   
   "psymetadata" = "psymetadata",
   "Nuijten" = "Nuijten et al",
+  "Schuemie" = "Schuemie et al",
   "Szucs" = "Szucs and Ioannidis"
   # "Adda" = "Adda et al",
   # "ctgov" = "clinicaltrials (v2 cut)",
@@ -65,6 +66,7 @@ bear_labels <- c(
   "Yang" = "Yang et al\necology & evolution",
   "psymetadata" = "psymetadata\npsychology",
   "Nuijten" = "Nuijten et al\nintelligence",
+  "Schuemie" = "Schuemie et al\nobservational healthcare",
   "Szucs" = "Szucs & Ioannidis\ncognitive neuroscience"
   # "Adda" = "Adda et al",
   # "ctgov" = "clinicaltrials (v2 cut)",
@@ -93,6 +95,7 @@ bear_domain <- c(
   "Sladekova"     = "psychology",
   "WWC"           = "education",
   "Yang"          = "ecology & evolution",
+  "Schuemie"      = "biomedicine",
   "Szucs"         = "cognitive neuroscience"
 )
 

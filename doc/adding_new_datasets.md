@@ -271,9 +271,14 @@ If the public `.rds` file has many columns, or preserves substantial
 source-specific information beyond the fields selected into `BEAR.rds`, add a
 dataset dictionary. Follow the ClinicalTrials.gov pattern:
 
-- inspect the saved public `.rds` and make a best-guess definition for every
-  column, including row unit, source, meaning, allowed values or units,
-  missingness, and interpretation notes
+- Inspect the saved `.rds` and write a short definition of what each column
+  means. Reuse the common definitions in `doc/bear_data_dictionary.md` where
+  they fit. Avoid repeating the source, provenance dot or section heading
+  in the definition. For example, use “PubMed ID” for an article identifier
+  and “Study design or identification strategy” for `method`.
+- Use the other CSV columns for source, allowed values, missingness and
+  notes. Explain processing decisions and limitations in the dataset page
+  when readers need them.
 - check source documentation, package docs, replication files, papers, online
   appendices, and existing data dictionaries; replace guesses with sourced
   definitions and record unresolved ambiguity
@@ -282,15 +287,29 @@ dataset dictionary. Follow the ClinicalTrials.gov pattern:
   should be renamed or collapsed, and which internal audit fields should stay
   outside `data/`
 - keep the reader-facing prose in `doc/datasets/<dataset>.Rmd`
-- keep the hand-maintained dictionary CSV beside it as
-  `doc/datasets/<dataset>_dictionary.csv`
-- add a reproducible generator beside it, such as
-  `doc/datasets/build_<dataset>_dictionary.R`, that reads the public `.rds`,
-  computes any summary column, validates one dictionary row per public column,
-  and writes `doc/datasets/<dataset>_dictionary.md`
-- let `site/build_dataset_pages.R` include the generated Markdown
-  automatically; do not put dataset-specific dictionary computation in the site
-  builder
+- Keep the definitions in `doc/datasets/<dataset>_dictionary.csv` and use
+  the ClinicalTrials.gov or EUCTR CSV columns. Supply a group, variable name,
+  type, definition, applicability, source, provenance, allowed values or units,
+  missingness and notes as applicable.
+- Set `provenance` to `Original` for fields carried over from the source with
+  minimal changes, `Derived` for calculated quantities, and `Constructed` for
+  fields built by cleaning or recoding the source. The site uses these values
+  to add a coloured dot to each variable and a legend before the first table.
+- Add `doc/datasets/build_<dataset>_dictionary.R` to read the CSV and saved
+  `.rds`, validate that every dataset column has one definition, and write
+  `doc/datasets/<dataset>_dictionary.md` with
+  `write_dataset_dictionary()` from `R/dataset_dictionary.R`.
+  Edit the CSV and regenerate the Markdown when definitions change.
+- Follow ClinicalTrials.gov and EUCTR in the Summary column. Use
+  `compact_categories()` for selected categorical fields, `logical_summary()`
+  for flags, and `compact_numeric()` for selected numeric fields such as years
+  and counts. These give counts and percentages for categories, the true count
+  and percentage for flags, and the median, quartiles and range for numeric
+  fields. Leave cells blank where a summary adds little, such as identifiers,
+  free text, or individual effect, p-value and interval columns. In the
+  introduction, state the unit counted and identify any exceptions.
+- Let `site/build_dataset_pages.R` add the dictionary and its styling. Check
+  the rendered page for the group links, legend, dots and summary columns.
 
 Good dictionary candidates are datasets with many provenance, source, subgroup,
 or audit fields. In the current repo, likely candidates include

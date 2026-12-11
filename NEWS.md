@@ -17,6 +17,7 @@ please refer to dataset documentation.
 
 Dataset-specific updates:
 
+- Added 11,427 results from Schuemie et al. on observational healthcare studies.
 - Moved OSC, Many Labs 2 and SCORE matched replications to `replications/`.
   The combined BEAR file drops the original-study fields and retains SCORE
   all claims.

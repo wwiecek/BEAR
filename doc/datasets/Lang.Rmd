@@ -64,8 +64,7 @@ t-statistics to calculate z-values leads to practically identical results; we us
 the latter.) We calculate the corresponding two-sided normal-approximation p-value.
 We retain selected fields from the replication package, including additional
 statistics as recorded by Lang. We corrected article titles on eight rows and
-merged duplicate identifiers for three articles. The standalone data retain
-all 3,885 estimates from 730 distinct articles.
+merged duplicate identifiers for three articles. 
 
 We also add DOIs for source articles using bibliographic metadata matching.
 These DOIs were obtained by us from Crossref. 
@@ -73,8 +72,7 @@ The matches are very good in almost all cases.
 For several edge cases we used LLM review to adjudicate.
 
 We corrected article titles on eight rows and merged duplicate identifiers 
-for three articles. Other than that all of relevant data are as in the original
-dataset.
+for three articles. 
 
 
 ### Study characteristics
@@ -90,8 +88,8 @@ dataset.
   identification strategies, and estimators. Large majority of estimates are one of 
   "RCT", "DID", "IV", "RD", and "OLS". 
   When constructing `BEAR.rds`, we simplify this (`method_merged` in `Lang.rds`)
-  classification: (1) `RCT (DID)` and `RCT (IV)` become `RCT`;
-  (2) `DID (matching)` becomes `DID`; and `RD (DID)` and (3) `RD (IV)` become `RD`. (4) For
+  classification: (1) `RCT (DID)` and `RCT (IV)` become `RCT`; (2) `DID (matching)` 
+  becomes `DID`; and `RD (DID)` and (3) `RD (IV)` become `RD`. (4) For
   `OLS`, `matching`, `SYSTEM-GMM`, or `IV-DID (matching)`, we
   retain the estimates but set `method` to missing.
 - The dataset does not have data on type of measure to allow us to classify estimates 

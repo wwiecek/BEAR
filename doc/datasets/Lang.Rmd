@@ -56,15 +56,17 @@ how every group was defined or what a blank means.
 
 ### Data processing
 
-For the standalone dataset, `Lang.rds`, we use the 3,885 results. We use the supplied
+For the standalone dataset, `Lang.rds`, we use the 3,885 results. To prepare data
+for BEAR, We use the supplied
 t-statistic (derounded by the author), coefficient (`coef_dr` in the source data) 
-and standard error (`se_dr`); the latter two are available in about 95% of cases. 
+and standard error (`se_dr`); the latter two are available in about 95% of cases.
 (Using either coefficients or
 t-statistics to calculate z-values leads to practically identical results; we use 
-the latter.) We calculate the corresponding two-sided normal-approximation p-value.
-We retain selected fields from the replication package, including additional
-statistics as recorded by Lang. We corrected article titles on eight rows and
-merged duplicate identifiers for three articles. 
+the latter.) 
+Note that degrees of freedom are not specified, therefore conversion from t to z
+is approximate.
+We calculate the corresponding two-sided normal-approximation p-value (in small
+minority of cases Lang dataset is based on p).
 
 We also add DOIs for source articles using bibliographic metadata matching.
 These DOIs were obtained by us from Crossref. 

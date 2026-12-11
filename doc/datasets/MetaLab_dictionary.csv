@@ -1,0 +1,191 @@
+group,variable,type,definition,source,provenance
+BEAR variables,estimate_id,character,Estimate identifier within MetaLab,BEAR processing,Constructed
+BEAR variables,metaid,character,Meta-analysis identifier,MetaLab effect-size export,Original
+BEAR variables,studyid,character,Identifier for the primary report or unpublished source,MetaLab citations and BEAR processing,Constructed
+BEAR variables,doi_meta,character,DOI of the meta-analysis publication,MetaLab citations and BEAR processing,Constructed
+BEAR variables,doi_study,character,DOI of the primary publication,MetaLab citations and BEAR processing,Constructed
+BEAR variables,topic,character,Research domain,BEAR processing,Constructed
+BEAR variables,measure,character,Effect measure,BEAR processing,Constructed
+BEAR variables,effect_scale,character,Effect-size scale,BEAR processing,Constructed
+BEAR variables,b,double,Effect estimate (Hedges' g),MetaLab effect-size export,Original
+BEAR variables,se,double,Standard error of the effect estimate,BEAR processing,Derived
+BEAR variables,z,double,Signed Wald z-statistic,BEAR processing,Derived
+BEAR variables,z_operator,character,Relation of the z-value to the recorded value,BEAR processing,Constructed
+BEAR variables,year,integer,Year of the primary report,MetaLab citations and BEAR processing,Constructed
+BEAR variables,ss,double,Number of participants contributing to the estimate,BEAR processing,Derived
+Meta-analysis provenance,metalab_dataset,character,Full dataset name (join to datasets.name),MetaLab effect-size export,Original
+Meta-analysis provenance,short_name,character,Dataset short name (join key to datasets.short_name),MetaLab effect-size export,Original
+Meta-analysis provenance,domain,character,Dataset domain (early_language or cognitive_development),MetaLab effect-size export,Original
+Meta-analysis provenance,meta_citation,character,Citation for the meta-analysis supplied by MetaLab,MetaLab registry,Original
+Meta-analysis provenance,doi_meta_source,character,DOI supplied in the MetaLab registry,MetaLab registry,Original
+Meta-analysis provenance,sheet_status,character,Availability of the source coding spreadsheet at release,MetaLab registry,Original
+Meta-analysis provenance,data_as_of,character,Date of the source snapshot used for the meta-analysis,MetaLab registry,Original
+"Reports, experiments and participant groups",unique_row,character,Row identifier within dataset (character index),MetaLab effect-size export,Original
+"Reports, experiments and participant groups",study_ID,character,Primary report identifier as coded by MetaLab,MetaLab effect-size export,Original
+"Reports, experiments and participant groups",long_cite,character,Long citation,MetaLab effect-size export,Original
+"Reports, experiments and participant groups",short_cite,character,Short citation,MetaLab effect-size export,Original
+"Reports, experiments and participant groups",peer_reviewed,character,Indicates whether study is from a peer-reviewed publication,MetaLab effect-size export,Original
+"Reports, experiments and participant groups",coder,character,Person(s) who coded entry,MetaLab effect-size export,Original
+"Reports, experiments and participant groups",expt_num,double,Experiment/study number in study (for later identification of corresponding effect size in study),MetaLab effect-size export,Original
+"Reports, experiments and participant groups",expt_condition,character,Identifier of condition within same experiment number (for later identification of corresponding effect size in study),MetaLab effect-size export,Original
+"Reports, experiments and participant groups",same_infant,character,Identifier of group of infants within a study (for determining if effect sizes in multiple rows are statistically independent),MetaLab effect-size export,Original
+"Reports, experiments and participant groups",same_infant_calc,character,Participant group identifier within a meta-analysis,MetaLab effect-size export,Original
+"Reports, experiments and participant groups",metalab_year,character,Year parsed by MetaLab from the study identifier,MetaLab effect-size export,Original
+Participants,participant_design,character,Indicates the groups that are the comparison of interest for effect size,MetaLab effect-size export,Original
+Participants,native_lang,character,Participants' native language(s),MetaLab effect-size export,Original
+Participants,infant_type,character,Development characteristic of experiment participants,MetaLab effect-size export,Original
+Participants,group_name_1,character,Name of participant group,MetaLab effect-size export,Original
+Participants,group_name_2,character,Name of participant group,MetaLab effect-size export,Original
+Participants,n_1,double,Number of participants in group,MetaLab effect-size export,Original
+Participants,n_2,double,Number of participants in group,MetaLab effect-size export,Original
+Participants,mean_age_1,double,Mean age of participants in group in days (1 month = 30.44 days; 1 year = 365.25 days),MetaLab effect-size export,Original
+Participants,mean_age_2,double,Mean age of participants in group in days (1 month = 30.44 days; 1 year = 365.25 days),MetaLab effect-size export,Original
+Participants,age_range_1,double,Difference between max age and min age of participants in days (1 month = 30.44 days; 1 year = 365.25 days),MetaLab effect-size export,Original
+Participants,age_range_2,double,Difference between max age and min age of participants in days (1 month = 30.44 days; 1 year = 365.25 days),MetaLab effect-size export,Original
+Participants,n_excluded_1,double,Number participants excluded for any reason,MetaLab effect-size export,Original
+Participants,n_excluded_2,double,Number participants excluded for any reason,MetaLab effect-size export,Original
+Participants,mean_age,double,Mean of mean_age_1 and mean_age_2 weighted by n_1 and n_2,MetaLab effect-size export,Original
+Participants,n,double,Mean of the group sizes when both are present,MetaLab effect-size export,Original
+Participants,mean_age_months,double,Mean_age converted from days to months (/30.44),MetaLab effect-size export,Original
+Effect-size calculations,corr_imputed,double,Coded or imputed within-participant correlation,MetaLab effect-size export,Original
+Effect-size calculations,d_calc,double,Calculated Cohen's d,MetaLab effect-size export,Original
+Effect-size calculations,d_var_calc,double,Calculated Cohen's d variance,MetaLab effect-size export,Original
+Effect-size calculations,g_calc,double,Calculated Hedges' g,MetaLab effect-size export,Original
+Effect-size calculations,g_var_calc,double,Variance of calculated Hedges' g,MetaLab effect-size export,Original
+Effect-size calculations,r_calc,double,Calculated Pearson's r,MetaLab effect-size export,Original
+Effect-size calculations,r_var_calc,double,Variance of calculated Pearson's r,MetaLab effect-size export,Original
+Effect-size calculations,z_calc,double,Calculated Fisher's z,MetaLab effect-size export,Original
+Effect-size calculations,z_var_calc,double,Variance of calculated Fisher's z (1/(n_1-3)),MetaLab effect-size export,Original
+Effect-size calculations,log_odds_calc,double,Calculated log odds ratio (d * pi/sqrt(3)),MetaLab effect-size export,Original
+Effect-size calculations,log_odds_var_calc,double,Variance of calculated log odds ratio,MetaLab effect-size export,Original
+Effect-size calculations,es_method,character,Which branch of the effect-size decision tree produced this row's estimates,MetaLab effect-size export,Original
+Effect-size calculations,all_mod,character,Constant empty string; legacy no-moderator grouping column,MetaLab effect-size export,Original
+Effect-size calculations,used_imputed_corr,logical,Whether the estimate uses an imputed paired correlation,BEAR processing,Derived
+Coded measurements and moderators,response_mode,character,Way of measuring reponse in experiment,MetaLab effect-size export,Original
+Coded measurements and moderators,exposure_phase,character,Type of pre-test exposure phase,MetaLab effect-size export,Original
+Coded measurements and moderators,metalab_method,character,Experimental paradigm,MetaLab effect-size export,Original
+Coded measurements and moderators,dependent_measure,character,Type of dependent measure used in experiment,MetaLab effect-size export,Original
+Coded measurements and moderators,x_1,double,Mean of dependent variable for group,MetaLab effect-size export,Original
+Coded measurements and moderators,x_2,double,Mean of dependent variable for group,MetaLab effect-size export,Original
+Coded measurements and moderators,SD_1,double,Standard deviation of dependent variable for group,MetaLab effect-size export,Original
+Coded measurements and moderators,SD_2,double,Standard deviation of dependent variable for group,MetaLab effect-size export,Original
+Coded measurements and moderators,t,double,T-statistic for the comparison of interest as specified in participant_design,MetaLab effect-size export,Original
+Coded measurements and moderators,F,double,F-statistic for the comparison of interest as specified in participant_design (main effect comparing two measures),MetaLab effect-size export,Original
+Coded measurements and moderators,r,double,Pearson's correlation coeffecient used to calculate effect size.,MetaLab effect-size export,Original
+Coded measurements and moderators,d,double,Cohen's d effect size measure,MetaLab effect-size export,Original
+Coded measurements and moderators,d_var,double,Cohen's d effect size variance,MetaLab effect-size export,Original
+Coded measurements and moderators,corr,double,Correlation between measures for participant_design within_two,MetaLab effect-size export,Original
+Coded measurements and moderators,test_lang,character,Testing language compared to infants' native language,MetaLab effect-size export,Original
+Coded measurements and moderators,stimuli_link,character,Link to stimulus material (ideally with documentation),MetaLab effect-size export,Original
+Coded measurements and moderators,data_link,character,Link to dataset (ideally with documentation),MetaLab effect-size export,Original
+Coded measurements and moderators,gender_1,double,Proportion of female participants,MetaLab effect-size export,Original
+Coded measurements and moderators,gender_2,double,Proportion of female participants,MetaLab effect-size export,Original
+Coded measurements and moderators,num_trials,double,Number of trials,MetaLab effect-size export,Original
+Coded measurements and moderators,special_cases_measures,character,Column to list variables for special cases of ES calculation,MetaLab effect-size export,Original
+Coded measurements and moderators,x_dif,double,Mean paired difference,MetaLab effect-size export,Original
+Coded measurements and moderators,SD_dif,logical,Standard deviation of paired differences,MetaLab effect-size export,Original
+Coded measurements and moderators,contrast_sampa,character,Phonetic contrast in sampa notation,MetaLab effect-size export,Original
+Coded measurements and moderators,audio_condition,character,Audio condition,MetaLab effect-size export,Original
+Coded measurements and moderators,speaker,character,Audio source,MetaLab effect-size export,Original
+Coded measurements and moderators,speech_type,character,Is the speech filtered?,MetaLab effect-size export,Original
+Coded measurements and moderators,object_stimulus,character,Actual objects or on paper?,MetaLab effect-size export,Original
+Coded measurements and moderators,cue_type,character,Pointing? visual gaze?,MetaLab effect-size export,Original
+Coded measurements and moderators,N_AFC,double,How many alternatives?,MetaLab effect-size export,Original
+Coded measurements and moderators,mean_comprehension_vocab,double,Mean receptive vocabulary,MetaLab effect-size export,Original
+Coded measurements and moderators,mean_production_vocab,double,Mean expressive vocabulary,MetaLab effect-size export,Original
+Coded measurements and moderators,pointing_modality,character,Production or comprehension,MetaLab effect-size export,Original
+Coded measurements and moderators,motive,character,"Declarative, imperative or general",MetaLab effect-size export,Original
+Coded measurements and moderators,correlation_type,character,Longitudinal or concurrent,MetaLab effect-size export,Original
+Coded measurements and moderators,condition_type,character,Critical or control,MetaLab effect-size export,Original
+Coded measurements and moderators,stimulus_naturalness,character,"Is the speech stimulus a natural recording, a processed natural recording, or synthesized?",MetaLab effect-size export,Original
+Coded measurements and moderators,contrast_pseudoIPA,character,Phonetic contrast in pseudo-IPA,MetaLab effect-size export,Original
+Coded measurements and moderators,sampa_comments,character,Comments about sampa coding,MetaLab effect-size export,Original
+Coded measurements and moderators,counterbalanced,double,Were auditory stimuli counterbalanced?,MetaLab effect-size export,Original
+Coded measurements and moderators,backness,double,Phonological difference in backness,MetaLab effect-size export,Original
+Coded measurements and moderators,height,double,Phonological difference in height,MetaLab effect-size export,Original
+Coded measurements and moderators,nasality,double,Phonological difference in nasality,MetaLab effect-size export,Original
+Coded measurements and moderators,roundness,double,Phonological difference in roundness,MetaLab effect-size export,Original
+Coded measurements and moderators,tenseness,double,Phonological difference in tenseness,MetaLab effect-size export,Original
+Coded measurements and moderators,length,double,Phonological difference in length,MetaLab effect-size export,Original
+Coded measurements and moderators,F1_1,double,First formant of vowel or consonant 1,MetaLab effect-size export,Original
+Coded measurements and moderators,F2_1,double,Second formant of vowel or consonant 1,MetaLab effect-size export,Original
+Coded measurements and moderators,F1_2,double,First formant of vowel or consonant 2,MetaLab effect-size export,Original
+Coded measurements and moderators,F2_2,double,Second formant of vowel or consonant 2,MetaLab effect-size export,Original
+Coded measurements and moderators,duration_word_1,double,Duration of word 1,MetaLab effect-size export,Original
+Coded measurements and moderators,duration_word_2,double,Duration of word 2,MetaLab effect-size export,Original
+Coded measurements and moderators,duration_vowel_1,double,Duration of vowel 1,MetaLab effect-size export,Original
+Coded measurements and moderators,duration_vowel_2,double,Duration of vowel 2,MetaLab effect-size export,Original
+Coded measurements and moderators,peripherality,double,"1 = vowel 2 is peripheral to vowel 1, if 0 = vowel 1 is peripheral to vowel 2",MetaLab effect-size export,Original
+Coded measurements and moderators,Linguistic,character,Linguistic manipulation of words in passages,MetaLab effect-size export,Original
+Coded measurements and moderators,words_to_passage,character,Is testing conducted from words to passages or vice versa?,MetaLab effect-size export,Original
+Coded measurements and moderators,edge_alignment,double,Edge alignment of words in passages,MetaLab effect-size export,Original
+Coded measurements and moderators,familiarization_voice,character,Gender of voice used in familiarization,MetaLab effect-size export,Original
+Coded measurements and moderators,familiarization_register,character,IDS or ADS used in familiarization,MetaLab effect-size export,Original
+Coded measurements and moderators,familiarization_affect,character,Affect used in familiarization,MetaLab effect-size export,Original
+Coded measurements and moderators,test_voice,character,Gender of voice used in test,MetaLab effect-size export,Original
+Coded measurements and moderators,test_register,character,IDS or ADS used in test,MetaLab effect-size export,Original
+Coded measurements and moderators,indexical,character,Indexical features varied,MetaLab effect-size export,Original
+Coded measurements and moderators,rule.type,character,Type of abstract rule,MetaLab effect-size export,Original
+Coded measurements and moderators,repetitions,character,Phonotactics,MetaLab effect-size export,Original
+Coded measurements and moderators,types,character,Phonotactics,MetaLab effect-size export,Original
+Coded measurements and moderators,tokens,character,Phonotactics,MetaLab effect-size export,Original
+Coded measurements and moderators,expt_condition2,character,Additional experimental condition,MetaLab effect-size export,Original
+Coded measurements and moderators,word_round,character,Symbolism,MetaLab effect-size export,Original
+Coded measurements and moderators,word_spiky,character,Symbolism,MetaLab effect-size export,Original
+Coded measurements and moderators,multiple_age_groups_younger_older,double,Inworddb,MetaLab effect-size export,Original
+Coded measurements and moderators,replication,double,StatSeg,MetaLab effect-size export,Original
+Coded measurements and moderators,native,double,Inworddb,MetaLab effect-size export,Original
+Coded measurements and moderators,label_present,double,"Categorization bias MA - Is there a label in the categorization question? (e.g. ""find another dax"" vs. ""find another one"")",MetaLab effect-size export,Original
+Coded measurements and moderators,instruction_code,character,Categorization bias - What language was used in the categorization question?,MetaLab effect-size export,Original
+Coded measurements and moderators,taxonomic_type,character,Categorization bias - What is the semantic level of the categorization judgement?,MetaLab effect-size export,Original
+Coded measurements and moderators,tokens_per_trial,double,Number of items (e.g. words) in each trial,MetaLab effect-size export,Original
+Coded measurements and moderators,word_types_per_cond,double,"Number of different word types in each condition (familiar, novel), regardless of whether all types appear in each trial or not",MetaLab effect-size export,Original
+Coded measurements and moderators,publication_type,character,"Type of publication (paper, report, conference presentation, thesis, etc)",MetaLab effect-size export,Original
+Coded measurements and moderators,main_or_baseline_study,character,"Whether the experiment was the main goal of the study or used as baseline to test other things (e.g. to test mispronunciations, or recognition with accented speech)",MetaLab effect-size export,Original
+Coded measurements and moderators,Modality,character,Abstract Rule Learning MA - Whether or not spoken syllables are used in the stimuli,MetaLab effect-size export,Original
+Coded measurements and moderators,Semantics,character,Abstract Rule Learning MA - Whether or not the stimuli are likely to be meaningful to the infant.,MetaLab effect-size export,Original
+Coded measurements and moderators,TrainingRule,character,Abstract Rule Learning MA - Repetition Rule patterns that was used in training trials,MetaLab effect-size export,Original
+Coded measurements and moderators,Speech,logical,Abstract Rule Learning MA - Description unavailable.,MetaLab effect-size export,Original
+Coded measurements and moderators,Nonspeech,logical,Abstract Rule Learning MA - Description unavailable.,MetaLab effect-size export,Original
+Coded measurements and moderators,CorrectPronunciation,double,Mispronunciation MA - Whether the pronunciation was correct.,MetaLab effect-size export,Original
+Coded measurements and moderators,Mispronunciation,double,Mispronunciation MA - Whether the pronunciation was incorrect.,MetaLab effect-size export,Original
+Coded measurements and moderators,is_correct,double,Mispronunciation MA - Identifier of whether condition is correct.,MetaLab effect-size export,Original
+Coded measurements and moderators,n_feature,character,Mispronunciation MA - The number of phonological features changed between the correct pronunciation and the mispronunciation,MetaLab effect-size export,Original
+Coded measurements and moderators,type_feature,character,Mispronunciation MA - Label that codes for the type of mispronunciations tested in the entire experiment.,MetaLab effect-size export,Original
+Coded measurements and moderators,mispron_location,character,Mispronunciation MA - Indicates the position within the word where the mispronunciation occured.,MetaLab effect-size export,Original
+Coded measurements and moderators,scenarios,character,Prosocial agents MA - Description not available.,MetaLab effect-size export,Original
+Coded measurements and moderators,Hamlin_Lab,double,Prosocial agents MA - Description not available.,MetaLab effect-size export,Original
+Coded measurements and moderators,stimuli_type,character,Statistical word segm MA - Description not available.,MetaLab effect-size export,Original
+Coded measurements and moderators,minimal_pairs,character,Switch MA - Description not available.,MetaLab effect-size export,Original
+Coded measurements and moderators,cues_present,character,Switch MA - Description not available.,MetaLab effect-size export,Original
+Coded measurements and moderators,word_typicality,character,Switch MA - Description not available.,MetaLab effect-size export,Original
+Coded measurements and moderators,ME_trial_type,character,Familiar-Novel (FN) or Novel-Novel (NN) paradigm,MetaLab effect-size export,Original
+Coded measurements and moderators,preceding,character,Preceding stimulus or condition,MetaLab effect-size export,Original
+Coded measurements and moderators,task_difficulty,logical,Task difficulty,MetaLab effect-size export,Original
+Coded measurements and moderators,median_production_vocab,character,Median expressive vocabulary,MetaLab effect-size export,Original
+Coded measurements and moderators,sentence_structure,character,Structure of the stimulus sentence,MetaLab effect-size export,Original
+Coded measurements and moderators,agent_argument_type,character,Type of syntactic argument denoting the agent,MetaLab effect-size export,Original
+Coded measurements and moderators,patient_argument_type,character,Type of syntactic argument denoting the patient,MetaLab effect-size export,Original
+Coded measurements and moderators,stimuli_modality,character,Sensory modality of the stimuli,MetaLab effect-size export,Original
+Coded measurements and moderators,stimuli_actor,character,Actor depicted in the stimulus,MetaLab effect-size export,Original
+Coded measurements and moderators,transitive_event,character,Transitive event depicted in the stimulus,MetaLab effect-size export,Original
+Coded measurements and moderators,intransitive_event,character,Intransitive event depicted in the stimulus,MetaLab effect-size export,Original
+Coded measurements and moderators,presentation_type,character,Type of stimulus presentation,MetaLab effect-size export,Original
+Coded measurements and moderators,character_identification,character,Character identification task or condition,MetaLab effect-size export,Original
+Coded measurements and moderators,practice_phase,character,Practice phase,MetaLab effect-size export,Original
+Coded measurements and moderators,test_mass_or_distributed,character,Massed or distributed test trials,MetaLab effect-size export,Original
+Coded measurements and moderators,n_train_test_pair,double,Number of training and test pairs,MetaLab effect-size export,Original
+Coded measurements and moderators,n_test_trial_per_pair,double,Number of test trials per pair,MetaLab effect-size export,Original
+Coded measurements and moderators,n_repetitions_sentence,double,Number of repetitions of the sentence,MetaLab effect-size export,Original
+Coded measurements and moderators,n_repetitions_video,double,Number of repetitions of the video,MetaLab effect-size export,Original
+Coded measurements and moderators,learning_domain,logical,Learning domain,MetaLab effect-size export,Original
+Coded measurements and moderators,live_video,logical,Live or video presentation,MetaLab effect-size export,Original
+Coded measurements and moderators,task,character,Experimental task,MetaLab effect-size export,Original
+Coded measurements and moderators,rhythm_class,character,Rhythm class of the languages or varieties compared,MetaLab effect-size export,Original
+Coded measurements and moderators,speech_manip,character,Manipulation of the speech stimulus,MetaLab effect-size export,Original
+Coded measurements and moderators,percentV,double,Percentage of speech duration occupied by vocalic intervals,MetaLab effect-size export,Original
+Coded measurements and moderators,deltaC,double,Standard deviation of consonantal interval durations,MetaLab effect-size export,Original
+Coded measurements and moderators,deltaV,double,Standard deviation of vocalic interval durations,MetaLab effect-size export,Original
+Coded measurements and moderators,VarcoV,double,Normalised variability of vocalic interval durations,MetaLab effect-size export,Original
+Coded measurements and moderators,nPVI_V,double,Normalised pairwise variability index for vocalic intervals,MetaLab effect-size export,Original
+Coded measurements and moderators,rPVI_C,double,Raw pairwise variability index for consonantal intervals,MetaLab effect-size export,Original

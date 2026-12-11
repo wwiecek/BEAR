@@ -39,6 +39,7 @@ dataset_files <- c(
   "datasets/EUCTR.Rmd",
   "datasets/Head.Rmd",
   "datasets/JagerLeek.Rmd",
+  "datasets/Jerke.Rmd",
   "datasets/Metapsy.Rmd",
   "datasets/psymetadata_Nuijten.Rmd",
   "datasets/Sladekova.Rmd",

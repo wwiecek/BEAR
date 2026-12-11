@@ -586,6 +586,17 @@ dtlist[["Bartos"]] <- readRDS("data/Bartos.rds") %>%
 
 
 
+# Jerke -----
+
+dtlist[["Jerke"]] <- readRDS("data/Jerke.rds") %>%
+  filter(test_sides == 2L) %>%
+  transmute(studyid, year, ss, p,
+            z = if_else(p == 0, Inf, z),
+            z_operator = if_else(p == 0, ">", z_operator))
+
+
+
+
 # Schuemie -----
 
 dtlist[["Schuemie"]] <- readRDS("data/Schuemie.rds") %>%

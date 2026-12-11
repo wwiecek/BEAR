@@ -54,6 +54,7 @@ Here is a short summary of what’s included in BEAR:
 | Brodeur et al | economics | 15,917 | \- | 328 | 48.5 | 35.7% |
 | Costello and Fox | ecology & evolution | 88,218 | 466 | 12,927 | 6.8 | 41.9% |
 | Lang | economics | 3,885 | \- | 730 | 5.3 | 57.6% |
+| Lortie-Forgues and Inglis | education | 271 | \- | 141 | 1.9 | 24.0% |
 | SCORE | social & behavioural sciences | 1,942 | \- | 159 | 12.2 | 74.9% |
 | Sladekova et al | psychology | 2,758 | 70 | 1,072 | 2.6 | 53.0% |
 | Szucs and Ioannidis | cognitive neuroscience | 16,887 | \- | 2,261 | 7.5 | 62.0% |
@@ -86,7 +87,7 @@ processing scripts and fitted mixtures for OSC, Many Labs 2 and SCORE.
 
 | Category | Datasets | Studies | Meta-analyses |  Values | Significant |
 |:---------|---------:|--------:|--------------:|--------:|------------:|
-| curated  |        8 |  38,651 |               | 138,257 |       42.4% |
+| curated  |        9 |  38,792 |               | 138,528 |       42.4% |
 | meta     |        9 |  53,701 |         7,090 | 189,251 |       42.2% |
 | scrape   |        5 | 160,098 |               | 177,080 |       70.3% |
 
@@ -178,6 +179,7 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 | clinicaltrials.gov + EU CTR |  0.51 | 0.30 |   0.18 |        0.28 | 0.78 |
 | Cochrane                    |  0.82 | 0.28 |   0.12 |        0.26 | 0.77 |
 | Bartos et al                |  0.81 | 0.23 |   0.08 |        0.20 | 0.74 |
+| Lortie-Forgues and Inglis   |  0.42 | 0.12 |   0.02 |        0.09 | 0.67 |
 | Chavalarias et al           |  0.15 | 0.52 |   0.32 |        0.50 | 0.89 |
 | Head et al                  |  0.24 | 0.46 |   0.26 |        0.44 | 0.87 |
 | Jager and Leek              |  0.18 | 0.45 |   0.25 |        0.44 | 0.87 |

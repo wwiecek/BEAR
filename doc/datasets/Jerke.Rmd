@@ -47,12 +47,9 @@ by the authors, therefore there is little processing from our side.
 We use the supplied absolute z-values. The dataset contains no effect 
 directions (i.e. z-values are unsigned), coefficients, or standard errors.
 
-The combined data include all two-sided tests. For the 181 p-values recorded
-as zero (where the dataset has no z-value that we can use alternative) 
-BEAR records $z=+\infty$. 
+The combined `BEAR.rds` dataset removes a small proportion of rows where we 
+do not have sufficient data (on sidedness of tests) to derive z-values. 
+Note that the dataset includes 181 p-values recorded as zero 
+(and where the dataset has no z-value that we can use alternative); 
+in these cases we record $z=+\infty$. 
 
-
-
-### Study characteristics
-
-- **Study ID:** article title and year, shared by tests from the same article.

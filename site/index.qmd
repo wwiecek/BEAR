@@ -18,7 +18,7 @@ format:
 <section class="bear-release" aria-labelledby="bear-release-title">
 <div class="bear-release-intro">
   <div>
-    <h2 id="bear-release-title">BEAR v3 is available</h2>
+    <h2 id="bear-release-title">Dec 2026: BEAR v3 is available</h2>
     <p>Four new datasets, updated clinical trial data, standardised fields for
       effect measures, methods and scales, and more detailed documentation.</p>
   </div>

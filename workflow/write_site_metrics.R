@@ -23,10 +23,11 @@ calculate_site_metrics <- function(bear = readRDS("BEAR.rds"),
     nrow(bear)
   }
 
+  replications <- readRDS("replications/BEAR_replications.rds")
   list(
     data_points = data_points,
     meta_analyses = length(unique(na.omit(bear$metaid))),
-    datasets = length(unique(bear$dataset))
+    datasets = length(unique(c(bear$dataset, replications$dataset)))
   )
 }
 

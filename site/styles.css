@@ -159,6 +159,7 @@
   left: 50%;
   line-height: 1.35;
   opacity: 0;
+  overflow-wrap: anywhere;
   padding: 0.55rem 0.65rem;
   pointer-events: none;
   position: absolute;
@@ -167,6 +168,7 @@
   transform: translateX(-50%) translateY(-0.2rem);
   transition: opacity 120ms ease, transform 120ms ease;
   visibility: hidden;
+  white-space: normal;
   width: min(17rem, 75vw);
   z-index: 20;
 }
@@ -608,15 +610,17 @@ body.quarto-dark {
 }
 @media (max-width: 700px) {
   #dataset-index table { overflow-wrap: anywhere; }
+}
+@media (max-width: 900px) {
   [data-tooltip]::after,
   [data-tooltip]:hover::after,
   [data-tooltip]:focus::after {
     bottom: 1rem;
-    left: 1rem;
+    left: 50%;
     position: fixed;
     top: auto;
-    transform: none;
-    width: calc(100vw - 2rem);
+    transform: translateX(-50%);
+    width: min(24rem, calc(100vw - 2rem));
   }
 }
 

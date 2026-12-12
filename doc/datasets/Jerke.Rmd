@@ -42,14 +42,14 @@ and reproduces the published counts.
 
 ### Data processing
 
-The dataset includes minimal set of columns with data already prepared
-by the authors, therefore there is little processing from our side.
-We use the supplied absolute z-values. The dataset contains no effect 
-directions (i.e. z-values are unsigned), coefficients, or standard errors.
+The authors supply absolute z-values for 13,555 tests. We use these values
+directly, including 13,270 in combined BEAR. The source gives no effect
+directions, coefficients, or standard errors.
 
-The combined `BEAR.rds` dataset removes a small proportion of rows where we 
-do not have sufficient data (on sidedness of tests) to derive z-values. 
-Note that the dataset includes 181 p-values recorded as zero 
-(and where the dataset has no z-value that we can use alternative); 
-in these cases we record $z=+\infty$. 
+Combined BEAR keeps the two-sided tests. For the 181 two-sided tests with
+$p=0$ and no supplied z-value, we record $z=+\infty$.
 
+### Study characteristics
+
+- **Study ID** combines article title and year.
+- **Study design** is unavailable for all studies.

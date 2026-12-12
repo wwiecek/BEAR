@@ -9,8 +9,10 @@ on:
       - R/helpers.R
       - R/settings.R
       - R/validate_bear_schema.R
+      - R/write_summary.R
       - R/z_derivation_helpers.R
       - doc/dataset_classification.csv
+      - doi/ArelBundock/article_metadata.csv
       - site/dataset_downloads.csv
       - tests/check_build.R
       - .github/workflows/check-build.yml

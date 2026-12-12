@@ -62,9 +62,9 @@ with the same available fields are retained. We use the supplied z-values
 without decimal imputation. BEAR's usual inverse-count weighting by study
 applies when fitting mixtures.
 
-The existing BEAR build and the build with Jerke used the same preprocessed
-inputs. All 504,588 existing rows were identical, in the same order, after
-excluding Jerke from the new 518,039-row build. The mixture workflow applies
+The existing BEAR build and the build with Jerke used the same compatible
+local inputs. All 507,826 existing rows were identical, in the same order,
+after excluding Jerke from the new 521,277-row build. The mixture workflow applies
 its usual numerical handling of exact zero and very large z-values. It treats
 all 229 tests above 25, including the 181 infinite z-values, as right-censored
 at 25, regardless of their stored operator.

@@ -38,6 +38,7 @@ Here is a short summary of what’s included in BEAR:
 |:---|:---|---:|---:|---:|---:|---:|
 | Cochrane\* | medicine & health | 33,507 | 5,529 | 26,095 | 1.3 | 33.2% |
 | EUDRA | clinical trials | 17,393 | \- | 7,844 | 2.2 | 42.0% |
+| MetaLab | developmental psychology | 2,967 | 32 | 702 | 4.2 | 47.1% |
 | Metapsy | psychotherapy | 4,395 | 20 | 1,494 | 2.9 | 48.4% |
 | Nuijten et al | intelligence | 2,439 | \- | 1,913 | 1.3 | 52.9% |
 | What Works Clearing. | education | 7,080 | \- | 1,402 | 5.0 | 34.2% |
@@ -55,6 +56,7 @@ Here is a short summary of what’s included in BEAR:
 | Costello and Fox | ecology & evolution | 88,218 | 466 | 12,927 | 6.8 | 41.9% |
 | Jerke et al | economics | 13,451 | \- | 580 | 23.2 | 56.0% |
 | Lang | economics | 3,885 | \- | 730 | 5.3 | 57.6% |
+| Lortie-Forgues and Inglis | education | 271 | \- | 141 | 1.9 | 24.0% |
 | SCORE | social & behavioural sciences | 1,942 | \- | 159 | 12.2 | 74.9% |
 | Sladekova et al | psychology | 2,758 | 70 | 1,072 | 2.6 | 53.0% |
 | Szucs and Ioannidis | cognitive neuroscience | 16,887 | \- | 2,261 | 7.5 | 62.0% |
@@ -87,8 +89,8 @@ processing scripts and fitted mixtures for OSC, Many Labs 2 and SCORE.
 
 | Category | Datasets | Studies | Meta-analyses |  Values | Significant |
 |:---------|---------:|--------:|--------------:|--------:|------------:|
-| curated  |        9 |  39,231 |               | 151,708 |       43.6% |
-| meta     |        9 |  53,701 |         7,090 | 189,251 |       42.2% |
+| curated  |       10 |  39,372 |               | 151,979 |       43.6% |
+| meta     |       10 |  54,403 |         7,122 | 192,218 |       42.2% |
 | scrape   |        5 | 160,098 |               | 177,080 |       70.3% |
 
 # Downloading BEAR data
@@ -174,12 +176,14 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 | Costello and Fox            |  0.74 | 0.39 |   0.24 |        0.37 | 0.79 |
 | Yang et al                  |  0.73 | 0.37 |   0.22 |        0.35 | 0.78 |
 | Szucs and Ioannidis         |  0.35 | 0.35 |   0.14 |        0.33 | 0.84 |
+| MetaLab                     |  0.48 | 0.34 |   0.13 |        0.32 | 0.83 |
 | What Works Clearing.        |  0.92 | 0.34 |   0.18 |        0.32 | 0.77 |
 | psymetadata                 |  0.66 | 0.32 |   0.20 |        0.30 | 0.72 |
 | Brodeur et al               |  0.67 | 0.32 |   0.14 |        0.30 | 0.82 |
 | clinicaltrials.gov + EU CTR |  0.51 | 0.30 |   0.18 |        0.28 | 0.78 |
 | Cochrane                    |  0.82 | 0.28 |   0.12 |        0.26 | 0.77 |
 | Bartos et al                |  0.81 | 0.23 |   0.08 |        0.20 | 0.74 |
+| Lortie-Forgues and Inglis   |  0.42 | 0.12 |   0.02 |        0.09 | 0.67 |
 | Chavalarias et al           |  0.15 | 0.52 |   0.32 |        0.50 | 0.89 |
 | Head et al                  |  0.24 | 0.46 |   0.26 |        0.44 | 0.87 |
 | Jager and Leek              |  0.18 | 0.45 |   0.25 |        0.44 | 0.87 |

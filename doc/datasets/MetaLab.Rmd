@@ -1,0 +1,70 @@
+## MetaLab (early language acquisition and cognitive development)
+
+::: {.dataset-download-summary}
+
+**Standalone dataset**
+
+`MetaLab.rds`
+
+2,967 estimates from 702 primary reports across 32 meta-analyses of early
+language acquisition and cognitive development. The file includes rich data on
+experiment, participants, and reported statistics.
+
+**Included in combined BEAR data**
+
+All 2,967 estimates with a smaller selection of columns.
+
+:::
+
+**References**
+
+@tsuji2014metalab; @bergmann2018metalab; @cao2025metalab.
+
+### Data availability
+
+We use MetaLab release 2026.1 (11 August 2026), which is available on
+[Stanford Redivis](https://stanford.redivis.com/datasets/81tq-8dp5ge6b9).
+MetaLab distributes its datasets under CC BY 4.0.
+The [MetaLab dataset index](https://metalab.stanford.edu/datasets.html)
+has citations for the individual meta-analyses.
+
+### Data description and source
+
+MetaLab is a collection of meta-analyses of specific phenomena, e.g.
+vowel discrimination, word learning and joint attention. Search and
+inclusion rules vary by meta-analysis. A paper can contribute
+several estimates, including to more than one meta-analysis.
+MetaLab standardises effects to Hedges' $g$ using statistics such as
+group means, test statistics or reported correlations.
+
+### Data processing
+
+We calculate $z = g / \sqrt{v_g}$ from the released Hedges' $g$ and its
+sampling variance. For paired comparisons, the correlation between the two
+measurements can affect the effect estimate and its standard error. MetaLab
+used an imputed correlation in 494 estimates. The standalone column
+`imputed_corr` gives the value used in those cases.
+
+### Study characteristics
+
+- **Study ID** is derived from MetaLab's grouping, which has 747
+  report identifiers, counted separately within each meta-analysis. We reviewed
+  citations to reconcile duplicate IDs and split IDs shared by different papers.
+- **Meta-analysis ID** (`metaid`) is the source dataset's short name. Multiple
+  datasets can come from the same review publication. The standalone column
+  `metalab_dataset` gives the full name for each `metaid`.
+- **Topic** is early language acquisition or cognitive development, following
+  MetaLab's domains.
+- **Comparison design** is recorded in `participant_design` as paired,
+  one-sample or independent-group. The `es_method` column records how MetaLab
+  calculated the effect, for example from paired means or a paired
+  $t$-statistic. These fields do not establish how participants were
+  assigned, so BEAR's `method` is missing.
+- **Measure** is Hedges' $g$ on the standardised mean difference scale,
+  including estimates converted from other statistics.
+- **Sample size** counts participants once for paired and one-sample contrasts
+  and sums both groups for independent-group contrasts. Paired comparisons
+  use two measurements from the same children, such as looking times for a
+  target and a distractor.
+- **Year** is derived either from publication year or directly from year recorded
+  in MetaLab tables.

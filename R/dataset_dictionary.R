@@ -15,14 +15,15 @@ markdown_cell <- function(x) {
 }
 
 compact_categories <- function(x, top_n = 5) {
-  x <- ifelse(is.na(x) | x == "", "missing", as.character(x))
-  counts <- sort(table(x), decreasing = TRUE)
+  missing <- is.na(x) | as.character(x) == ""
+  counts <- sort(table(x[!missing]), decreasing = TRUE)
   if (length(counts) > top_n) {
-    top <- counts[seq_len(top_n)]
-    other <- sum(counts[-seq_len(top_n)])
-    counts <- c(top, remaining = other)
+    other <- counts[-seq_len(top_n)]
+    label <- paste0("Other (", length(other), " categories)")
+    counts <- c(head(counts, top_n), setNames(sum(other), label))
   }
-  total <- sum(counts)
+  if (any(missing)) counts <- c(counts, missing = sum(missing))
+  total <- length(x)
   paste0(names(counts), " ", format_n(as.integer(counts)), " (",
          format_pct(as.integer(counts) / total), ")", collapse = "; ")
 }

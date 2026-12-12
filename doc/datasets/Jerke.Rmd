@@ -34,7 +34,7 @@ Jerke et al. screened the *Quarterly Journal of Economics* (1959–2018)
 for empirical studies. They manually
 extracted focal tests, generally from the most complete model. They excluded
 robustness checks, tests of identification assumptions and expected null
-effects. 
+effects.
 
 The paper reports 12,340 tests from 571 articles at $z<10$. However, the replication materials give
 12,805 tests from 573 articles at that cutoff. The replication's Stata code uses cutoff of $z<7$

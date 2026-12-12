@@ -128,6 +128,12 @@ dtlist[["ArelBundock"]] <- arel_bundock %>%
 
 
 
+# Lortie-Forgues and Inglis -----
+dtlist[["LorteForgues"]] <- readRDS("data/LorteForgues.rds") %>%
+  select(studyid, method, measure, effect_scale, subset, z, b, se, year,
+         topic, ss, z_operator, p)
+
+
 # What Works Clearinghouse -----
 
 # using data from WWC website directly
@@ -255,6 +261,15 @@ dtlist[["Sladekova"]] <-
   filter(!is.na(metaid)) %>%
   transmute(metaid, studyid, doi_meta, topic, method, measure, effect_scale,
             z, b, se, year, ss)
+
+# MetaLab -----
+
+# MetaLab is already standardised in its standalone data.
+dtlist[["MetaLab"]] <- readRDS("data/MetaLab.rds") %>%
+  transmute(metaid, studyid, doi_meta, doi_study, topic, measure, effect_scale,
+            year, ss, b, se, z, z_operator)
+
+
 
 # Metapsy -----
 
@@ -659,6 +674,12 @@ bear <- dtlist %>%
   lapply(filter, !is.na(z)) %>%
   bind_rows(.id = "dataset")
 
+empty_datasets <- setdiff(names(dtlist), unique(bear$dataset))
+if (length(empty_datasets)) {
+  stop("No usable z-values for: ", paste(empty_datasets, collapse = ", "),
+       call. = FALSE)
+}
+
 # Harmonise metadata only after dataset selection and effect calculations.
 bear <- bear %>%
   mutate(
@@ -704,16 +725,16 @@ for (column in c("measure", "method", "effect_scale")) {
 source("R/validate_bear_schema.R")
 bear <- bear %>% select(all_of(bear_schema_columns))
 check_bear_schema(bear)
-
-save_rds_summary(bear, "BEAR.rds")
-
-source("workflow/write_site_metrics.R")
-write_site_metrics(calculate_site_metrics(bear))
-
 rm(dtlist)
 
-# Refresh README
-rmarkdown::render(
-  "README.Rmd",
-  output_format = rmarkdown::github_document(html_preview = FALSE)
-)
+if (Sys.getenv("BEAR_CHECK_ONLY") != "true") {
+  save_rds_summary(bear, "BEAR.rds")
+
+  source("workflow/write_site_metrics.R")
+  write_site_metrics(calculate_site_metrics(bear))
+
+  rmarkdown::render(
+    "README.Rmd",
+    output_format = rmarkdown::github_document(html_preview = FALSE)
+  )
+}

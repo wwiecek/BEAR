@@ -1,34 +1,42 @@
-# BEAR v3 — currently in development
+# BEAR v3 — December 2026
+
+
+## Website and documentation
 
 BEAR now has a website and much more comprehensive documentation of both individual
-datasets and `BEAR.rds`. 
+datasets and `BEAR.rds`. Documentation files are longer and I gradually am adding
+data dictionaries.
 
-Additions:
+
+## Additions to BEAR columns
 
 - Standardised `measure` and `method` columns; added `effect_scale` (for example, raw and log).
 - Added `topic` for dataset-specific subject classifications and removed the incomplete common `field` column.
 - Added DOI identifiers to many datasets, differentiating between DOIs of papers
   and DOIs of meta-analyses. The replication archive also records
   `doi_replication`.
-- Added 271 education RCT estimates from Lortie-Forgues and Inglis (2019).
-- Arel-Bundock subset labels show the article subject and citation.
 
-Not that some DOI assignments and `topic` classifications may be guesses; 
+Note that some DOI assignments and `topic` classifications may be guesses; 
 please refer to dataset documentation.
 
-Dataset-specific updates:
 
-- Added 13,451 hypothesis tests from Jerke et al. in economics.
-- Added 2,967 MetaLab estimates on language acquisition and cognitive development.
 
-- Added 11,427 results from Schuemie et al. on observational healthcare studies.
-- Moved OSC, Many Labs 2 and SCORE matched replications to `replications/`.
-  The combined BEAR file drops the original-study fields and retains SCORE
-  all claims.
+## New datasets
 
-There are hundreds of small updates, I only list the major changes. Virtually all 
-datasets had documentation improved. Some more complicated datasets now have 
-data dictionaries.
+- Jerke et al.: 13,451 hypothesis tests from economics papers (QJE) since 1959
+- MetaLab: 2,967 estimates (grouped into meta-analyses) on language acquisition and cognitive development.
+- Schuemie et al. 11,427 results from observational healthcare studies.
+- Lortie-Forgues and Inglis: small dataset of large scale RCTs in education.
+
+Meanwhile, I moved replication projects to `replications/`. These can still be used
+but are no longer part of the default BEAR table, because there are better resources
+online that people should use to work with replications.
+
+
+
+## Updates to existing datasets
+
+There are hundreds of small updates, I only list the major changes. 
 
 - **ClinicalTrials.gov**
     - updated to 20 Nov 2026; 
@@ -52,6 +60,7 @@ data dictionaries.
 
 Once again, there are a lot of small corrections to many datasets, I will only start listing
 these once we have a more stable workflow for processing datasets in v4.
+
 
 
 # BEAR v2 — 5 June 2026 (last release)

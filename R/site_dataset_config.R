@@ -76,6 +76,7 @@ site_data_label_override <- function(path, key) {
     "Head" = "219k studies from PubMed",
     "JagerLeek" = "5.3k articles from 5 medical journals",
     "Lang" = "736 papers from econ journals",
+    "LorteForgues" = "141 education trials",
     "Metapsy" = "1.5k studies in 20 meta-analyses",
     "Sladekova" = "3.5k studies in 406 meta-analyses",
     "Schuemie" = "5.0k articles on observational healthcare studies",

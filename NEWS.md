@@ -10,6 +10,7 @@ Additions:
 - Added DOI identifiers to many datasets, differentiating between DOIs of papers
   and DOIs of meta-analyses. The replication archive also records
   `doi_replication`.
+- Added 271 education RCT estimates from Lortie-Forgues and Inglis (2019).
 - Arel-Bundock subset labels show the article subject and citation.
 
 Not that some DOI assignments and `topic` classifications may be guesses; 

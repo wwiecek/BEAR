@@ -1,0 +1,62 @@
+## Lortie-Forgues and Inglis (education)
+
+::: {.dataset-download-summary}
+
+**Standalone dataset**
+
+`LorteForgues.rds`
+
+271 estimates from 141 randomised education trials commissioned by the
+Education Endowment Foundation (EEF) and the National Center for Education
+Evaluation and Regional Assistance (NCEE). 
+
+**Included in combined BEAR data**
+
+All 271 estimates from 141 trials.
+
+:::
+
+**Reference**\
+@lortieforgues2019education.
+
+**Research question**\
+Magnitude and precision of effects of interventions tested
+in large randomised education trials.
+
+### Data availability
+
+The public workbook contains 271 estimates and is available on Figshare under
+CC BY 4.0 [@lortieforgues2019data]. 
+
+### Data description and source
+
+The authors searched EEF evaluation reports and NCEE reports indexed by the
+Institute of Education Sciences and ERIC through 1 June 2018. They included 
+randomised trials of academic outcomes for students in kindergarten through 
+grade 12 or the UK equivalent, excluding pilots. The sample contains 82 EEF 
+and 59 NCEE trials.
+The authors extracted standardised mean differences for primary academic
+outcomes. 
+
+Note that some of these studies will also be available in another BEAR dataset,
+What Works Clearinghouse.
+
+### Data processing
+
+Each row is an SMD for an academic outcome, where positive
+effects favour the intervention. For eight trials
+covering 14 outcomes, the authors estimated the standard errors from sample
+sizes without accounting for clustering.
+
+### Study characteristics
+
+- **Study ID.** We created ID by linking workbook estimates to trial groups in the
+  supplementary tables.
+- **Design.** All designs are RCTs.
+- **Topic.** Academic subject as coded in the workbook.
+- **Subset.** Funder (EEF or NCEE).
+- **Year.** Publication year of the trial report.
+- **Sample size.** Nearly all rows only state the total number of subjects in
+  a trial, not the number of subjects in a comparison. We use that as sample
+  size, but users should proceed carefully.
+

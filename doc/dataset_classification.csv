@@ -5,6 +5,7 @@ Bartos,FALSE,TRUE,FALSE,TRUE,FALSE,TRUE,FALSE,FALSE,TRUE,meta,Metascience datase
 BarnettWren,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,TRUE,FALSE,FALSE,scrape,PubMed/Medline scraped data
 Brodeur,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,TRUE,FALSE,TRUE,curated,Metascience datasets
 Lang,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,TRUE,TRUE,FALSE,curated,Metascience datasets
+LorteForgues,FALSE,FALSE,FALSE,TRUE,FALSE,TRUE,FALSE,TRUE,TRUE,curated,Metascience datasets
 Chavalarias,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,TRUE,FALSE,FALSE,scrape,PubMed/Medline scraped data
 ctgov_euctr,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,TRUE,TRUE,TRUE,curated,Databases
 clinicaltrials,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,TRUE,TRUE,TRUE,curated,Databases

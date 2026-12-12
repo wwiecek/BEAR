@@ -128,6 +128,12 @@ dtlist[["ArelBundock"]] <- arel_bundock %>%
 
 
 
+# Lortie-Forgues and Inglis -----
+dtlist[["LorteForgues"]] <- readRDS("data/LorteForgues.rds") %>%
+  select(studyid, method, measure, effect_scale, subset, z, b, se, year,
+         topic, ss, z_operator, p)
+
+
 # What Works Clearinghouse -----
 
 # using data from WWC website directly

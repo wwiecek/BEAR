@@ -12,7 +12,7 @@ stopifnot(unname(tools::md5sum(workbook)) ==
             "3195e6bfb0bd4deb397fecee918857c3")
 effects <- read_excel(workbook) %>%
   mutate(workbook_row = row_number())
-crosswalk <- read_csv("process/LorteForgues_crosswalk.csv",
+crosswalk <- read_csv("process/LortieForgues_crosswalk.csv",
                       col_types = "icccciii")
 stopifnot(nrow(effects) == 271L, !anyDuplicated(crosswalk$workbook_row),
           setequal(crosswalk$workbook_row, effects$workbook_row))
@@ -35,7 +35,7 @@ lortie <- linked %>%
   }) %>%
   ungroup() %>%
   transmute(
-    dataset = "LorteForgues", estimate_id = sprintf("LFI-%03d", workbook_row),
+    dataset = "LortieForgues", estimate_id = sprintf("LFI-%03d", workbook_row),
     studyid, intervention, report_id, outcome_label, supplement_page,
     year = Year, topic = Topic, subset = Funder, school_level = Level,
     trial_type = Type, method = "rct", measure = "smd", effect_scale = "smd",
@@ -52,4 +52,4 @@ stopifnot(
   !anyDuplicated(lortie$estimate_id), all(lortie$se > 0),
   all(is.finite(lortie$z)), all(lortie$ss > 0L)
 )
-save_rds_summary(lortie, "data/LorteForgues.rds")
+save_rds_summary(lortie, "data/LortieForgues.rds")

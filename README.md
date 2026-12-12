@@ -1,22 +1,29 @@
 
 # Benchmarks of Empirical Accuracy in Research
 
+> **BEAR v3 is available**
+>
+> Four new datasets, updated clinical trial data, standardised fields
+> for effect measures, methods and scales, and more detailed
+> documentation.
+>
+> [Download
+> `BEAR.rds`](https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds)
+> · [Release notes](NEWS.md)
+
 BEAR is a meta-database containing z values, effect sizes and standard
 errors from existing databases in various scientific disciplines. It
 doesn’t contribute any new data, but repackages and merges what’s
 publicly available in a manner which we hope is maximally user-friendly.
 Our intention is to help researchers interested in issues of
-replication, exchangeability, meta-analysis etc. etc. The current
-release includes millions of z-values, including about 100,000 studies
-from curated datasets across a diverse range of fields.
+replication, exchangeability, meta-analysis etc. etc. The combined
+dataset uses a subset of the estimates available in the individual
+files.
 
 This package includes our entire workflow (in R), documentation,
 results, and optional modelling of empirical research.
 
 - **Website:** <https://witold.xyz/BEAR/>
-- **If you want to grab data only**, head to the GitHub Releases page
-  and grab `BEAR.rds` [at this
-  link](https://github.com/wwiecek/BEAR/releases).\*\*
 - If you want to do more data work with individual datasets, see
   *Downloading BEAR data* below.
 - To re-run code in this repo, including (optional) models, see
@@ -27,8 +34,8 @@ results, and optional modelling of empirical research.
 # Datasets included in BEAR
 
 References, details of data availability and processing, links to raw
-data, and short descriptions of each dataset are in [a separate PDF in
-the doc folder](doc/datasets.pdf).
+data, and short descriptions of each dataset are in [the dataset
+documentation](https://witold.xyz/BEAR/datasets.html).
 
 Here is a short summary of what’s included in BEAR:
 
@@ -100,7 +107,7 @@ page and grab `BEAR.rds` [at this
 link](https://github.com/wwiecek/BEAR/releases). Alternatively, in
 command line do
 
-    curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v2/BEAR.rds
+    curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds
 
 \*\* (2) I want to re-generate BEAR.rds or work with inidivual
 datasets\*\*
@@ -113,7 +120,7 @@ outputs), you need to grab a “submodule” repo that has contents of
 
     git clone https://github.com/wwiecek/BEAR
     cd BEAR
-    curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v2/BEAR.rds
+    curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds
     git submodule update --init --recursive --depth 1
 
 That will download about 100 MB of latest versions of individual
@@ -134,7 +141,8 @@ for some there are extensive scripts to download and clean up data.
 
 Once datasets are present in `data/`, `BEAR.rds` is stiched together in
 script `workflow/build_bear.R` which does some of the processing
-described in [datasets documentation](doc/datasets.pdf).
+described in [the dataset
+documentation](https://witold.xyz/BEAR/datasets.html).
 
 # Modelling datasets using mixture models
 

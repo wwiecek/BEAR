@@ -1,4 +1,4 @@
-# LorteForgues
+# LortieForgues
 
 - Rows: 271
 - Columns: 26
@@ -7,7 +7,7 @@
 
 |Variable      | Missing| Unique| Empty|Common                                                         |
 |:-------------|-------:|------:|-----:|:--------------------------------------------------------------|
-|dataset       |       0|      1|     0|LorteForgues: 271                                              |
+|dataset       |       0|      1|     0|LortieForgues: 271                                              |
 |estimate_id   |       0|    271|     0|                                                               |
 |studyid       |       0|    141|     0|                                                               |
 |intervention  |       0|    140|     0|                                                               |

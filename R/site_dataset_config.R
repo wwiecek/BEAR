@@ -77,7 +77,7 @@ site_data_label_override <- function(path, key) {
     "JagerLeek" = "5.3k articles from 5 medical journals",
     "Jerke" = "600 papers from the Quarterly Journal of Economics",
     "Lang" = "736 papers from econ journals",
-    "LorteForgues" = "141 education trials",
+    "LortieForgues" = "141 education trials",
     "Metapsy" = "1.5k studies in 20 meta-analyses",
     "MetaLab" = "32 meta-analyses of early development",
     "Sladekova" = "3.5k studies in 406 meta-analyses",

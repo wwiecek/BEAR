@@ -1,5 +1,5 @@
 group,variable,type,definition,applies_to,source,provenance,allowed_values_or_units,missingness,notes
-Identifiers,dataset,character,BEAR dataset identifier,all rows,BEAR processing,Constructed,LorteForgues,Present in this snapshot,
+Identifiers,dataset,character,BEAR dataset identifier,all rows,BEAR processing,Constructed,LortieForgues,Present in this snapshot,
 Identifiers,estimate_id,character,Estimate identifier,all rows,Versioned workbook,Constructed,LFI-NNN,Present in this snapshot,The numeric suffix is the workbook data-row number excluding the header.
 Identifiers,studyid,character,Trial group identifier,all rows,Workbook and supplementary tables,Constructed,Funder-specific identifier,Present in this snapshot,Several estimates can share a trial group.
 Identifiers,intervention,character,Intervention name,all rows,Supplementary tables,Original,,Present in this snapshot,

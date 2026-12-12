@@ -27,6 +27,7 @@ please refer to dataset documentation.
 - MetaLab: 2,967 estimates (grouped into meta-analyses) on language acquisition and cognitive development.
 - Schuemie et al. 11,427 results from observational healthcare studies.
 - Lortie-Forgues and Inglis: small dataset of large scale RCTs in education.
+  The dataset identifier and filename use the spelling `LortieForgues`.
 
 Meanwhile, I moved replication projects to `replications/`. These can still be used
 but are no longer part of the default BEAR table, because there are better resources
@@ -63,6 +64,6 @@ these once we have a more stable workflow for processing datasets in v4.
 
 
 
-# BEAR v2 — 5 June 2026 (last release)
+# BEAR v2 — 5 June 2026
 
 Second BEAR release, with 26 datasets.

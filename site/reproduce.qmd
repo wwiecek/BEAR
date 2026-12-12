@@ -31,10 +31,10 @@ individual datasets.
 ## Rerunning BEAR
 
 To work only with the combined dataset, download `BEAR.rds` from
-[GitHub Releases](https://github.com/wwiecek/BEAR/releases):
+[the BEAR v3 release](https://github.com/wwiecek/BEAR/releases/tag/v3).
 
 ```bash
-curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v2/BEAR.rds
+curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds
 ```
 
 To work with individual processed datasets, initialise the data submodule:

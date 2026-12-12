@@ -362,6 +362,7 @@ invisible(lapply(seq_len(nrow(dataset_index)), function(i) {
     "---",
     paste0("title: \"", yaml_escape(site_clean_dataset_title(row$title,
                                                                 row$domain)), "\""),
+    if (row$slug == "lortieforgues") "aliases: [lorteforgues.html]",
     "---",
     "",
     dataset_page_tags_html(page_datasets),

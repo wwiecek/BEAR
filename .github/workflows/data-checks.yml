@@ -3,8 +3,8 @@ name: BEAR regression checks
 on:
   pull_request:
     paths:
-      - data
-      - 'tests/**'
+      - 'tests/test_*.R'
+      - tests/run.sh
       - R/doi_lookup.R
       - R/mix.R
       - R/write_summary.R

@@ -46,8 +46,8 @@ in `data/`. Complete any dataset reprocessing and its checks before starting.
 
 ## GitHub Actions checks
 
-The [BEAR regression checks](../.github/workflows/data-checks.yml) run on
-pull requests that change the `data` submodule pointer, the tested helpers,
-the tests or the check configuration. For a release candidate, select
-**BEAR regression checks** in the Actions tab and choose **Run workflow**.
-This runs the six offline tests. Publication follows the steps in this checklist.
+**BEAR regression checks** run when shared helpers or their tests change.
+**Check BEAR data build** runs when the pinned inputs, combined build or
+download list changes. It checks that the download files exist and that
+the pinned inputs build into a valid combined dataset.
+Both checks can also be run from the Actions tab.

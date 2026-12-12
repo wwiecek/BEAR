@@ -7,14 +7,12 @@
 `MetaLab.rds`
 
 2,967 estimates from 702 primary reports across 32 meta-analyses of early
-language acquisition and cognitive development. The file includes experiment
-and participant group identifiers, ages, group means and standard deviations,
-and reported test statistics.
+language acquisition and cognitive development. The file includes rich data on 
+experiment, participants, and reported statistics.
 
 **Included in combined BEAR data**
 
-All 2,967 estimates with z-values calculated from Hedges' $g$ and its
-sampling variance.
+All 2,967 estimates with a smaller selection of columns.
 
 :::
 
@@ -24,31 +22,25 @@ sampling variance.
 
 ### Data availability
 
-We use MetaLab release 2026.1 (11 August 2026), archived as
-[v1.1 on Redivis](https://stanford.redivis.com/datasets/81tq-8dp5ge6b9).
-MetaLab distributes its datasets under CC BY 4.0 unless otherwise indicated.
-The [MetaLab dataset index](https://metalab.stanford.edu/datasets.html) gives
-citations for the individual meta-analyses.
+We use MetaLab release 2026.1 (11 August 2026), which is available on
+[Stanford Redivis](https://stanford.redivis.com/datasets/81tq-8dp5ge6b9).
+MetaLab distributes its datasets under CC BY 4.0.
+The [MetaLab dataset index](https://metalab.stanford.edu/datasets.html) 
+has citations for the individual meta-analyses.
 
 ### Data description and source
 
-MetaLab curators code studies for community-maintained meta-analyses of
-specific phenomena, including vowel discrimination, word learning and
-joint attention. Search and inclusion rules vary by meta-analysis.
-The release updates 25 datasets from their source spreadsheets and retains
-the April 2023 data for seven whose spreadsheets became unavailable.
-A row is one effect-size estimate. A paper, experiment or participant group
-can contribute several estimates, including to more than one meta-analysis.
+MetaLab is a collection of meta-analyses of specific phenomena, e.g. 
+vowel discrimination, word learning and joint attention. Search and 
+inclusion rules vary by meta-analysis. A paper can contribute 
+several estimates, including to more than one meta-analysis.
+Effect sizes are standardised by the MetaLab authors into 
+Hedges' $g$.
 
 ### Data processing
 
-We use the released Hedges' $g$ and its sampling variance $v_g$ and calculate
-$z = g / \sqrt{v_g}$. All estimates have finite $g$ and strictly positive,
-finite $v_g$. These Wald statistics are based on MetaLab's standardisation
-and can differ from test statistics in the primary papers. The standalone file
-retains the reported statistics used to interpret the estimates, where
-available. The original release includes the detailed stimulus and condition
-codes.
+We derive z value from $g$ and its variance, $v_g$. The standalone file
+also includes more reported statistics.
 
 For paired comparisons, MetaLab can estimate the correlation from reported
 statistics. If a usable correlation is still missing, its pipeline can draw

@@ -22,6 +22,6 @@ Estimates,p,double,Two-sided Wald p-value,all rows,BEAR processing,Derived,0 to 
 Estimates,p_source,double,Source p-value,all rows,Workbook,Original,0 to 1,Present in this snapshot,Values recorded as zero are retained.
 Estimates,ci_low_source,double,Lower limit of the 95% confidence interval,all rows,Workbook,Original,Standard deviations,Present in this snapshot,
 Estimates,ci_up_source,double,Upper limit of the 95% confidence interval,all rows,Workbook,Original,Standard deviations,Present in this snapshot,
-Study characteristics,ss,integer,Outcome-specific analysis sample size,confirmed outcome denominators,Trial report,Original,Participants,Missing when the denominator was not confirmed,
+Study characteristics,ss,integer,Sample size,all rows,Trial report or supplementary tables,Original,Participants,Present in this snapshot,"Uses a verified outcome denominator where available and the supplement’s reported total otherwise."
 Study characteristics,trial_n,integer,Sample size reported for the trial group,groups with a single reported size,Supplementary tables,Derived,Participants,Missing where reported sizes differ within a group,May differ from the outcome denominator.
 Study characteristics,reported_n,integer,Sample size reported in the supplement,all rows,Supplementary tables,Original,Participants,Present in this snapshot,"Refers to the outcome, comparison or trial block, as reported."

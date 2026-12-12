@@ -56,4 +56,7 @@ sizes without accounting for clustering.
 - **Topic.** Academic subject as coded in the workbook.
 - **Subset.** Funder (EEF or NCEE).
 - **Year.** Publication year of the trial report.
+- **Sample size.** Nearly all rows only state the total number of subjects in
+  a trial, not the number of subjects in a comparison. We use that as sample
+  size, but users should proceed carefully.
 

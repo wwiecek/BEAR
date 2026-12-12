@@ -26,7 +26,7 @@ Each row represents one primary academic outcome estimate. Summaries use estimat
 | `method` | Study design or identification strategy |  |
 | `measure` | Type of effect or estimand |  |
 | `effect_scale` | Scale of the effect estimate and standard error |  |
-| `ss` | Outcome-specific analysis sample size | median 2,291 [2,174, 2,386]; range 2,080-2,474; missing 262 |
+| `ss` | Sample size | median 2,474 [1,296, 6,168]; range 124-125,968 |
 | `trial_n` | Sample size reported for the trial group | median 2,600 [1,280, 6,493]; range 124-125,968; missing 9 |
 | `reported_n` | Sample size reported in the supplement | median 2,474 [1,296, 6,168]; range 124-125,968 |
 

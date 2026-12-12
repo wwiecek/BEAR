@@ -41,7 +41,7 @@ lortie <- linked %>%
     trial_type = Type, method = "rct", measure = "smd", effect_scale = "smd",
     b = ES, se = SED, z = b / se, z_operator = "=", p = 2 * pnorm(-abs(z)),
     p_source = pvalue, ci_low_source = CI_Low, ci_up_source = CI_Up,
-    ss, trial_n, reported_n
+    ss = coalesce(ss, reported_n), trial_n, reported_n
   )
 stopifnot(
   !anyNA(lortie$studyid), all(startsWith(lortie$studyid, lortie$subset)),
@@ -50,6 +50,6 @@ stopifnot(
   all(table(trials$Funder)[c("EEF", "NCEE")] == c(82L, 59L)),
   all(table(lortie$subset)[c("EEF", "NCEE")] == c(140L, 131L)),
   !anyDuplicated(lortie$estimate_id), all(lortie$se > 0),
-  all(is.finite(lortie$z))
+  all(is.finite(lortie$z)), all(lortie$ss > 0L)
 )
 save_rds_summary(lortie, "data/LorteForgues.rds")

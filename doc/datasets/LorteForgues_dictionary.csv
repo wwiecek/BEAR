@@ -1,0 +1,27 @@
+group,variable,type,definition,applies_to,source,provenance,allowed_values_or_units,missingness,notes
+Identifiers,dataset,character,BEAR dataset identifier,all rows,BEAR processing,Constructed,LorteForgues,Present in this snapshot,
+Identifiers,estimate_id,character,Estimate identifier,all rows,Versioned workbook,Constructed,LFI-NNN,Present in this snapshot,The numeric suffix is the workbook data-row number excluding the header.
+Identifiers,studyid,character,Trial group identifier,all rows,Workbook and supplementary tables,Constructed,Funder-specific identifier,Present in this snapshot,Several estimates can share a trial group.
+Identifiers,intervention,character,Intervention name,all rows,Supplementary tables,Original,,Present in this snapshot,
+Identifiers,report_id,character,Trial report identifier,identified reports,Supplementary tables and BEAR crosswalk,Constructed,,Missing for EEF trials other than Literacy Octopus,Uses the NCEE report identifiers and two labels for Literacy Octopus.
+Identifiers,outcome_label,character,Outcome or comparison label,labelled outcomes,Supplementary tables,Original,,Missing where the supplement gives no label,
+Identifiers,supplement_page,integer,Page in the manuscript and supplement,all rows,Accepted manuscript and supplement,Constructed,24–32,Present in this snapshot,
+Study characteristics,year,double,Publication year of the trial report,all rows,Workbook,Original,2008–2018,Present in this snapshot,
+Study characteristics,topic,character,Academic subject,all rows,Workbook,Original,,Present in this snapshot,
+Study characteristics,subset,character,Funding body,all rows,Workbook,Original,EEF or NCEE,Present in this snapshot,
+Study characteristics,school_level,character,School level,all rows,Workbook,Original,,Present in this snapshot,
+Study characteristics,trial_type,character,Efficacy or effectiveness designation,EEF estimates,Workbook,Original,Efficacy or Effectiveness,Missing for NCEE,
+Study characteristics,method,character,Study design or identification strategy,all rows,BEAR processing,Constructed,rct,Present in this snapshot,
+Study characteristics,measure,character,Type of effect or estimand,all rows,BEAR processing,Constructed,smd,Present in this snapshot,
+Study characteristics,effect_scale,character,Scale of the effect estimate and standard error,all rows,BEAR processing,Constructed,smd,Present in this snapshot,
+Estimates,b,double,Standardised mean difference,all rows,Workbook,Original,Standard deviations,Present in this snapshot,Positive values favour the intervention.
+Estimates,se,double,Standard error of the effect estimate,all rows,Workbook,Original,Standard deviations,Present in this snapshot,
+Estimates,z,double,Signed Wald statistic,all rows,BEAR processing,Derived,Standard normal units,Present in this snapshot,Effect estimate divided by standard error.
+Estimates,z_operator,character,Relation for the magnitude of z,all rows,BEAR processing,Constructed,=,Present in this snapshot,
+Estimates,p,double,Two-sided Wald p-value,all rows,BEAR processing,Derived,0 to 1,Present in this snapshot,Based on the standard normal distribution.
+Estimates,p_source,double,Source p-value,all rows,Workbook,Original,0 to 1,Present in this snapshot,Values recorded as zero are retained.
+Estimates,ci_low_source,double,Lower limit of the 95% confidence interval,all rows,Workbook,Original,Standard deviations,Present in this snapshot,
+Estimates,ci_up_source,double,Upper limit of the 95% confidence interval,all rows,Workbook,Original,Standard deviations,Present in this snapshot,
+Study characteristics,ss,integer,Sample size,all rows,Trial report or supplementary tables,Original,Participants,Present in this snapshot,"Uses a verified outcome denominator where available and the supplement’s reported total otherwise."
+Study characteristics,trial_n,integer,Sample size reported for the trial group,groups with a single reported size,Supplementary tables,Derived,Participants,Missing where reported sizes differ within a group,May differ from the outcome denominator.
+Study characteristics,reported_n,integer,Sample size reported in the supplement,all rows,Supplementary tables,Original,Participants,Present in this snapshot,"Refers to the outcome, comparison or trial block, as reported."

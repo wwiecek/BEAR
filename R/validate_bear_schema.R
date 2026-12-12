@@ -30,6 +30,11 @@ check_bear_schema <- function(bear) {
   if (any(vapply(bear, is.list, logical(1))))
     stop("BEAR must not contain list columns.", call. = FALSE)
 
+  if (nrow(bear) == 0L || anyNA(bear$z))
+    stop("BEAR must contain rows with non-missing z-values.", call. = FALSE)
+  if (any(bear$p < 0 | bear$p > 1, na.rm = TRUE))
+    stop("BEAR contains p-values outside [0, 1].", call. = FALSE)
+
   for (column in c("measure", "method", "effect_scale")) {
     allowed <- get(paste0("bear_", column, "_levels"))
     if (any(!is.na(bear[[column]]) & !bear[[column]] %in% allowed))

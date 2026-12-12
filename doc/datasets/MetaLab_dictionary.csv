@@ -1,0 +1,46 @@
+group,variable,type,definition,source,provenance
+BEAR variables,estimate_id,character,Estimate identifier within MetaLab,BEAR processing,Constructed
+BEAR variables,metaid,character,Meta-analysis identifier,MetaLab effect-size export,Original
+BEAR variables,studyid,character,Identifier for the primary report or unpublished source,MetaLab citations and BEAR processing,Constructed
+BEAR variables,doi_meta,character,DOI of the meta-analysis publication,MetaLab citations and BEAR processing,Constructed
+BEAR variables,doi_study,character,DOI of the primary publication,MetaLab citations and BEAR processing,Constructed
+BEAR variables,topic,character,Research domain,BEAR processing,Constructed
+BEAR variables,measure,character,Effect measure,BEAR processing,Constructed
+BEAR variables,effect_scale,character,Effect-size scale,BEAR processing,Constructed
+BEAR variables,b,double,Effect estimate (Hedges' g),MetaLab effect-size export,Original
+BEAR variables,se,double,Standard error of the effect estimate,BEAR processing,Derived
+BEAR variables,z,double,Signed Wald z-statistic,BEAR processing,Derived
+BEAR variables,z_operator,character,Relation of the z-value to the recorded value,BEAR processing,Constructed
+BEAR variables,year,integer,Year of the primary report,MetaLab citations and BEAR processing,Constructed
+BEAR variables,ss,double,Number of participants contributing to the estimate,BEAR processing,Derived
+Meta-analysis provenance,metalab_dataset,character,Full dataset name (join to datasets.name),MetaLab effect-size export,Original
+"Reports, experiments and participant groups",long_cite,character,Long citation,MetaLab effect-size export,Original
+"Reports, experiments and participant groups",peer_reviewed,character,Indicates whether study is from a peer-reviewed publication,MetaLab effect-size export,Original
+"Reports, experiments and participant groups",expt_num,double,Experiment/study number in study (for later identification of corresponding effect size in study),MetaLab effect-size export,Original
+"Reports, experiments and participant groups",same_infant,character,Identifier of group of infants within a study (for determining if effect sizes in multiple rows are statistically independent),MetaLab effect-size export,Original
+Participants,participant_design,character,Indicates the groups that are the comparison of interest for effect size,MetaLab effect-size export,Original
+Participants,native_lang,character,Participants' native language(s),MetaLab effect-size export,Original
+Participants,infant_type,character,Development characteristic of experiment participants,MetaLab effect-size export,Original
+Participants,group_name_1,character,Name of participant group,MetaLab effect-size export,Original
+Participants,group_name_2,character,Name of participant group,MetaLab effect-size export,Original
+Participants,n_1,double,Number of participants in group,MetaLab effect-size export,Original
+Participants,n_2,double,Number of participants in group,MetaLab effect-size export,Original
+Participants,n_excluded_1,double,Number participants excluded for any reason,MetaLab effect-size export,Original
+Participants,n_excluded_2,double,Number participants excluded for any reason,MetaLab effect-size export,Original
+Participants,mean_age_months,double,Mean_age converted from days to months (/30.44),MetaLab effect-size export,Original
+Effect-size calculations,corr_imputed,double,Coded or imputed within-participant correlation,MetaLab effect-size export,Original
+Effect-size calculations,es_method,character,Which branch of the effect-size decision tree produced this row's estimates,MetaLab effect-size export,Original
+Effect-size calculations,used_imputed_corr,logical,Whether the estimate uses an imputed paired correlation,BEAR processing,Derived
+Reported statistics and measurements,response_mode,character,Way of measuring reponse in experiment,MetaLab effect-size export,Original
+Reported statistics and measurements,dependent_measure,character,Type of dependent measure used in experiment,MetaLab effect-size export,Original
+Reported statistics and measurements,x_1,double,Mean of dependent variable for group,MetaLab effect-size export,Original
+Reported statistics and measurements,x_2,double,Mean of dependent variable for group,MetaLab effect-size export,Original
+Reported statistics and measurements,SD_1,double,Standard deviation of dependent variable for group,MetaLab effect-size export,Original
+Reported statistics and measurements,SD_2,double,Standard deviation of dependent variable for group,MetaLab effect-size export,Original
+Reported statistics and measurements,t,double,T-statistic for the comparison of interest as specified in participant_design,MetaLab effect-size export,Original
+Reported statistics and measurements,F,double,F-statistic for the comparison of interest as specified in participant_design (main effect comparing two measures),MetaLab effect-size export,Original
+Reported statistics and measurements,r,double,Pearson's correlation coeffecient used to calculate effect size.,MetaLab effect-size export,Original
+Reported statistics and measurements,d,double,Cohen's d effect size measure,MetaLab effect-size export,Original
+Reported statistics and measurements,d_var,double,Cohen's d effect size variance,MetaLab effect-size export,Original
+Reported statistics and measurements,corr,double,Correlation between measures for participant_design within_two,MetaLab effect-size export,Original
+Reported statistics and measurements,x_dif,double,Mean paired difference,MetaLab effect-size export,Original

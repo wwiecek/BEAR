@@ -1,0 +1,27 @@
+metaid,study_ID,studyid,reason
+switchTask,Thiessen2010,thiessen-yee2010,Different paper from Thiessen sole-authored 2010 in statSeg
+idspref,Hayashi2001,hayashi2001,Same paper as langdiscrim hayashi01
+langdiscrim,hayashi01,hayashi2001,Same paper as idspref Hayashi2001
+inworddb,Singhetal2009,singh2009,Same paper as idspref Singh2009
+idspref,Singh2009,singh2009,Same paper as inworddb Singhetal2009
+gaze_following,morales2000b,morales2000,Same joint attention paper as the two pointing datasets
+statSeg,GrafEstes2012,graf-estes2012,Same paper as switchTask Graf Estes2012
+switchTask,Graf Estes2012,graf-estes2012,Same paper as statSeg GrafEstes2012
+inphondb-native,jansson-verkalo2011,jansson-verkalo2010,Same cited paper as jansson-verkalo2010
+labadv,perszyk2019,perszyk2018,Same cited paper as perszyk2018
+inworddb,polkaetal2018,polkaetal2017,Same cited paper as polkaetal2017
+MPs,2,white2008,Same White and Morgan paper as mutex white2008
+langdiscrim,paquettesmith15_2,paquettesmith15_1,Same cited proceedings paper
+videodef,barr1992,barr1999,Same Barr and Hayne 1999 title and page range
+videodef,barr1993,barr1999,Same Barr and Hayne 1999 title and page range
+videodef,barr1994,barr1999,Same Barr and Hayne 1999 title and page range
+videodef,barr1995,barr1999,Same Barr and Hayne 1999 title and page range
+videodef,barr1996,barr1999,Same Barr and Hayne 1999 title and page range
+videodef,barr1997,barr1999,Same Barr and Hayne 1999 title and page range
+videodef,barr1998,barr1999,Same Barr and Hayne 1999 title and page range
+videodef,schmitt2002b,schmitt2002a,Same cited paper as schmitt2002a
+videodef,dickerson2012,dickerson2013,Same cited paper as dickerson2013
+videodef,klein2007,klein2006,Same cited paper as klein2006
+videodef,howard2016,howard2015,Same cited paper as howard2015
+ruleLearning,Bulf2017,Bulf2015,Same authors title and article number as Bulf2015
+wsnm,MinagawaHakunoKobayashiNaoiKoijma2017,Minagawaetal2017,Same Brain and Language paper as inworddb Minagawaetal2017

@@ -256,6 +256,15 @@ dtlist[["Sladekova"]] <-
   transmute(metaid, studyid, doi_meta, topic, method, measure, effect_scale,
             z, b, se, year, ss)
 
+# MetaLab -----
+
+# MetaLab is already standardised in its standalone data.
+dtlist[["MetaLab"]] <- readRDS("data/MetaLab.rds") %>%
+  transmute(metaid, studyid, doi_meta, doi_study, topic, measure, effect_scale,
+            year, ss, b, se, z, z_operator)
+
+
+
 # Metapsy -----
 
 # sort(table(unlist(lapply(readRDS("data/Metapsy.rds"), function(f) names(f)))), decreasing = TRUE)

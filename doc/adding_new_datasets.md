@@ -12,6 +12,21 @@ relevant subset for comparative metascientific exploraitons.
 
 
 
+## Workflow for agents
+
+1. Check the working tree and create a dataset branch in a separate worktree.
+   Preserve other ongoing work.
+2. Read the source paper PDF and its supplement, where available, and check
+   the data documentation. Pin the source version and keep downloaded files
+   under the dataset's ignored `data_raw/` directory.
+3. Build the processor and update the documentation using this guide.
+   Reconcile source, standalone and combined row counts. Check the z-value
+   derivation and report availability and exclusions. Compare the rest of the
+   combined build against a baseline made with the same inputs.
+4. Run the relevant checks and prepare the PR for review. Open it on GitHub
+   when authorised. Summarise the validation results and any steps needed before
+   merge. Keep standalone data local until publication is authorised.
+
 ## 1. Inventory The Source
 
 Before writing processing code, investigate and record:
@@ -149,11 +164,13 @@ genuine study-level identifier exists. Under **Study characteristics**, include
 **Study ID** and, where applicable, **Meta-analysis ID**, **Topic** and **Subset**
 bullets explaining construction and limitations.
 
-You should avoid duplication in standalone dataset: if you create `studyid` 
-based on `id` column (for example), then `id` column does not need to be retained 
-in the standalone dataset, unless it has important, unique data that is relevant 
-to users (e.g. studyid is a plain-text readable label and id was a numbered label
-that allows cross-referencing with the original dataset).
+Keep standalone files focused on fields readers can use to interpret results,
+check calculations or answer a metascience question. Reported group means and
+standard deviations can be useful. Drop empty columns, duplicate versions of
+the same quantity, and detailed intervention or stimulus fields with little
+metascience use. Keep join keys in the processing code when they serve only
+an internal purpose. Retain an identifier in the standalone file when readers
+need it to group results, identify a study or trace an estimate to its source.
 
 
 

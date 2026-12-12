@@ -173,30 +173,30 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 
 | dataset                     | omega |  PoS | PoS_80 | replication | sign |
 |:----------------------------|------:|-----:|-------:|------------:|-----:|
-| Sladekova et al             |  0.82 | 0.54 |   0.40 |        0.52 | 0.86 |
-| Nuijten et al               |  0.85 | 0.48 |   0.29 |        0.47 | 0.88 |
 | Askarov et al               |  0.70 | 0.48 |   0.29 |        0.46 | 0.88 |
-| SCORE                       |  0.12 | 0.47 |   0.27 |        0.45 | 0.88 |
+| Nuijten et al               |  0.83 | 0.48 |   0.28 |        0.46 | 0.88 |
 | Jerke et al                 |  0.43 | 0.46 |   0.27 |        0.45 | 0.87 |
-| Metapsy                     |  0.73 | 0.43 |   0.22 |        0.41 | 0.87 |
-| Lang                        |  0.24 | 0.42 |   0.23 |        0.41 | 0.86 |
-| Arel-Bundock et al          |  0.64 | 0.40 |   0.20 |        0.38 | 0.85 |
+| SCORE                       |  0.12 | 0.46 |   0.26 |        0.45 | 0.88 |
+| Metapsy                     |  0.73 | 0.43 |   0.23 |        0.41 | 0.87 |
+| Lang                        |  0.24 | 0.42 |   0.22 |        0.41 | 0.86 |
 | Costello and Fox            |  0.74 | 0.39 |   0.24 |        0.37 | 0.79 |
+| Arel-Bundock et al          |  0.59 | 0.38 |   0.19 |        0.37 | 0.84 |
 | Yang et al                  |  0.73 | 0.37 |   0.22 |        0.35 | 0.78 |
-| Szucs and Ioannidis         |  0.35 | 0.35 |   0.14 |        0.33 | 0.84 |
-| MetaLab                     |  0.48 | 0.34 |   0.13 |        0.32 | 0.83 |
+| Sladekova et al             |  0.52 | 0.36 |   0.25 |        0.34 | 0.77 |
+| Szucs and Ioannidis         |  0.35 | 0.35 |   0.14 |        0.34 | 0.84 |
 | What Works Clearing.        |  0.92 | 0.34 |   0.18 |        0.32 | 0.77 |
+| MetaLab                     |  0.48 | 0.34 |   0.13 |        0.32 | 0.83 |
 | psymetadata                 |  0.66 | 0.32 |   0.20 |        0.30 | 0.72 |
-| Brodeur et al               |  0.67 | 0.32 |   0.14 |        0.30 | 0.82 |
-| clinicaltrials.gov + EU CTR |  0.51 | 0.30 |   0.18 |        0.28 | 0.78 |
-| Cochrane                    |  0.82 | 0.28 |   0.12 |        0.26 | 0.77 |
+| Brodeur et al               |  0.67 | 0.32 |   0.14 |        0.30 | 0.81 |
+| clinicaltrials.gov + EU CTR |  0.51 | 0.30 |   0.18 |        0.28 | 0.77 |
+| Cochrane                    |  0.80 | 0.28 |   0.12 |        0.26 | 0.78 |
 | Bartos et al                |  0.81 | 0.23 |   0.08 |        0.20 | 0.74 |
 | Lortie-Forgues and Inglis   |  0.42 | 0.12 |   0.02 |        0.09 | 0.67 |
 | Chavalarias et al           |  0.15 | 0.52 |   0.32 |        0.50 | 0.89 |
-| Head et al                  |  0.24 | 0.46 |   0.26 |        0.44 | 0.87 |
+| Head et al                  |  0.23 | 0.45 |   0.26 |        0.44 | 0.87 |
 | Jager and Leek              |  0.18 | 0.45 |   0.25 |        0.44 | 0.87 |
 | Schuemie et al              |  0.12 | 0.36 |   0.17 |        0.35 | 0.84 |
-| Barnett and Wren            |  0.08 | 0.30 |   0.11 |        0.28 | 0.81 |
+| Barnett and Wren            |  0.10 | 0.32 |   0.13 |        0.30 | 0.82 |
 
 `omega` is relative publication probability based on crossing of the
 \|z\|=1.96 threshold; `PoS` is probability of significance (assurance)

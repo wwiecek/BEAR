@@ -1,0 +1,11 @@
+group,variable,type,definition,applies_to,source,provenance,allowed_values_or_units,missingness,notes
+Article,studyid,character,Article identifier,All tests,BEAR processing,Constructed,Title and publication year,Complete,Shared by tests from the same article
+Article,title,character,Article title,All tests,OSF master.csv,Original,,Complete,
+Article,authors,character,Article authors,All tests,OSF master.csv,Constructed,Semicolon-separated names,First author present in all tests,Combines the individual author fields in order
+Article,year,integer,Publication year,All tests,OSF master.csv,Original,1961–2018,Complete,
+Test,ss,double,Sample size for the test,All tests,OSF master.csv,Original,Positive count,Missing where unavailable,
+Test,df,double,Degrees of freedom,All tests,OSF master.csv,Original,Positive count,Missing where unavailable,Includes degrees of freedom calculated by Jerke et al.
+Test,test_sides,integer,Number of tails in the source test,All tests,OSF master.csv,Original,1 or 2,Complete,
+Test,p,double,P-value in the replication materials,All tests,OSF master.csv,Original,0 to 1,Complete,Refers to the source test's sidedness. Zero values have unknown precision.
+Test,z,double,Absolute normal-equivalent test statistic,All tests,OSF master.csv,Original,Non-negative,Missing for 181 tests with a zero p-value,The sign of the original statistic is unavailable.
+Test,z_operator,character,Operator associated with the magnitude of z,Tests with z-values,BEAR processing,Constructed,=,Missing where z is missing,

@@ -1,0 +1,59 @@
+## Jerke et al. 2025 (Quarterly Journal of Economics)
+
+::: {.dataset-download-summary}
+
+**Standalone dataset**
+
+`Jerke.rds`
+
+13,736 hypothesis tests from 600 articles in the *Quarterly Journal of
+Economics*, with p-values, z-values and test sidedness.
+
+**Included in combined BEAR data**
+
+13,451 two-sided tests from 580 articles, including 181 with p-values
+recorded as zero.
+
+:::
+
+**Reference:**\
+@jerke2025publication.
+
+**Research question:**\
+How has the distribution of statistical significance changed over time in
+published economics research?
+
+### Data availability
+
+The [OSF replication materials](https://doi.org/10.17605/OSF.IO/J58CF) include the
+master dataset and analysis code. The OSF project lists the GNU General
+Public License, version 3.
+
+### Data description and source
+
+Jerke et al. screened the *Quarterly Journal of Economics* (1959–2018)
+for empirical studies with explicit or implicit hypotheses. They manually
+extracted focal tests, generally from the most complete model. They excluded
+robustness checks, tests of identification assumptions and expected null
+effects, including placebo tests. Each row is one test. Extracted tests span
+1961–2018.
+
+### Data processing
+
+We use the supplied absolute z-values before imputation of unreported
+decimals. For two-sided tests with positive p-values these equal
+$\Phi^{-1}(1-p/2)$. The materials contain no effect directions, coefficients or
+standard errors.
+
+The combined data include all two-sided tests. For the 181 p-values recorded
+as zero, the standalone file has no source z-value and BEAR records
+$z=+\infty$ with a greater-than operator, its convention for zero p-values
+of unknown precision. We retain source sample sizes where available.
+
+The paper reports 12,340 tests from 571 articles at $z<10$. The replication materials give
+12,805 tests from 573 articles at that cutoff. The Stata code's cutoff of 7
+reproduces the published counts.
+
+### Study characteristics
+
+- **Study ID:** article title and year, shared by tests from the same article.

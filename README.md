@@ -53,6 +53,7 @@ Here is a short summary of what’s included in BEAR:
 | Bartos et al | exercise | 2,239 | 215 | 2,239 | 1.0 | 26.3% |
 | Brodeur et al | economics | 15,917 | \- | 328 | 48.5 | 35.7% |
 | Costello and Fox | ecology & evolution | 88,218 | 466 | 12,927 | 6.8 | 41.9% |
+| Jerke et al | economics | 13,451 | \- | 580 | 23.2 | 56.0% |
 | Lang | economics | 3,885 | \- | 730 | 5.3 | 57.6% |
 | SCORE | social & behavioural sciences | 1,942 | \- | 159 | 12.2 | 74.9% |
 | Sladekova et al | psychology | 2,758 | 70 | 1,072 | 2.6 | 53.0% |
@@ -86,7 +87,7 @@ processing scripts and fitted mixtures for OSC, Many Labs 2 and SCORE.
 
 | Category | Datasets | Studies | Meta-analyses |  Values | Significant |
 |:---------|---------:|--------:|--------------:|--------:|------------:|
-| curated  |        8 |  38,651 |               | 138,257 |       42.4% |
+| curated  |        9 |  39,231 |               | 151,708 |       43.6% |
 | meta     |        9 |  53,701 |         7,090 | 189,251 |       42.2% |
 | scrape   |        5 | 160,098 |               | 177,080 |       70.3% |
 
@@ -166,6 +167,7 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 | Nuijten et al               |  0.85 | 0.48 |   0.29 |        0.47 | 0.88 |
 | Askarov et al               |  0.70 | 0.48 |   0.29 |        0.46 | 0.88 |
 | SCORE                       |  0.12 | 0.47 |   0.27 |        0.45 | 0.88 |
+| Jerke et al                 |  0.43 | 0.46 |   0.27 |        0.45 | 0.87 |
 | Metapsy                     |  0.73 | 0.43 |   0.22 |        0.41 | 0.87 |
 | Lang                        |  0.24 | 0.42 |   0.23 |        0.41 | 0.86 |
 | Arel-Bundock et al          |  0.64 | 0.40 |   0.20 |        0.38 | 0.85 |
@@ -181,6 +183,7 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 | Chavalarias et al           |  0.15 | 0.52 |   0.32 |        0.50 | 0.89 |
 | Head et al                  |  0.24 | 0.46 |   0.26 |        0.44 | 0.87 |
 | Jager and Leek              |  0.18 | 0.45 |   0.25 |        0.44 | 0.87 |
+| Schuemie et al              |  0.12 | 0.36 |   0.17 |        0.35 | 0.84 |
 | Barnett and Wren            |  0.08 | 0.30 |   0.11 |        0.28 | 0.81 |
 
 `omega` is relative publication probability based on crossing of the

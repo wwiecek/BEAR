@@ -16,6 +16,10 @@
 
 ## Find references for primary papers
 
+- **Jerke.** Match the 600 extracted *Quarterly Journal of Economics* articles
+  in Crossref using title, publication year and author. The initial title and
+  year check against Lang and Brodeur found 13 articles. Review ambiguous
+  matches before attaching DOIs.
 - **Arel-Bundock.** Recover included-study references for the 934 unmatched
   Briggs study keys. Start with the 36 ambiguous keys and the `MunRam2021`
   appendix. Check the 11 possible non-journal publications separately.

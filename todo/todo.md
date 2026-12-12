@@ -26,6 +26,22 @@ include pointers to FORTT and Replications Database
 
 # Improvements to schema, standardisation, documentation
 
+
+## I think we should have topic and subtopic
+
+E.g. clinicaltrials.gov should have "clinical trials" as main topic etc etc
+This would be helpful for people checking out the whole BEAR.rds without
+doing anything extra to it.
+
+Some datasets may have multiple topics in them (e.g. consider Szucs as a combination
+of three topics, although in BEAR we actually keep 1). Some then would not need 
+a "subtopic" with the relevant column being null.
+
+Can you prepare a table for me which would list the current categories in topic
+column in BEAR, and then make a proposal for new topic and subtopic columns,
+going dataset-by-dataset?
+
+
 ## Documentation should also include description of the model
 
 Added as a new sub-tab on the website, but based 99% on what we wrote with Erik in
@@ -182,29 +198,6 @@ each article?
 
 Review the remaining uses of `source`: could they be renamed or moved to
 more specific fields? Assess the other common columns at the same time.
-
-
-
-## Lang fixes
-
-REview data_raw/Lang/ in detail. Is there a trace to the authors picking
-one hypothesis per study systematically (focal hypothesis) or we cannot
-distinguish them? When they do one-observation-per-paper does it look
-like they grabbed it at random or systematically? YOu may need to read
-the original paper for context. Should BEAR.rds be picking one estimate
-per each MHT group? Read their documentatioin and code and give your
-opinion. Would our results change if we did that?
-
-In Lang.rds all `source_` variables, save for MHT, do not feel useful to
-the consumers of BEAR. Do you agree? If yes, remove.
-
-Some checking and validation code seems pointless here given that we
-only do this data processing once, like you shouldn't check for required
-columns. See if this script can be simplified while still producing
-exactly the same results we had to date
-
-Use journal as `topic`? Could use JEL as a topic variable, but maybe
-there is an easier classification here?
 
 
 

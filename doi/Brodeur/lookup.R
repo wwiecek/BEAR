@@ -25,11 +25,11 @@ if (!"doi" %in% names(papers)) papers$doi <- NA_character_
 
 # Normalised titles identify comparison candidates, not verified equivalences.
 lang <- readRDS("data/Lang.rds") %>%
-  distinct(paper_id, source_title, doi = doi_study) %>%
+  distinct(studyid, source_title, doi = doi_study) %>%
   mutate(title_key = str_remove_all(normalise_text(source_title), " ")) %>%
   filter(!is.na(title_key), nzchar(title_key)) %>%
   group_by(title_key) %>% summarise(
-    lang_papers = n_distinct(paper_id),
+    lang_papers = n_distinct(studyid),
     lang_dois = str_c(sort(unique(na.omit(doi))), collapse = ";"),
     .groups = "drop")
 papers <- papers %>%

@@ -45,19 +45,11 @@ dtlist[["Brodeur"]] <- readRDS("data/Brodeur.rds") %>%
 # Lang ------
 
 dtlist[["Lang"]] <- readRDS("data/Lang.rds") %>%
-  mutate(method = case_when(
-    method %in% c("RCT (DID)", "RCT (IV)") ~ "RCT",
-    method == "DID (matching)" ~ "DID",
-    method %in% c("RD (DID)", "RD (IV)") ~ "RD",
-    method %in% c("OLS", "matching", "SYSTEM-GMM", "IV-DID (matching)") ~
-      NA_character_,
-    TRUE ~ method
-  )) %>%
   transmute(
     metaid = NA,
     studyid = studyid,
     doi_study = doi_study,
-    method = method,
+    method = method_merged,
     measure = NA,
     z = z,
     b = b,

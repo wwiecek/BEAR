@@ -8,9 +8,10 @@ raw <- new.env(parent = emptyenv())
 load("data_raw/Metalab/metalab-2026.1.Rdata", envir = raw)
 source_counts <- fromJSON("data_raw/Metalab/stats.json")
 source_effects <- raw$metalab_data %>%
-  rename(metalab_dataset = dataset, metalab_method = method,
-         metalab_year = year)
+  rename(metalab_dataset = dataset) %>%
+  select(-year)
 standalone <- readRDS("data/MetaLab.rds")
+retained <- intersect(names(source_effects), names(standalone))
 bear <- readRDS("BEAR.rds")
 check_bear_schema(bear)
 
@@ -19,16 +20,23 @@ common <- intersect(names(combined), names(standalone))
 between_rows <- standalone$participant_design == "between"
 valid_size <- !is.na(standalone$ss)
 imputed <- filter(standalone, used_imputed_corr)
+source_d <- source_effects$d_calc[standalone$used_imputed_corr]
+source_var <- source_effects$g_var_calc[standalone$used_imputed_corr]
 expected_imputed_var <- with(imputed, (1 - 3 / (4 * (n_1 - 2)))^2 *
                               (2 * (1 - corr_imputed) / n_1 +
-                                 d_calc^2 / (2 * n_1)))
+                                 source_d^2 / (2 * n_1)))
 
 stopifnot(
   source_counts$source_release == raw$metalab_release,
   nrow(standalone) == source_counts$n_effect_sizes,
   n_distinct(standalone$metaid) == source_counts$n_datasets,
-  n_distinct(standalone$metaid, standalone$study_ID) == source_counts$n_papers,
-  identical(as.list(standalone[names(source_effects)]), as.list(source_effects)),
+  n_distinct(source_effects$short_name, source_effects$study_ID) ==
+    source_counts$n_papers,
+  identical(standalone$estimate_id,
+            paste(source_effects$short_name, source_effects$unique_row, sep = ":")),
+  identical(as.list(standalone[retained]), as.list(source_effects[retained])),
+  identical(standalone$b, source_effects$g_calc),
+  identical(standalone$se, sqrt(source_effects$g_var_calc)),
   nrow(combined) == nrow(standalone),
   isTRUE(all.equal(as.list(combined[common]), as.list(standalone[common]),
                    tolerance = 0)),
@@ -38,7 +46,7 @@ stopifnot(
            ss[valid_size & between_rows] == (n_1 + n_2)[valid_size & between_rows])),
   all(with(standalone,
            ss[valid_size & !between_rows] == n_1[valid_size & !between_rows])),
-  isTRUE(all.equal(expected_imputed_var, imputed$g_var_calc, tolerance = 1e-12))
+  isTRUE(all.equal(expected_imputed_var, source_var, tolerance = 1e-12))
 )
 
 print(standalone %>% summarise(

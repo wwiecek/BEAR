@@ -11,7 +11,7 @@ stopifnot(identical(dictionary$type,
 dictionary_summary <- function(variable, data) {
   x <- data[[variable]]
   if (variable %in% c("topic", "participant_design", "peer_reviewed",
-                      "es_method", "sheet_status")) return(compact_categories(x))
+                      "es_method")) return(compact_categories(x))
   if (variable == "used_imputed_corr") return(logical_summary(x))
   if (variable %in% c("year", "ss", "n_1", "n_2", "mean_age_months")) {
     return(compact_numeric(x))
@@ -22,7 +22,7 @@ dictionary_summary <- function(variable, data) {
 introduction <- paste(
   "Each row is one effect-size estimate.",
   "Summaries use all estimates in `MetaLab.rds`.",
-  "MetaLab age fields are in days unless marked as months."
+  "Mean participant age is given in months."
 )
 write_dataset_dictionary(dictionary, standalone, introduction,
                          dictionary_summary, "doc/datasets/MetaLab_dictionary.md")

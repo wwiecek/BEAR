@@ -1,4 +1,4 @@
-# Map the MetaLab 2026.1 release to BEAR and retain the complete effect-size file.
+# Map MetaLab 2026.1 to BEAR and retain fields useful for metascience.
 library(dplyr)
 library(readr)
 library(stringr)
@@ -38,18 +38,14 @@ study_dois <- read_csv("process/MetaLab/study_dois.csv",
 stopifnot(!anyDuplicated(study_dois$doi_study))
 
 meta_info <- registry %>%
-  transmute(metaid = short_name, doi_meta_source = na_if(str_to_lower(doi), ""),
-            meta_citation = na_if(full_citation, ""),
-            sheet_status, data_as_of) %>%
+  transmute(metaid = short_name, doi_meta_source = na_if(str_to_lower(doi), "")) %>%
   left_join(select(meta_overrides, metaid, doi_meta), by = "metaid",
             relationship = "one-to-one") %>%
   mutate(doi_meta = if_else(metaid %in% meta_overrides$metaid, doi_meta,
                             doi_meta_source))
 
-# Keep source fields verbatim, renaming fields that clash with BEAR's schema.
 metalab <- effects %>%
-  rename(metalab_dataset = dataset, metalab_method = method,
-         metalab_year = year) %>%
+  rename(metalab_dataset = dataset, metalab_year = year) %>%
   mutate(metaid = short_name) %>%
   left_join(meta_info, by = "metaid", relationship = "many-to-one") %>%
   left_join(select(id_overrides, metaid, study_ID, studyid),
@@ -91,11 +87,11 @@ metalab <- metalab %>%
             relationship = "many-to-one") %>%
   select(estimate_id, metaid, studyid, doi_meta, doi_study, topic,
          measure, effect_scale, b, se, z, z_operator, year, ss,
-         all_of(names(effects) |>
-                  recode(dataset = "metalab_dataset", method = "metalab_method",
-                         year = "metalab_year")),
-         meta_citation, doi_meta_source, sheet_status, data_as_of,
-         used_imputed_corr)
+         metalab_dataset, long_cite, peer_reviewed, expt_num, same_infant,
+         participant_design, group_name_1, group_name_2, n_1, n_2,
+         n_excluded_1, n_excluded_2, mean_age_months, native_lang, infant_type,
+         response_mode, dependent_measure, x_1, x_2, SD_1, SD_2, x_dif,
+         t, F, r, d, d_var, corr, corr_imputed, es_method, used_imputed_corr)
 
 stopifnot(
   nrow(metalab) == nrow(effects), !anyDuplicated(metalab$estimate_id),

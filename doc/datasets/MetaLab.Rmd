@@ -8,8 +8,8 @@
 
 2,967 estimates from 702 primary reports across 32 meta-analyses of early
 language acquisition and cognitive development. The file includes experiment
-and participant group identifiers, ages, original statistics and coded
-moderators.
+and participant group identifiers, ages, group means and standard deviations,
+and reported test statistics.
 
 **Included in combined BEAR data**
 
@@ -46,7 +46,9 @@ We use the released Hedges' $g$ and its sampling variance $v_g$ and calculate
 $z = g / \sqrt{v_g}$. All estimates have finite $g$ and strictly positive,
 finite $v_g$. These Wald statistics are based on MetaLab's standardisation
 and can differ from test statistics in the primary papers. The standalone file
-retains the source statistics and MetaLab's other calculated effect sizes.
+retains the reported statistics used to interpret the estimates, where
+available. The original release includes the detailed stimulus and condition
+codes.
 
 For paired comparisons, MetaLab can estimate the correlation from reported
 statistics. If a usable correlation is still missing, its pipeline can draw

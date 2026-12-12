@@ -164,11 +164,13 @@ genuine study-level identifier exists. Under **Study characteristics**, include
 **Study ID** and, where applicable, **Meta-analysis ID**, **Topic** and **Subset**
 bullets explaining construction and limitations.
 
-You should avoid duplication in standalone dataset: if you create `studyid` 
-based on `id` column (for example), then `id` column does not need to be retained 
-in the standalone dataset, unless it has important, unique data that is relevant 
-to users (e.g. studyid is a plain-text readable label and id was a numbered label
-that allows cross-referencing with the original dataset).
+Keep standalone files focused on fields readers can use to interpret results,
+check calculations or answer a metascience question. Reported group means and
+standard deviations can be useful. Drop empty columns, duplicate versions of
+the same quantity, and detailed intervention or stimulus fields with little
+metascience use. Keep join keys in the processing code when they serve only
+an internal purpose. Retain an identifier in the standalone file when readers
+need it to group results, identify a study or trace an estimate to its source.
 
 
 

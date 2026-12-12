@@ -46,9 +46,8 @@ verified. The full source citations remain in the standalone file.
 
 `meta_doi_overrides.csv` records corrections from registry DOI to the
 published article for five datasets and removes an OSF project DOI for
-an unpublished analysis. The standalone file retains the source registry
-DOI and citation. The article DOIs used for the five replacements were
-checked in [Cognition](https://doi.org/10.1016/j.cognition.2017.09.016),
+an unpublished analysis. The original registry DOIs and citations are
+available in the pinned export. The replacement article DOIs were checked in [Cognition](https://doi.org/10.1016/j.cognition.2017.09.016),
 [Infancy](https://pubmed.ncbi.nlm.nih.gov/33620781/),
 [Infancy](https://pubmed.ncbi.nlm.nih.gov/36738193/) and
 [Cognition](https://pubmed.ncbi.nlm.nih.gov/34045072/).
@@ -70,7 +69,7 @@ checked in [Cognition](https://doi.org/10.1016/j.cognition.2017.09.016),
 
 The counts, row keys, Hedges' g and sampling variances agree with the 32
 CSV downloads in the pinned MetaLab repository. The validation script checks
-that the standalone preserves all 171 effect-size columns and verifies the
+the retained source columns against the export and verifies the
 imputation flag by reproducing the paired sampling variance on flagged rows.
 The 92 one-sample rows with two coded group sizes have identical group sizes.
 Each uses `n_1`. The six fractional one-sample rows and four independent-group

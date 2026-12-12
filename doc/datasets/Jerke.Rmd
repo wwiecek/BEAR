@@ -1,0 +1,55 @@
+## Jerke et al. 2025 (economics)
+
+::: {.dataset-download-summary}
+
+**Standalone dataset**
+
+`Jerke.rds`
+
+13,736 hypothesis tests from 600 articles in the *Quarterly Journal of
+Economics*, with p-values, z-values and test sidedness.
+
+**Included in combined BEAR data**
+
+Slightly smaller set of 13,451 two-sided tests from 580 articles.
+
+:::
+
+**Reference:**\
+@jerke2025publication.
+
+**Research question:**\
+How has the publication bias (selection on significance) changed between 1959 and 2018 in
+studies published in *Quarterly Journal of Economics*?
+
+### Data availability
+
+The [OSF replication materials](https://doi.org/10.17605/OSF.IO/J58CF) include the
+master dataset and analysis code. The OSF project lists the GNU General
+Public License, version 3.
+
+### Data description and source
+
+Jerke et al. screened the *Quarterly Journal of Economics* (1959–2018)
+for empirical studies. They manually
+extracted focal tests, generally from the most complete model. They excluded
+robustness checks, tests of identification assumptions and expected null
+effects.
+
+The paper reports 12,340 tests from 571 articles at $z<10$. However, the replication materials give
+12,805 tests from 573 articles at that cutoff. The replication's Stata code uses cutoff of $z<7$
+and reproduces the published counts.
+
+### Data processing
+
+The authors supply absolute z-values for 13,555 tests. We use these values
+directly, including 13,270 in combined BEAR. The source gives no effect
+directions, coefficients, or standard errors.
+
+Combined BEAR keeps the two-sided tests. For the 181 two-sided tests with
+$p=0$ and no supplied z-value, we record $z=+\infty$.
+
+### Study characteristics
+
+- **Study ID** combines article title and year.
+- **Study design** is unavailable for all studies.

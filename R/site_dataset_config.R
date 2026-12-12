@@ -75,6 +75,7 @@ site_data_label_override <- function(path, key) {
     "euctr" = "registry of 8.7k clinical trials",
     "Head" = "219k studies from PubMed",
     "JagerLeek" = "5.3k articles from 5 medical journals",
+    "Jerke" = "600 papers from the Quarterly Journal of Economics",
     "Lang" = "736 papers from econ journals",
     "LorteForgues" = "141 education trials",
     "Metapsy" = "1.5k studies in 20 meta-analyses",

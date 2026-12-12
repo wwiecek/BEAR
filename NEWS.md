@@ -18,6 +18,7 @@ please refer to dataset documentation.
 
 Dataset-specific updates:
 
+- Added 13,451 hypothesis tests from Jerke et al. in economics.
 - Added 2,967 MetaLab estimates on language acquisition and cognitive development.
 
 - Added 11,427 results from Schuemie et al. on observational healthcare studies.

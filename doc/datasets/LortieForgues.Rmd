@@ -4,7 +4,7 @@
 
 **Standalone dataset**
 
-`LorteForgues.rds`
+`LortieForgues.rds`
 
 271 estimates from 141 randomised education trials commissioned by the
 Education Endowment Foundation (EEF) and the National Center for Education

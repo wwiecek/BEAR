@@ -10,14 +10,13 @@ would be useful in your work, please get in touch. This will be updated soon.
 **(1) I just want to get one large table of data (BEAR.rds)**
 
 The fastest way to use BEAR is to download the combined `BEAR.rds`
-dataset from [GitHub Releases](https://github.com/wwiecek/BEAR/releases). The combined download is
-the June 2026 release. The dataset pages also describe additions on the
-development branch, with separate downloads for those datasets.
+dataset from the [BEAR v3 release](https://github.com/wwiecek/BEAR/releases/tag/v3).
+The [dataset pages](datasets.qmd) offer separate downloads for individual datasets.
 
 Alternatively, in command line do
 
 ```
-curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v2/BEAR.rds
+curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds
 ```
 
 **(2) I want to re-generate BEAR.rds or work with individual datasets**
@@ -27,7 +26,7 @@ You can also re-generate that file yourself. To work with individual datasets or
 ```
 git clone https://github.com/wwiecek/BEAR
 cd BEAR
-curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v2/BEAR.rds
+curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds
 git submodule update --init --recursive --depth 1
 ```
 

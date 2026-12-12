@@ -2,9 +2,9 @@
 library(readr)
 source("R/dataset_dictionary.R")
 
-dictionary <- read_csv("doc/datasets/LorteForgues_dictionary.csv",
+dictionary <- read_csv("doc/datasets/LortieForgues_dictionary.csv",
                        show_col_types = FALSE)
-public <- readRDS("data/LorteForgues.rds")
+public <- readRDS("data/LortieForgues.rds")
 stopifnot(identical(dictionary$type, unname(vapply(public, typeof, ""))))
 
 dictionary_summary <- function(variable, data) {
@@ -21,6 +21,6 @@ dictionary_summary <- function(variable, data) {
 write_dataset_dictionary(
   dictionary, public,
   paste("Each row represents one primary academic outcome estimate.",
-        "Summaries use estimates in `LorteForgues.rds`."),
-  dictionary_summary, "doc/datasets/LorteForgues_dictionary.md"
+        "Summaries use estimates in `LortieForgues.rds`."),
+  dictionary_summary, "doc/datasets/LortieForgues_dictionary.md"
 )

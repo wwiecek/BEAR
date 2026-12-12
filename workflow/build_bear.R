@@ -129,7 +129,7 @@ dtlist[["ArelBundock"]] <- arel_bundock %>%
 
 
 # Lortie-Forgues and Inglis -----
-dtlist[["LorteForgues"]] <- readRDS("data/LorteForgues.rds") %>%
+dtlist[["LortieForgues"]] <- readRDS("data/LortieForgues.rds") %>%
   select(studyid, method, measure, effect_scale, subset, z, b, se, year,
          topic, ss, z_operator, p)
 

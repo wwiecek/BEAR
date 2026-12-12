@@ -1,6 +1,6 @@
 ## Data dictionary
 
-Each row represents one primary academic outcome estimate. Summaries use estimates in `LorteForgues.rds`.
+Each row represents one primary academic outcome estimate. Summaries use estimates in `LortieForgues.rds`.
 
 ### Identifiers
 

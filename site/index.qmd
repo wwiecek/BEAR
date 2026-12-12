@@ -9,11 +9,34 @@ format:
   html:
     css: [styles.css, home.css]
     anchor-sections: false
+    filters: [release-notes.lua]
 ---
 
 ```{=html}
 <div class="bear-home-heading"><div class="bear-home-title"><h1>BEAR</h1><p>Benchmarks of Empirical Accuracy in Research</p></div>
 <div class="bear-home-logo"><img src="assets/bear_banner.png" alt="BEAR silhouette"></div></div>
+<section class="bear-release" aria-labelledby="bear-release-title">
+<div class="bear-release-intro">
+  <div>
+    <h2 id="bear-release-title">BEAR v3 is available</h2>
+    <p>Four new datasets, updated clinical trial data, standardised fields for
+      effect measures, methods and scales, and more detailed documentation.</p>
+  </div>
+  <a class="bear-release-download" href="https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds">Download BEAR.rds</a>
+</div>
+<details class="bear-release-news">
+<summary>Release notes</summary>
+```
+
+::: {.bear-release-content}
+
+{{< include ../NEWS.md >}}
+
+:::
+
+```{=html}
+</details>
+</section>
 <div class="proposal-row first-row">
 <section class="proposal-box problem-box"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v6m0 4h.01"/></svg><h2 id="problem">Problem</h2>
 <p>Quantitative metascience drives important debates about research
@@ -36,11 +59,11 @@ empirical research easier and more generalisable.</p>
 <section class="proposal-box download-box"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><h2>How to download</h2>
 <p>BEAR currently works best in R.</p>
 <blockquote class="download-notice"><p>To download all data in one table,
-<code>BEAR.rds</code>, go to <a href="https://github.com/wwiecek/BEAR/releases">GitHub Releases</a> page.</p></blockquote>
+<code>BEAR.rds</code>, go to <a href="https://github.com/wwiecek/BEAR/releases/tag/v3">the BEAR v3 release</a>.</p></blockquote>
 <p class="download-guide">You can download individual datasets (which can include
 additional variables and rows), see <a href="datasets.html">Datasets</a> page.
 See <a href="getting-started.html">Get data</a> for more details.</p>
-<a class="box-button" href="https://github.com/wwiecek/BEAR/releases">GitHub Releases <span aria-hidden="true">&#8599;&#xfe0e;</span></a>
+<a class="box-button" href="https://github.com/wwiecek/BEAR/releases/tag/v3">BEAR v3 release <span aria-hidden="true">&#8599;&#xfe0e;</span></a>
 </section>
 </div>
 ```

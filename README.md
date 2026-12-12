@@ -1,22 +1,29 @@
 
 # Benchmarks of Empirical Accuracy in Research
 
+> **BEAR v3 is available**
+>
+> Four new datasets, updated clinical trial data, standardised fields
+> for effect measures, methods and scales, and more detailed
+> documentation.
+>
+> [Download
+> `BEAR.rds`](https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds)
+> · [Release notes](NEWS.md)
+
 BEAR is a meta-database containing z values, effect sizes and standard
 errors from existing databases in various scientific disciplines. It
 doesn’t contribute any new data, but repackages and merges what’s
 publicly available in a manner which we hope is maximally user-friendly.
 Our intention is to help researchers interested in issues of
-replication, exchangeability, meta-analysis etc. etc. The current
-release includes millions of z-values, including about 100,000 studies
-from curated datasets across a diverse range of fields.
+replication, exchangeability, meta-analysis etc. etc. The combined
+dataset uses a subset of the estimates available in the individual
+files.
 
 This package includes our entire workflow (in R), documentation,
 results, and optional modelling of empirical research.
 
 - **Website:** <https://witold.xyz/BEAR/>
-- **If you want to grab data only**, head to the GitHub Releases page
-  and grab `BEAR.rds` [at this
-  link](https://github.com/wwiecek/BEAR/releases).\*\*
 - If you want to do more data work with individual datasets, see
   *Downloading BEAR data* below.
 - To re-run code in this repo, including (optional) models, see
@@ -27,8 +34,8 @@ results, and optional modelling of empirical research.
 # Datasets included in BEAR
 
 References, details of data availability and processing, links to raw
-data, and short descriptions of each dataset are in [a separate PDF in
-the doc folder](doc/datasets.pdf).
+data, and short descriptions of each dataset are in [the dataset
+documentation](https://witold.xyz/BEAR/datasets.html).
 
 Here is a short summary of what’s included in BEAR:
 
@@ -100,7 +107,7 @@ page and grab `BEAR.rds` [at this
 link](https://github.com/wwiecek/BEAR/releases). Alternatively, in
 command line do
 
-    curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v2/BEAR.rds
+    curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds
 
 \*\* (2) I want to re-generate BEAR.rds or work with inidivual
 datasets\*\*
@@ -113,7 +120,7 @@ outputs), you need to grab a “submodule” repo that has contents of
 
     git clone https://github.com/wwiecek/BEAR
     cd BEAR
-    curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v2/BEAR.rds
+    curl -L -o BEAR.rds https://github.com/wwiecek/BEAR/releases/download/v3/BEAR.rds
     git submodule update --init --recursive --depth 1
 
 That will download about 100 MB of latest versions of individual
@@ -134,7 +141,8 @@ for some there are extensive scripts to download and clean up data.
 
 Once datasets are present in `data/`, `BEAR.rds` is stiched together in
 script `workflow/build_bear.R` which does some of the processing
-described in [datasets documentation](doc/datasets.pdf).
+described in [the dataset
+documentation](https://witold.xyz/BEAR/datasets.html).
 
 # Modelling datasets using mixture models
 
@@ -165,30 +173,30 @@ significance, replication, correct sign) in `workflow/calculate_psr.R`
 
 | dataset                     | omega |  PoS | PoS_80 | replication | sign |
 |:----------------------------|------:|-----:|-------:|------------:|-----:|
-| Sladekova et al             |  0.82 | 0.54 |   0.40 |        0.52 | 0.86 |
-| Nuijten et al               |  0.85 | 0.48 |   0.29 |        0.47 | 0.88 |
 | Askarov et al               |  0.70 | 0.48 |   0.29 |        0.46 | 0.88 |
-| SCORE                       |  0.12 | 0.47 |   0.27 |        0.45 | 0.88 |
+| Nuijten et al               |  0.83 | 0.48 |   0.28 |        0.46 | 0.88 |
 | Jerke et al                 |  0.43 | 0.46 |   0.27 |        0.45 | 0.87 |
-| Metapsy                     |  0.73 | 0.43 |   0.22 |        0.41 | 0.87 |
-| Lang                        |  0.24 | 0.42 |   0.23 |        0.41 | 0.86 |
-| Arel-Bundock et al          |  0.64 | 0.40 |   0.20 |        0.38 | 0.85 |
+| SCORE                       |  0.12 | 0.46 |   0.26 |        0.45 | 0.88 |
+| Metapsy                     |  0.73 | 0.43 |   0.23 |        0.41 | 0.87 |
+| Lang                        |  0.24 | 0.42 |   0.22 |        0.41 | 0.86 |
 | Costello and Fox            |  0.74 | 0.39 |   0.24 |        0.37 | 0.79 |
+| Arel-Bundock et al          |  0.59 | 0.38 |   0.19 |        0.37 | 0.84 |
 | Yang et al                  |  0.73 | 0.37 |   0.22 |        0.35 | 0.78 |
-| Szucs and Ioannidis         |  0.35 | 0.35 |   0.14 |        0.33 | 0.84 |
-| MetaLab                     |  0.48 | 0.34 |   0.13 |        0.32 | 0.83 |
+| Sladekova et al             |  0.52 | 0.36 |   0.25 |        0.34 | 0.77 |
+| Szucs and Ioannidis         |  0.35 | 0.35 |   0.14 |        0.34 | 0.84 |
 | What Works Clearing.        |  0.92 | 0.34 |   0.18 |        0.32 | 0.77 |
+| MetaLab                     |  0.48 | 0.34 |   0.13 |        0.32 | 0.83 |
 | psymetadata                 |  0.66 | 0.32 |   0.20 |        0.30 | 0.72 |
-| Brodeur et al               |  0.67 | 0.32 |   0.14 |        0.30 | 0.82 |
-| clinicaltrials.gov + EU CTR |  0.51 | 0.30 |   0.18 |        0.28 | 0.78 |
-| Cochrane                    |  0.82 | 0.28 |   0.12 |        0.26 | 0.77 |
+| Brodeur et al               |  0.67 | 0.32 |   0.14 |        0.30 | 0.81 |
+| clinicaltrials.gov + EU CTR |  0.51 | 0.30 |   0.18 |        0.28 | 0.77 |
+| Cochrane                    |  0.80 | 0.28 |   0.12 |        0.26 | 0.78 |
 | Bartos et al                |  0.81 | 0.23 |   0.08 |        0.20 | 0.74 |
 | Lortie-Forgues and Inglis   |  0.42 | 0.12 |   0.02 |        0.09 | 0.67 |
 | Chavalarias et al           |  0.15 | 0.52 |   0.32 |        0.50 | 0.89 |
-| Head et al                  |  0.24 | 0.46 |   0.26 |        0.44 | 0.87 |
+| Head et al                  |  0.23 | 0.45 |   0.26 |        0.44 | 0.87 |
 | Jager and Leek              |  0.18 | 0.45 |   0.25 |        0.44 | 0.87 |
 | Schuemie et al              |  0.12 | 0.36 |   0.17 |        0.35 | 0.84 |
-| Barnett and Wren            |  0.08 | 0.30 |   0.11 |        0.28 | 0.81 |
+| Barnett and Wren            |  0.10 | 0.32 |   0.13 |        0.30 | 0.82 |
 
 `omega` is relative publication probability based on crossing of the
 \|z\|=1.96 threshold; `PoS` is probability of significance (assurance)

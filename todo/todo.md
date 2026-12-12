@@ -26,6 +26,22 @@ include pointers to FORTT and Replications Database
 
 # Improvements to schema, standardisation, documentation
 
+
+## I think we should have topic and subtopic
+
+E.g. clinicaltrials.gov should have "clinical trials" as main topic etc etc
+This would be helpful for people checking out the whole BEAR.rds without
+doing anything extra to it.
+
+Some datasets may have multiple topics in them (e.g. consider Szucs as a combination
+of three topics, although in BEAR we actually keep 1). Some then would not need 
+a "subtopic" with the relevant column being null.
+
+Can you prepare a table for me which would list the current categories in topic
+column in BEAR, and then make a proposal for new topic and subtopic columns,
+going dataset-by-dataset?
+
+
 ## Documentation should also include description of the model
 
 Added as a new sub-tab on the website, but based 99% on what we wrote with Erik in

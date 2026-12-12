@@ -271,14 +271,14 @@ dataset dictionary. Follow the ClinicalTrials.gov pattern:
   `doc/datasets/<dataset>_dictionary.md` with
   `write_dataset_dictionary()` from `R/dataset_dictionary.R`.
   Edit the CSV and regenerate the Markdown when definitions change.
-- Follow ClinicalTrials.gov and EUCTR in the Summary column. Use
-  `compact_categories()` for selected categorical fields, `logical_summary()`
-  for flags, and `compact_numeric()` for selected numeric fields such as years
-  and counts. These give counts and percentages for categories, the true count
-  and percentage for flags, and the median, quartiles and range for numeric
-  fields. Leave cells blank where a summary adds little, such as identifiers,
-  free text, or individual effect, p-value and interval columns. In the
-  introduction, state the unit counted and identify any exceptions.
+- Summarise categorical fields that readers may use to compare groups,
+  including study designs, outcome types and measurement methods. Use
+  `compact_categories()` for counts and percentages. Show the most common
+  categories, combine smaller ones as ‘Other (x categories)’, and report
+  missing values separately. Use `logical_summary()` for flags and
+  `compact_numeric()` for variables such as years and counts. Leave summaries
+  blank for identifiers, free text and individual estimates. State what the
+  summaries count in the dictionary introduction.
 - Let `site/build_dataset_pages.R` add the dictionary and its styling. Check
   the rendered page for the group links, legend, dots and summary columns.
 

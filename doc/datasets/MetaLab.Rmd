@@ -34,30 +34,36 @@ MetaLab is a collection of meta-analyses of specific phenomena, e.g.
 vowel discrimination, word learning and joint attention. Search and 
 inclusion rules vary by meta-analysis. A paper can contribute 
 several estimates, including to more than one meta-analysis.
-Effect sizes are standardised by the MetaLab authors into 
-Hedges' $g$ and typically describe correlations.
+MetaLab standardises effects to Hedges' $g$ using statistics such as
+group means, test statistics or reported correlations.
 
 ### Data processing
 
-We derive z value from $g$ and its variance, $v_g$. The standalone file
-also includes more reported statistics.
-Note that for 494 of the estimates MetaLab does some form of imputation
-of correlation. These cases are flagged in data.
+We calculate $z = g / \sqrt{v_g}$ from the released Hedges' $g$ and its
+sampling variance. For paired comparisons, the correlation between the two
+measurements can affect the effect estimate and its standard error. MetaLab
+used an imputed correlation in 494 estimates. The standalone column
+`imputed_corr` gives the value used in those cases.
 
 ### Study characteristics
 
 - **Study ID** is derived from MetaLab's grouping, which has 747
   report identifiers, counted separately within each meta-analysis.
-- **Meta-analysis ID** is the source dataset's short name. Multiple datasets
-  can come from the same review publication. 
+- **Meta-analysis ID** (`metaid`) is the source dataset's short name. Multiple
+  datasets can come from the same review publication. The MetaLab dataset
+  index lists the full review names.
 - **Topic** is early language acquisition or cognitive development, following
-  MetaLab's domains. The standalone file has more rich classification.
-- **Design**: paired, one-sample and independent-group contrasts,
-  with the last being a small proportion of data.
+  MetaLab's domains.
+- **Comparison design** is recorded in `participant_design` as paired,
+  one-sample or independent-group. The `es_method` column records how MetaLab
+  calculated the effect, for example from paired means or a paired
+  $t$-statistic. These fields do not establish how participants were
+  assigned, so BEAR's `method` is missing.
 - **Measure** is Hedges' $g$ on the standardised mean difference scale,
   including estimates converted from other statistics.
 - **Sample size** counts participants once for paired and one-sample contrasts
-  and sums both groups for independent-group contrasts. Note that
-  most comparisons in MetaLab are paired pre-post data, not A vs B.
+  and sums both groups for independent-group contrasts. Paired comparisons
+  use two measurements from the same children, such as looking times for a
+  target and a distractor.
 - **Year** is derived either from publication year or directly from year recorded
   in MetaLab tables.

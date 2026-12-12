@@ -7,9 +7,7 @@ source("R/validate_bear_schema.R")
 raw <- new.env(parent = emptyenv())
 load("data_raw/Metalab/metalab-2026.1.Rdata", envir = raw)
 source_counts <- fromJSON("data_raw/Metalab/stats.json")
-source_effects <- raw$metalab_data %>%
-  rename(metalab_dataset = dataset) %>%
-  select(-year)
+source_effects <- select(raw$metalab_data, -year)
 standalone <- readRDS("data/MetaLab.rds")
 retained <- intersect(names(source_effects), names(standalone))
 bear <- readRDS("BEAR.rds")
@@ -19,11 +17,12 @@ combined <- filter(bear, dataset == "MetaLab")
 common <- intersect(names(combined), names(standalone))
 between_rows <- standalone$participant_design == "between"
 valid_size <- !is.na(standalone$ss)
-imputed <- filter(standalone, used_imputed_corr)
-source_d <- source_effects$d_calc[standalone$used_imputed_corr]
-source_var <- source_effects$g_var_calc[standalone$used_imputed_corr]
+uses_imputation <- !is.na(standalone$imputed_corr)
+imputed <- standalone[uses_imputation, ]
+source_d <- source_effects$d_calc[uses_imputation]
+source_var <- source_effects$g_var_calc[uses_imputation]
 expected_imputed_var <- with(imputed, (1 - 3 / (4 * (n_1 - 2)))^2 *
-                              (2 * (1 - corr_imputed) / n_1 +
+                              (2 * (1 - imputed_corr) / n_1 +
                                  source_d^2 / (2 * n_1)))
 
 stopifnot(
@@ -42,6 +41,10 @@ stopifnot(
                    tolerance = 0)),
   all(combined$z == combined$b / combined$se & is.finite(combined$z)),
   all(combined$z_operator == "="),
+  all(combined$measure == "smd" & combined$effect_scale == "smd"),
+  all(is.na(combined$method) & is.na(combined$subset)),
+  sum(uses_imputation) == 494L,
+  identical(imputed$imputed_corr, source_effects$corr_imputed[uses_imputation]),
   all(with(standalone,
            ss[valid_size & between_rows] == (n_1 + n_2)[valid_size & between_rows])),
   all(with(standalone,
@@ -52,7 +55,7 @@ stopifnot(
 print(standalone %>% summarise(
   rows = n(), primary_reports = n_distinct(studyid),
   meta_analyses = n_distinct(metaid), finite_z = sum(is.finite(z)),
-  imputed_correlation = sum(used_imputed_corr),
+  imputed_correlation = sum(!is.na(imputed_corr)),
   missing_ss = sum(is.na(ss)), missing_year = sum(is.na(year)),
   study_doi_rows = sum(!is.na(doi_study)), meta_doi_rows = sum(!is.na(doi_meta))
 ), width = Inf)

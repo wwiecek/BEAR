@@ -11,8 +11,16 @@ stopifnot(identical(dictionary$type,
 dictionary_summary <- function(variable, data) {
   x <- data[[variable]]
   if (variable %in% c("topic", "participant_design", "peer_reviewed",
-                      "es_method")) return(compact_categories(x))
-  if (variable == "used_imputed_corr") return(logical_summary(x))
+                      "native_lang", "infant_type", "group_name_1", "group_name_2",
+                      "response_mode", "dependent_measure", "es_method",
+                      "measure", "effect_scale", "z_operator")) {
+    return(compact_categories(x))
+  }
+  if (variable == "imputed_corr") {
+    used <- sum(!is.na(x))
+    return(paste0("Used in ", format_n(used), " (", format_pct(used / length(x)),
+                  ")"))
+  }
   if (variable %in% c("year", "ss", "n_1", "n_2", "mean_age_months")) {
     return(compact_numeric(x))
   }

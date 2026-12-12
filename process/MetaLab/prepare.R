@@ -45,7 +45,7 @@ meta_info <- registry %>%
                             doi_meta_source))
 
 metalab <- effects %>%
-  rename(metalab_dataset = dataset, metalab_year = year) %>%
+  rename(metalab_year = year) %>%
   mutate(metaid = short_name) %>%
   left_join(meta_info, by = "metaid", relationship = "many-to-one") %>%
   left_join(select(id_overrides, metaid, study_ID, studyid),
@@ -78,7 +78,8 @@ metalab <- effects %>%
     used_imputed_corr = participant_design == "within_two" &
       es_method %in% c("group_means_two", "subj_diff_two", "t_two", "f_two") &
       is.na(corr) & !between(coalesce(recovered_corr, -Inf), .01, .99) &
-      !is.na(corr_imputed)
+      !is.na(corr_imputed),
+    imputed_corr = if_else(used_imputed_corr, corr_imputed, NA_real_)
   )
 
 stopifnot(all(study_dois$studyid %in% metalab$studyid))
@@ -87,11 +88,11 @@ metalab <- metalab %>%
             relationship = "many-to-one") %>%
   select(estimate_id, metaid, studyid, doi_meta, doi_study, topic,
          measure, effect_scale, b, se, z, z_operator, year, ss,
-         metalab_dataset, long_cite, peer_reviewed, expt_num, same_infant,
+         long_cite, peer_reviewed, expt_num, same_infant,
          participant_design, group_name_1, group_name_2, n_1, n_2,
          n_excluded_1, n_excluded_2, mean_age_months, native_lang, infant_type,
          response_mode, dependent_measure, x_1, x_2, SD_1, SD_2, x_dif,
-         t, F, r, d, d_var, corr, corr_imputed, es_method, used_imputed_corr)
+         t, F, r, d, d_var, corr, imputed_corr, es_method)
 
 stopifnot(
   nrow(metalab) == nrow(effects), !anyDuplicated(metalab$estimate_id),
@@ -101,6 +102,6 @@ stopifnot(
   identical(metalab$z, effects$g_calc / sqrt(effects$g_var_calc)),
   sum(is.na(metalab$ss)) == 10L,
   n_distinct(metalab$studyid) == 702L,
-  sum(metalab$used_imputed_corr) == 494L
+  sum(!is.na(metalab$imputed_corr)) == 494L
 )
 save_rds_summary(metalab, "data/MetaLab.rds")

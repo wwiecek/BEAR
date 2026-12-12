@@ -69,8 +69,9 @@ available in the pinned export. The replacement article DOIs were checked in [Co
 
 The counts, row keys, Hedges' g and sampling variances agree with the 32
 CSV downloads in the pinned MetaLab repository. The validation script checks
-the retained source columns against the export and verifies the
-imputation flag by reproducing the paired sampling variance on flagged rows.
+the retained source columns against the export and reproduces the paired
+sampling variance for rows with a value in `imputed_corr`. The source field
+`corr_imputed` also contains values that were unused or already coded.
 The 92 one-sample rows with two coded group sizes have identical group sizes.
 Each uses `n_1`. The six fractional one-sample rows and four independent-group
 rows with fractional input counts retain the coded values and have missing

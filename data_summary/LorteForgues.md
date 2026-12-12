@@ -1,7 +1,7 @@
 # LorteForgues
 
 - Rows: 271
-- Columns: 30
+- Columns: 26
 
 ## Variable type: character
 
@@ -22,14 +22,6 @@
 |effect_scale  |       0|      1|     0|smd: 271                                                       |
 |z_operator    |       0|      1|     0|=: 271                                                         |
 
-## Variable type: logical
-
-|Variable           | Missing| TRUE| FALSE|
-|:------------------|-------:|----:|-----:|
-|significant_source |       0|   68|   203|
-|author_selected    |       0|  141|   130|
-|largest_effect     |       0|  141|   130|
-
 ## Variable type: numeric
 
 |Variable        | Missing|     Mean|      SD|       Min|    Max|Hist  |
@@ -46,5 +38,4 @@
 |ss              |     262|     2279|   142.6|      2080|   2474|▇▇▃▇▇ |
 |trial_n         |       9|    10920|   24420|       124| 126000|▇▁▁▁▁ |
 |reported_n      |       0|    10630|   24060|       124| 126000|▇▁▁▁▁ |
-|outcome_rank    |       0|    2.129|   1.956|         1|     14|▇▁▁▁▁ |
 

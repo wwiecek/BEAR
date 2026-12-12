@@ -20,12 +20,8 @@ Estimates,z,double,Signed Wald statistic,all rows,BEAR processing,Derived,Standa
 Estimates,z_operator,character,Relation for the magnitude of z,all rows,BEAR processing,Constructed,=,Present in this snapshot,
 Estimates,p,double,Two-sided Wald p-value,all rows,BEAR processing,Derived,0 to 1,Present in this snapshot,Based on the standard normal distribution.
 Estimates,p_source,double,Source p-value,all rows,Workbook,Original,0 to 1,Present in this snapshot,Values recorded as zero are retained.
-Estimates,significant_source,logical,Source significance indicator,all rows,Workbook,Original,TRUE or FALSE,Present in this snapshot,
 Estimates,ci_low_source,double,Lower limit of the 95% confidence interval,all rows,Workbook,Original,Standard deviations,Present in this snapshot,
 Estimates,ci_up_source,double,Upper limit of the 95% confidence interval,all rows,Workbook,Original,Standard deviations,Present in this snapshot,
 Study characteristics,ss,integer,Outcome-specific analysis sample size,confirmed outcome denominators,Trial report,Original,Participants,Missing when the denominator was not confirmed,
 Study characteristics,trial_n,integer,Sample size reported for the trial group,groups with a single reported size,Supplementary tables,Derived,Participants,Missing where reported sizes differ within a group,May differ from the outcome denominator.
 Study characteristics,reported_n,integer,Sample size reported in the supplement,all rows,Supplementary tables,Original,Participants,Present in this snapshot,"Refers to the outcome, comparison or trial block, as reported."
-Outcome selection,author_selected,logical,Outcome selected for the main analysis,all rows,Workbook RandomRank,Derived,TRUE or FALSE,Present in this snapshot,One outcome was randomly selected per trial group.
-Outcome selection,largest_effect,logical,Outcome selected for the largest-effect analysis,all rows,Workbook MaxRank,Derived,TRUE or FALSE,Present in this snapshot,
-Outcome selection,outcome_rank,integer,Order in which the outcome was reported,all rows,Workbook OutcomeRank,Original,Positive integer,Present in this snapshot,Rank 1 is the first reported outcome.

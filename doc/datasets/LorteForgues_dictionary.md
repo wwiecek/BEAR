@@ -40,14 +40,5 @@ Each row represents one primary academic outcome estimate. Summaries use estimat
 | `z_operator` | Relation for the magnitude of z |  |
 | `p` | Two-sided Wald p-value |  |
 | `p_source` | Source p-value |  |
-| `significant_source` | Source significance indicator | TRUE 68 (25.1%) |
 | `ci_low_source` | Lower limit of the 95% confidence interval |  |
 | `ci_up_source` | Upper limit of the 95% confidence interval |  |
-
-### Outcome selection
-
-| Variable | Definition | Summary |
-|:--|:--|:--|
-| `author_selected` | Outcome selected for the main analysis | TRUE 141 (52.0%) |
-| `largest_effect` | Outcome selected for the largest-effect analysis | TRUE 141 (52.0%) |
-| `outcome_rank` | Order in which the outcome was reported | median 1 [1, 2]; range 1-14 |

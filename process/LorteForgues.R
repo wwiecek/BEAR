@@ -17,8 +17,16 @@ crosswalk <- read_csv("process/LorteForgues_crosswalk.csv",
 stopifnot(nrow(effects) == 271L, !anyDuplicated(crosswalk$workbook_row),
           setequal(crosswalk$workbook_row, effects$workbook_row))
 
-lortie <- effects %>%
-  left_join(crosswalk, by = "workbook_row", relationship = "one-to-one") %>%
+linked <- effects %>%
+  left_join(crosswalk, by = "workbook_row", relationship = "one-to-one")
+trials <- linked %>%
+  summarise(
+    n_selected = sum(RandomRank %in% 1), n_largest = sum(MaxRank %in% 1),
+    ranks_valid = setequal(OutcomeRank, seq_len(n())),
+    .by = c(studyid, Funder)
+  )
+
+lortie <- linked %>%
   group_by(studyid) %>%
   mutate(trial_n = if (n_distinct(reported_n) == 1L) {
     first(reported_n)
@@ -32,22 +40,14 @@ lortie <- effects %>%
     year = Year, topic = Topic, subset = Funder, school_level = Level,
     trial_type = Type, method = "rct", measure = "smd", effect_scale = "smd",
     b = ES, se = SED, z = b / se, z_operator = "=", p = 2 * pnorm(-abs(z)),
-    p_source = pvalue, significant_source = as.logical(Sig),
-    ci_low_source = CI_Low, ci_up_source = CI_Up, ss, trial_n, reported_n,
-    author_selected = RandomRank %in% 1, largest_effect = MaxRank %in% 1,
-    outcome_rank = as.integer(OutcomeRank)
-  )
-trials <- lortie %>%
-  summarise(
-    n_selected = sum(author_selected), n_largest = sum(largest_effect),
-    ranks_valid = setequal(outcome_rank, seq_len(n())),
-    .by = c(studyid, subset)
+    p_source = pvalue, ci_low_source = CI_Low, ci_up_source = CI_Up,
+    ss, trial_n, reported_n
   )
 stopifnot(
   !anyNA(lortie$studyid), all(startsWith(lortie$studyid, lortie$subset)),
   nrow(trials) == 141L, all(trials$n_selected == 1L),
   all(trials$n_largest == 1L), all(trials$ranks_valid),
-  all(table(trials$subset)[c("EEF", "NCEE")] == c(82L, 59L)),
+  all(table(trials$Funder)[c("EEF", "NCEE")] == c(82L, 59L)),
   all(table(lortie$subset)[c("EEF", "NCEE")] == c(140L, 131L)),
   !anyDuplicated(lortie$estimate_id), all(lortie$se > 0),
   all(is.finite(lortie$z))

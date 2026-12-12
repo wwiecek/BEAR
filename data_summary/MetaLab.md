@@ -1,7 +1,7 @@
 # MetaLab
 
 - Rows: 2,967
-- Columns: 43
+- Columns: 44
 
 ## Variable type: character
 
@@ -9,6 +9,7 @@
 |:------------------|-------:|------:|-----:|:-----------------------------------------------------------|
 |estimate_id        |       0|   2967|     0|                                                            |
 |metaid             |       0|     32|     0|                                                            |
+|metalab_dataset    |       0|     32|     0|                                                            |
 |studyid            |       0|    702|     0|                                                            |
 |doi_meta           |     618|     18|     0|                                                            |
 |doi_study          |    2109|    222|     0|                                                            |

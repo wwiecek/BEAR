@@ -7,7 +7,9 @@ source("R/validate_bear_schema.R")
 raw <- new.env(parent = emptyenv())
 load("data_raw/Metalab/metalab-2026.1.Rdata", envir = raw)
 source_counts <- fromJSON("data_raw/Metalab/stats.json")
-source_effects <- select(raw$metalab_data, -year)
+source_effects <- raw$metalab_data %>%
+  rename(metalab_dataset = dataset) %>%
+  select(-year)
 standalone <- readRDS("data/MetaLab.rds")
 retained <- intersect(names(source_effects), names(standalone))
 bear <- readRDS("BEAR.rds")

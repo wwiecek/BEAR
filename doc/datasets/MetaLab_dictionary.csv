@@ -1,6 +1,7 @@
 group,variable,type,definition,source,provenance
 Identifiers and article,estimate_id,character,Estimate identifier within MetaLab,BEAR processing,Constructed
 Identifiers and article,metaid,character,Meta-analysis identifier (MetaLab short name),MetaLab effect-size export,Original
+Identifiers and article,metalab_dataset,character,Full name of the meta-analysis,MetaLab effect-size export,Original
 Identifiers and article,studyid,character,Identifier for the primary report or unpublished source,MetaLab citations and BEAR processing,Constructed
 Identifiers and article,doi_meta,character,DOI of the meta-analysis publication,MetaLab citations and BEAR processing,Constructed
 Identifiers and article,doi_study,character,DOI of the primary publication,MetaLab citations and BEAR processing,Constructed

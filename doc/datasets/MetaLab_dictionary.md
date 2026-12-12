@@ -8,6 +8,7 @@ Each row is one effect-size estimate. Summaries use all estimates in `MetaLab.rd
 |:--|:--|:--|
 | `estimate_id` | Estimate identifier within MetaLab |  |
 | `metaid` | Meta-analysis identifier (MetaLab short name) |  |
+| `metalab_dataset` | Full name of the meta-analysis |  |
 | `studyid` | Identifier for the primary report or unpublished source |  |
 | `doi_meta` | DOI of the meta-analysis publication |  |
 | `doi_study` | DOI of the primary publication |  |

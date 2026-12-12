@@ -45,7 +45,7 @@ meta_info <- registry %>%
                             doi_meta_source))
 
 metalab <- effects %>%
-  rename(metalab_year = year) %>%
+  rename(metalab_dataset = dataset, metalab_year = year) %>%
   mutate(metaid = short_name) %>%
   left_join(meta_info, by = "metaid", relationship = "many-to-one") %>%
   left_join(select(id_overrides, metaid, study_ID, studyid),
@@ -86,7 +86,7 @@ stopifnot(all(study_dois$studyid %in% metalab$studyid))
 metalab <- metalab %>%
   left_join(select(study_dois, studyid, doi_study), by = "studyid",
             relationship = "many-to-one") %>%
-  select(estimate_id, metaid, studyid, doi_meta, doi_study, topic,
+  select(estimate_id, metaid, metalab_dataset, studyid, doi_meta, doi_study, topic,
          measure, effect_scale, b, se, z, z_operator, year, ss,
          long_cite, peer_reviewed, expt_num, same_infant,
          participant_design, group_name_1, group_name_2, n_1, n_2,

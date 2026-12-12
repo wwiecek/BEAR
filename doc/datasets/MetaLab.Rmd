@@ -50,8 +50,8 @@ used an imputed correlation in 494 estimates. The standalone column
 - **Study ID** is derived from MetaLab's grouping, which has 747
   report identifiers, counted separately within each meta-analysis.
 - **Meta-analysis ID** (`metaid`) is the source dataset's short name. Multiple
-  datasets can come from the same review publication. The MetaLab dataset
-  index lists the full review names.
+  datasets can come from the same review publication. The standalone column
+  `metalab_dataset` gives the full name for each `metaid`.
 - **Topic** is early language acquisition or cognitive development, following
   MetaLab's domains.
 - **Comparison design** is recorded in `participant_design` as paired,

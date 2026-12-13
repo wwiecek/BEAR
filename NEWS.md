@@ -27,7 +27,6 @@ please refer to dataset documentation.
 - MetaLab: 2,967 estimates (grouped into meta-analyses) on language acquisition and cognitive development.
 - Schuemie et al. 11,427 results from observational healthcare studies.
 - Lortie-Forgues and Inglis: small dataset of large scale RCTs in education.
-  The dataset identifier and filename use the spelling `LortieForgues`.
 
 Meanwhile, I moved replication projects to `replications/`. These can still be used
 but are no longer part of the default BEAR table, because there are better resources
@@ -37,7 +36,7 @@ online that people should use to work with replications.
 
 ## Updates to existing datasets
 
-There are hundreds of small updates, I only list the major changes. 
+There are dozens of small updates. I list the major changes here.
 
 - **ClinicalTrials.gov**
     - updated to 20 Nov 2026; 
@@ -47,21 +46,14 @@ There are hundreds of small updates, I only list the major changes.
     - previously a lot of data was accidentally omitted, this is now fixed
     - a lot of new processing was done (and also harmonised against the process we use for Ct.gov)
 - **Cochrane**
-    - removed binary rows with zero or 100% event rates in both arms; these rows remain in the fuller processed dataset
+    - removed binary rows with zero or 100% event rates in both arms from BEAR.rds; these rows remain in the standalone dataset
     - withdrawn reviews are no longer used; other small changes to choice of data
-- **Lang**: Simplified the standalone data and added a data dictionary.
-- **Costello–Fox**: Added DOIs for all 232 meta-analysis papers.
-- **Bartoš and Metapsy**: Added DOIs to 70 and 1,119 estimates, respectively.
 - **Sladekova et al**
-    - attempted to make some fixes around measured correlations;
+    - attempted to make some fixes around measured correlations.
     - BEAR.rds now includes only the 17% of rows that were clearly Fisher-transformed correlations; the individual file has all estimates with extra detail about scale.
 - **WWC**: 
     - excluded subgroup results from the main dataset; 
     - fixed study IDs, now findings from the same source citation share an identifier.
-
-Once again, there are a lot of small corrections to many datasets, I will only start listing
-these once we have a more stable workflow for processing datasets in v4.
-
 
 
 # BEAR v2 — 5 June 2026
